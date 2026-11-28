@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
-Idempotently places the three sponsored ad units in a clean responsive slot
+Idempotently places the four sponsored ad units in a clean responsive slot
 immediately above the footer across all 89 public HTML pages in frontend/
 (excluding admin.html and 404.html):
 1. 160x300 Banner (key: 97264972179081aee1b6c7d88a288980)
 2. 160x600 Skyscraper (key: b50906c41b73355e61f450db7775af1f)
 3. Standalone Ad Script (src: https://abscloud.org/1/3b1b00432f38229d68fcea0aa5992c72)
+4. Standalone Ad Script (src: https://bauval.org/14/0b83a68fbc0ea128b64d15aa6a2b9232)
 """
 
 import re
@@ -16,6 +17,7 @@ EXCLUDED_FILES = {"admin.html", "404.html"}
 AD_KEY_300 = "97264972179081aee1b6c7d88a288980"
 AD_KEY_600 = "b50906c41b73355e61f450db7775af1f"
 AD_KEY_ABS = "3b1b00432f38229d68fcea0aa5992c72"
+AD_KEY_B14 = "0b83a68fbc0ea128b64d15aa6a2b9232"
 
 BANNER_BLOCK = """    <!-- Sponsored 160x300 & 160x600 Banner Slot -->
     <aside class="sponsored-banner-slot" aria-label="Sponsored Advertisement" style="max-width:1200px;margin:28px auto 18px;padding:12px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;">
@@ -47,6 +49,7 @@ BANNER_BLOCK = """    <!-- Sponsored 160x300 & 160x600 Banner Slot -->
             </div>
         </div>
         <script data-cfasync="false" src="https://abscloud.org/1/3b1b00432f38229d68fcea0aa5992c72"></script>
+        <script data-cfasync="false" src="https://bauval.org/14/0b83a68fbc0ea128b64d15aa6a2b9232"></script>
     </aside>
 """
 
@@ -71,7 +74,7 @@ def main():
         original = f.read_text(encoding="utf-8")
         cleaned = EXISTING_BANNER_RE.sub("\n", original)
 
-        if AD_KEY_300 in cleaned and AD_KEY_600 in cleaned and AD_KEY_ABS in cleaned:
+        if all(k in cleaned for k in (AD_KEY_300, AD_KEY_600, AD_KEY_ABS, AD_KEY_B14)):
             continue
 
         m_footer = FOOTER_OPEN_RE.search(cleaned)
@@ -90,7 +93,7 @@ def main():
             f.write_text(new_content, encoding="utf-8")
             updated += 1
 
-    print(f"Placed all 3 ad units across {updated} public HTML file(s) (total public: {checked_public}).")
+    print(f"Placed all 4 ad units across {updated} public HTML file(s) (total public: {checked_public}).")
 
 
 if __name__ == "__main__":
