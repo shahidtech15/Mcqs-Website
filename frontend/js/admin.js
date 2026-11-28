@@ -14,10 +14,20 @@
  * Dual Mode: Seamless Express/MongoDB API Integration + Offline/Local Persistence Fallback
  */
 
-const API_URL = (typeof localStorage !== 'undefined' && localStorage.getItem('mcqs_custom_api_url'))
-  || ((typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'))
+const API_URL = (function() {
+  try {
+    const custom = typeof localStorage !== 'undefined' && localStorage.getItem('mcqs_custom_api_url');
+    if (custom) {
+      const u = new URL(custom);
+      if (['localhost', '127.0.0.1', 'mcqs-website-backend.vercel.app', 'www.cssprepcentral.com', 'cssprepcentral.com'].includes(u.hostname)) {
+        return custom;
+      }
+    }
+  } catch (e) {}
+  return (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'))
     ? 'http://localhost:5000/api'
-    : 'https://mcqs-website-backend.vercel.app/api');
+    : 'https://mcqs-website-backend.vercel.app/api';
+})();
 let authToken = localStorage.getItem('adminToken');
 let parsedBulkQuestions = [];
 

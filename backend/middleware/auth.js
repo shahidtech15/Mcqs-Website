@@ -1,4 +1,9 @@
 const jwt = require('jsonwebtoken');
+const crypto = require('crypto');
+
+// If JWT_SECRET is not set in environment, generate a per-process cryptographic secret
+// rather than falling back to a predictable hardcoded string in public source control.
+const RUNTIME_JWT_SECRET = process.env.JWT_SECRET || crypto.randomBytes(48).toString('hex');
 
 /**
  * Middleware to verify JWT authentication token
@@ -23,7 +28,7 @@ const verifyToken = (req, res, next) => {
     }
 
     try {
-        const verified = jwt.verify(token, process.env.JWT_SECRET || 'super_secret_jwt_key_12345');
+        const verified = jwt.verify(token, RUNTIME_JWT_SECRET);
         req.user = verified;
         next();
     } catch (err) {
@@ -43,8 +48,7 @@ const verifyAdmin = (req, res, next) => {
     });
 };
 
-// Export as both default function and named properties for flexibility
 module.exports = verifyToken;
 module.exports.verifyToken = verifyToken;
 module.exports.verifyAdmin = verifyAdmin;
-
+module.exports.RUNTIME_JWT_SECRET = RUNTIME_JWT_SECRET;

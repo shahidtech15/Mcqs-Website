@@ -6,10 +6,17 @@ const dotenv = require('dotenv');
 dotenv.config();
 
 const app = express();
+app.disable('x-powered-by');
 
-// Middleware
+// Security headers & body size limit middleware
+app.use((req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    next();
+});
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '250kb' }));
 
 // Database Connection: Only connect if valid URI is supplied; fail gracefully without crashing
 mongoose.set('bufferCommands', false);

@@ -64,7 +64,7 @@ router.get('/categories/:id/subcategories', async (req, res) => {
         // Check if ID is not a valid ObjectId, try finding by name
         const mongoose = require('mongoose');
         if (!mongoose.Types.ObjectId.isValid(catId)) {
-            const foundCat = await Category.findOne({ name: new RegExp('^' + catId + '$', 'i') });
+            const foundCat = await Category.findOne({ name: new RegExp('^' + String(catId).replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&') + '$', 'i') });
             if (foundCat) catId = foundCat._id;
             else return res.json([]);
         }
@@ -114,7 +114,7 @@ router.get('/questions', async (req, res) => {
                 query.category = req.query.category;
             } else {
                 // Find category by name
-                const catObj = await Category.findOne({ name: new RegExp('^' + req.query.category + '$', 'i') });
+                const catObj = await Category.findOne({ name: new RegExp('^' + String(req.query.category).replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&') + '$', 'i') });
                 if (catObj) {
                     query.category = catObj._id;
                 }
@@ -142,7 +142,7 @@ router.get('/questions', async (req, res) => {
         console.log("FINAL QUERY:", query);
 
         const page = parseInt(req.query.page) || 1;
-        const limit = parseInt(req.query.limit) || 10;
+        const limit = Math.min(200, Math.max(1, parseInt(req.query.limit) || 10));
         const skip = (page - 1) * limit;
 
         const totalQuestions = await Question.countDocuments(query);
@@ -300,7 +300,7 @@ router.get('/quiz/generate', async (req, res) => {
             query.difficulty = req.query.difficulty;
         }
 
-        const limit = parseInt(req.query.limit) || 10;
+        const limit = Math.min(200, Math.max(1, parseInt(req.query.limit) || 10));
 
         // Fetch randomly using MongoDB aggregation pipeline
         const questions = await Question.aggregate([

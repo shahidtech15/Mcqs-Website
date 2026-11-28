@@ -3,21 +3,43 @@ const router = express.Router();
 const User = require('../models/User');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
-const { verifyToken, verifyAdmin } = require('../middleware/auth');
+const { verifyToken, verifyAdmin, RUNTIME_JWT_SECRET } = require('../middleware/auth');
 
-// Register a new admin (SECURED: requires existing admin JWT, master registration key, or first-time bootstrap)
-router.post('/register', async (req, res) => {
+function escapeRegex(str) {
+    return String(str || '').replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
+}
+
+// In-memory brute-force rate limiter for auth endpoints (max 10 attempts per 15 minutes per IP)
+const authAttempts = new Map();
+function authRateLimiter(req, res, next) {
+    const ip = req.ip || req.headers['x-forwarded-for'] || 'unknown';
+    const now = Date.now();
+    const windowMs = 15 * 60 * 1000;
+    const record = authAttempts.get(ip) || { count: 0, resetAt: now + windowMs };
+    if (now > record.resetAt) {
+        record.count = 0;
+        record.resetAt = now + windowMs;
+    }
+    record.count += 1;
+    authAttempts.set(ip, record);
+    if (record.count > 10) {
+        return res.status(429).json({ message: 'Too many authentication attempts. Please try again after 15 minutes.' });
+    }
+    next();
+}
+
+// Register a new admin (SECURED: requires existing admin JWT, configured env ADMIN_REGISTER_KEY, or first-time bootstrap)
+router.post('/register', authRateLimiter, async (req, res) => {
     try {
-        const { username, password, adminKey } = req.body;
+        const { username, password, adminKey } = req.body || {};
 
-        // Security check: Must provide valid master admin registration key OR an existing admin's JWT token
-        const configuredSecret = process.env.ADMIN_REGISTER_KEY || 'mcqs_portal_admin_secret_key_2026';
+        const configuredSecret = process.env.ADMIN_REGISTER_KEY;
         const providedKey = adminKey || req.header('x-admin-key');
 
         let isAuthorized = false;
 
-        // 1. Authorized via master secret registration key
-        if (providedKey && providedKey === configuredSecret) {
+        // 1. Authorized via environment-configured master secret registration key
+        if (configuredSecret && providedKey && providedKey === configuredSecret) {
             isAuthorized = true;
         }
 
@@ -35,7 +57,7 @@ router.post('/register', async (req, res) => {
 
             if (token) {
                 try {
-                    const verified = jwt.verify(token, process.env.JWT_SECRET || 'super_secret_jwt_key_12345');
+                    const verified = jwt.verify(token, RUNTIME_JWT_SECRET);
                     if (verified && verified.isAdmin) {
                         isAuthorized = true;
                     }
@@ -55,21 +77,21 @@ router.post('/register', async (req, res) => {
 
         if (!isAuthorized) {
             return res.status(403).json({
-                message: 'Access Denied: Admin registration is protected. An authorized admin session or valid adminKey is required.'
+                message: 'Access Denied: Admin registration is protected. An authorized admin session or valid ADMIN_REGISTER_KEY is required.'
             });
         }
 
         // Validate payload fields
-        if (!username || typeof username !== 'string' || username.trim().length < 3) {
-            return res.status(400).json({ message: 'Username must be at least 3 characters long.' });
+        if (!username || typeof username !== 'string' || username.trim().length < 3 || username.trim().length > 64) {
+            return res.status(400).json({ message: 'Username must be between 3 and 64 characters long.' });
         }
-        if (!password || typeof password !== 'string' || password.length < 6) {
-            return res.status(400).json({ message: 'Password must be at least 6 characters long.' });
+        if (!password || typeof password !== 'string' || password.length < 8) {
+            return res.status(400).json({ message: 'Password must be at least 8 characters long.' });
         }
 
-        // Check if username already exists
+        // Check if username already exists (escape regex metacharacters to prevent ReDoS)
         const trimmedUsername = username.trim();
-        const existingUser = await User.findOne({ username: new RegExp('^' + trimmedUsername + '$', 'i') });
+        const existingUser = await User.findOne({ username: new RegExp('^' + escapeRegex(trimmedUsername) + '$', 'i') });
         if (existingUser) {
             return res.status(400).json({ message: 'Username is already taken.' });
         }
@@ -94,21 +116,21 @@ router.post('/register', async (req, res) => {
             }
         });
     } catch (err) {
-        res.status(500).json({ message: err.message });
+        res.status(500).json({ message: 'Registration failed' });
     }
 });
 
 // Login
-router.post('/login', async (req, res) => {
+router.post('/login', authRateLimiter, async (req, res) => {
     try {
-        const { username, password } = req.body;
+        const { username, password } = req.body || {};
 
-        if (!username || !password) {
+        if (!username || typeof username !== 'string' || !password || typeof password !== 'string') {
             return res.status(400).json({ message: 'Username and password are required' });
         }
 
-        // Check if user exists (case-insensitive lookup for convenience)
-        const user = await User.findOne({ username: new RegExp('^' + username.trim() + '$', 'i') });
+        // Check if user exists (escaped regex prevents ReDoS)
+        const user = await User.findOne({ username: new RegExp('^' + escapeRegex(username.trim()) + '$', 'i') });
         if (!user) {
             return res.status(400).json({ message: 'Invalid credentials' });
         }
@@ -122,13 +144,13 @@ router.post('/login', async (req, res) => {
         // Create and assign token
         const token = jwt.sign(
             { _id: user._id, username: user.username, isAdmin: user.isAdmin },
-            process.env.JWT_SECRET || 'super_secret_jwt_key_12345',
+            RUNTIME_JWT_SECRET,
             { expiresIn: '1d' }
         );
 
         res.json({ token, username: user.username, isAdmin: user.isAdmin });
     } catch (err) {
-        res.status(500).json({ message: err.message });
+        res.status(500).json({ message: 'Authentication error' });
     }
 });
 
@@ -137,7 +159,6 @@ router.get('/verify', verifyToken, (req, res) => {
     res.json({ message: 'Valid token', user: req.user });
 });
 
-// Export router (with verifyToken helper attached for backwards-compatibility)
 router.verifyToken = verifyToken;
 router.verifyAdmin = verifyAdmin;
 module.exports = router;
