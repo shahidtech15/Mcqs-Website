@@ -224,6 +224,7 @@ const searchInput = document.getElementById('searchInput');
 
 // Preloaded Fallback Categories Dataset for standalone/offline capability
 const FALLBACK_CATEGORIES = [
+  { _id: 'cat_fia_84_topics', name: 'AD FIA & Inspector 84-Topic Syllabus', description: 'Complete 84-Topic FIA Assistant Director (BS-17) & Inspector (BS-16) Preparation: English (10), Pak Studies (23), IQ (5), Islamic Studies (20), GK (20), and Computer (6) with 336 solved MCQs.', icon: 'fa-user-shield', questionCount: 336, subcategoriesCount: 6 },
   { _id: 'cat_spsc_cce_2026', name: 'SPSC CCE Screening Test 2026', description: 'Official SPSC CCE-2026 Screening Question Paper (Type-A | 28 Nov 2026): 186 Main MCQs + 20 Non-Muslim Comparative Study of Major Religions MCQs with verified keys, explanations & OMR simulator.', icon: 'fa-file-circle-check', questionCount: 206, subcategoriesCount: 8 },
   { _id: 'cat_synonyms', name: 'English Synonyms', description: '2,000 High-Yield Synonym MCQs with complete academic definitions, parts of speech, and contextual example sentences for CSS, PMS, FPSC, PPSC, NTS, and GRE exams.', icon: 'fa-spell-check', questionCount: 2000, subcategoriesCount: 4 },
   { _id: 'cat_antonyms', name: 'English Antonyms', description: '2,000 High-Yield Antonym MCQs with contrasting words, comprehensive explanations, and illustrative sentences targeting competitive examinations.', icon: 'fa-arrows-split-up-and-left', questionCount: 2000, subcategoriesCount: 4 },
@@ -253,6 +254,14 @@ const FALLBACK_CATEGORIES = [
 ];
 
 const KNOWN_SUBCATEGORIES = {
+  "AD FIA & Inspector 84-Topic Syllabus": [
+    "ENGLISH",
+    "PAKISTAN STUDIES",
+    "I.Q. & QUANTITATIVE ABILITY",
+    "ISLAMIC STUDIES",
+    "GENERAL KNOWLEDGE",
+    "COMPUTER"
+  ],
   "SPSC CCE Screening Test 2026": [
     "English",
     "Pakistan Affairs",
@@ -1184,6 +1193,8 @@ async function renderSampleQuestionsFallback() {
   const synMcqs = (typeof window !== 'undefined' && Array.isArray(window.SYNONYMS_MCQS)) ? window.SYNONYMS_MCQS : [];
   const antMcqs = (typeof window !== 'undefined' && Array.isArray(window.ANTONYMS_MCQS)) ? window.ANTONYMS_MCQS : [];
   const spscCce26 = (typeof window !== 'undefined' && Array.isArray(window.SPSC_CCE_2026_PAPER_MCQS)) ? window.SPSC_CCE_2026_PAPER_MCQS : [];
+  const fia84Mcqs = (typeof window !== 'undefined' && Array.isArray(window.FIA_AD_INSPECTOR_84_MCQS)) ? window.FIA_AD_INSPECTOR_84_MCQS : [];
+  const isFia84 = categoryName.toLowerCase().includes('84-topic') || catId.toLowerCase().includes('cat_fia_84_topics');
   const isSpscCce26 = categoryName.toLowerCase().includes('spsc cce') || catId.toLowerCase().includes('cat_spsc_cce_2026');
   const isSynonyms = categoryName.toLowerCase().includes('synonym') || catId.toLowerCase().includes('cat_synonyms');
   const isAntonyms = categoryName.toLowerCase().includes('antonym') || catId.toLowerCase().includes('cat_antonyms');
@@ -1261,7 +1272,13 @@ async function renderSampleQuestionsFallback() {
                catId.toLowerCase().includes('cat_cs') || 
                catId === 'Computer Science';
 
-  if (isSpscCce26) {
+  if (isFia84) {
+    pool = [...fia84Mcqs];
+    if (subCategory) {
+      const filtered = pool.filter(q => (q.sectionTitle && q.sectionTitle.toLowerCase() === subCategory.toLowerCase()) || (q.subCategory && q.subCategory.toLowerCase().includes(subCategory.toLowerCase())));
+      if (filtered.length > 0) pool = filtered;
+    }
+  } else if (isSpscCce26) {
     pool = [...spscCce26];
     if (subCategory) {
       const filtered = pool.filter(q => q.subCategory && q.subCategory.toLowerCase() === subCategory.toLowerCase());
@@ -1420,6 +1437,7 @@ async function renderSampleQuestionsFallback() {
   } else if (currentFetchOptions.type === 'search') {
     const q = (currentFetchOptions.query || '').toLowerCase();
     const combinedPool = [
+      ...fia84Mcqs,
       ...spscCce26,
       ...all2200,
       ...FIA_AD_INVESTIGATION_MCQS,

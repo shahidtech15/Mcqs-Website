@@ -4,8 +4,8 @@
 
 | Metric | Status |
 |--------|--------|
-| Total HTML pages | 91 |
-| Indexable pages | 89 |
+| Total HTML pages | 92 |
+| Indexable pages | 90 |
 | Titles > 60 chars | 0 |
 | Meta descriptions > 160 chars | 0 |
 | Missing / Multiple H1 | 0 |
@@ -17,7 +17,7 @@
 | Duplicate titles | 0 |
 | Duplicate descriptions | 0 |
 | robots.txt Sitemap matches canonical host | Yes |
-| sitemap.xml coverage | 89/89 (missing: 0, extra: 0) |
+| sitemap.xml coverage | 90/90 (missing: 0, extra: 0) |
 
 ## Issues Found (0)
 
@@ -63,6 +63,7 @@ All SEO checks passed with 0 issues!
 | `essay-russia-ukraine-war.html` | 33 | 100 | 1 | 0 | Yes | Yes | 1 |
 | `exam-guide.html` | 45 | 160 | 1 | 0 | Yes | Yes | 1 |
 | `faq.html` | 51 | 150 | 1 | 0 | Yes | Yes | 2 |
+| `fia-ad-inspector-syllabus-hub.html` | 51 | 157 | 1 | 0 | Yes | Yes | 1 |
 | `fia-laws-explorer.html` | 28 | 156 | 1 | 0 | Yes | Yes | 1 |
 | `fia-sample-papers.html` | 41 | 152 | 1 | 0 | Yes | Yes | 1 |
 | `geoeconomics-finance-essays.html` | 55 | 149 | 1 | 0 | Yes | Yes | 1 |

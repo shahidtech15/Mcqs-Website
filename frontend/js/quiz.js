@@ -108,6 +108,14 @@ let isSubmitting = false;
 
 // Known subcategories mapping for fallback
 const KNOWN_SUBCATEGORIES = {
+  "🛡️ AD FIA & Inspector 84-Topic Syllabus (336 MCQs)": [
+    "ENGLISH", "PAKISTAN STUDIES", "I.Q. & QUANTITATIVE ABILITY",
+    "ISLAMIC STUDIES", "GENERAL KNOWLEDGE", "COMPUTER"
+  ],
+  "AD FIA & Inspector 84-Topic Syllabus": [
+    "ENGLISH", "PAKISTAN STUDIES", "I.Q. & QUANTITATIVE ABILITY",
+    "ISLAMIC STUDIES", "GENERAL KNOWLEDGE", "COMPUTER"
+  ],
   "🏛️ SPSC CCE-2026 Screening Paper (28 Nov 2026)": [
     "English", "Pakistan Affairs", "Islamic Studies", "Comparative Religions",
     "Mathematics & Reasoning", "Everyday Science", "Computer Science", "Current Affairs & Economy"
@@ -223,6 +231,7 @@ const KNOWN_SUBCATEGORIES = {
 // Default Fallback Categories
 const FALLBACK_CATEGORIES = [
   { _id: 'cat_mistakes', name: '🎯 Mistake Notebook (Spaced Repetition Retry)', description: 'Practice questions you previously missed across mock tests. Answering correctly graduates them from your Mistake Notebook.', icon: 'fa-bullseye', questionCount: 50, subcategoriesCount: 0 },
+  { _id: 'cat_fia_84_topics', name: '🛡️ AD FIA & Inspector 84-Topic Syllabus (336 MCQs)', description: 'All 84 Official FIA AD & Inspector Syllabus Topics across English (10), Pak Studies (23), IQ (5), Islamic Studies (20), GK (20) & Computer (6).', icon: 'fa-user-shield', questionCount: 336, subcategoriesCount: 6 },
   { _id: 'cat_spsc_cce_2026', name: '🏛️ SPSC CCE-2026 Screening Paper (28 Nov 2026)', description: 'Official SPSC CCE-2026 Screening Test (Type-A | 28 Nov 2026): 186 Main MCQs + 20 Non-Muslim Comparative Religions MCQs with -0.25 negative marking.', icon: 'fa-file-circle-check', questionCount: 206, subcategoriesCount: 8 },
   { _id: 'cat_css_mpt', name: '🏛️ CSS MPT 200-Mark Official Screening Mock', description: 'Official FPSC CSS MPT 200-MCQ Screening Paper: Islamic Studies (20), English Vocabulary & Grammar (50), General Abilities/Math/IQ (60), and GK/Pak Affairs/Current Affairs/Everyday Science (70).', icon: 'fa-award', questionCount: 200, subcategoriesCount: 0 },
   { _id: 'cat_synonyms', name: 'English Synonyms', description: '2,000 High-Yield Synonym MCQs with complete academic definitions, parts of speech, and contextual example sentences for CSS, PMS, FPSC, PPSC, NTS, and GRE exams.', icon: 'fa-spell-check', questionCount: 2000, subcategoriesCount: 4 },
@@ -272,7 +281,7 @@ function syncQuizCoreFallbackGlobals() {
 }
 
 function populateCategoryDropdown(list) {
-    const specialIds = new Set(['cat_mistakes', 'cat_spsc_cce_2026', 'cat_css_mpt']);
+    const specialIds = new Set(['cat_mistakes', 'cat_fia_84_topics', 'cat_spsc_cce_2026', 'cat_css_mpt']);
     const specialCats = FALLBACK_CATEGORIES.filter(c => specialIds.has(c._id));
     const restCats = (Array.isArray(list) && list.length ? list : FALLBACK_CATEGORIES).filter(c => !specialIds.has(c._id));
     categoriesData = [...specialCats, ...restCats];
@@ -545,9 +554,17 @@ function generateFallbackQuiz(catName, subCat, count, difficulty) {
     const synMcqs = (typeof window !== 'undefined' && Array.isArray(window.SYNONYMS_MCQS)) ? window.SYNONYMS_MCQS : [];
     const antMcqs = (typeof window !== 'undefined' && Array.isArray(window.ANTONYMS_MCQS)) ? window.ANTONYMS_MCQS : [];
     const spscCce26 = (typeof window !== 'undefined' && Array.isArray(window.SPSC_CCE_2026_PAPER_MCQS)) ? window.SPSC_CCE_2026_PAPER_MCQS : [];
+    const fia84Mcqs = (typeof window !== 'undefined' && Array.isArray(window.FIA_AD_INSPECTOR_84_MCQS)) ? window.FIA_AD_INSPECTOR_84_MCQS : [];
     let pool = [];
 
     const normCat = (catName || '').toLowerCase();
+
+    if (normCat.includes('84-topic') || normCat.includes('cat_fia_84_topics')) {
+        const base = subCat
+            ? fia84Mcqs.filter(q => (q.sectionTitle && q.sectionTitle.toLowerCase() === subCat.toLowerCase()) || (q.subCategory && q.subCategory.toLowerCase().includes(subCat.toLowerCase())))
+            : [...fia84Mcqs];
+        return (base.length ? base : fia84Mcqs).slice(0, count);
+    }
 
     if (normCat.includes('spsc cce') || normCat.includes('cat_spsc_cce_2026')) {
         const base = subCat ? filterBySubCategory([...spscCce26], subCat) : spscCce26.filter(q => q.track !== 'non_muslim');
