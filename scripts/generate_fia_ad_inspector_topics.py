@@ -11,6 +11,11 @@ import json
 from pathlib import Path
 from fia_topics_part1 import SECTIONS_PART1
 from fia_topics_part2 import SECTIONS_PART2
+from isl_subcats_1_4 import SUBCATS_1_4
+from isl_subcats_5_8 import SUBCATS_5_8
+from isl_subcats_9_12 import SUBCATS_9_12
+from isl_subcats_13_16 import SUBCATS_13_16
+from isl_subcats_17_20 import SUBCATS_17_20
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_JS = ROOT / "frontend" / "js" / "data_fia_ad_inspector_topics.js"
@@ -20,12 +25,46 @@ def main():
     all_sections = SECTIONS_PART1 + SECTIONS_PART2
     assert len(all_sections) == 6, f"Expected 6 sections, got {len(all_sections)}"
 
+    isl_subcats = {}
+    for d in (SUBCATS_1_4, SUBCATS_5_8, SUBCATS_9_12, SUBCATS_13_16, SUBCATS_17_20):
+        isl_subcats.update(d)
+    isl_by_no = {idx: tuples[:50] for idx, (_, tuples) in enumerate(isl_subcats.items(), start=1)}
+
     total_topics = 0
     flat_mcqs = []
+    letters = ["A", "B", "C", "D"]
 
     for sec in all_sections:
         for topic in sec["topics"]:
             total_topics += 1
+            if sec["id"] == "islamic_studies" and topic["no"] in isl_by_no:
+                extra_mcqs = []
+                for q_idx, tup in enumerate(isl_by_no[topic["no"]], start=1):
+                    q_text, optA, optB, optC, optD, corr_letter, exp = tup
+                    raw_opts = {"A": optA, "B": optB, "C": optC, "D": optD}
+                    corr_val = raw_opts[corr_letter]
+                    distractors = [raw_opts[k] for k in letters if k != corr_letter]
+                    target_pos = (topic["no"] * 7 + q_idx * 3) % 4
+                    target_letter = letters[target_pos]
+                    ordered = []
+                    d_i = 0
+                    for pos in range(4):
+                        if pos == target_pos:
+                            ordered.append(corr_val)
+                        else:
+                            ordered.append(distractors[d_i])
+                            d_i += 1
+                    extra_mcqs.append({
+                        "q": q_text,
+                        "a": ordered[0],
+                        "b": ordered[1],
+                        "c": ordered[2],
+                        "d": ordered[3],
+                        "ans": target_letter,
+                        "exp": exp,
+                    })
+                topic["mcqs"] = topic["mcqs"][:4] + extra_mcqs
+
             sub_label = f"{sec['title']}: {topic['no']}. {topic['title']}"
             for idx, item in enumerate(topic["mcqs"], start=1):
                 qid = f"fia84_{topic['id']}_q{idx}"
@@ -55,7 +94,7 @@ def main():
                 })
 
     assert total_topics == 84, f"Expected 84 topics, got {total_topics}"
-    assert len(flat_mcqs) == 336, f"Expected 336 MCQs, got {len(flat_mcqs)}"
+    assert len(flat_mcqs) == 1336, f"Expected 1336 MCQs, got {len(flat_mcqs)}"
 
     js_content = (
         "/**\n"
