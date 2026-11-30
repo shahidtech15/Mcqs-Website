@@ -385,16 +385,19 @@
             <h1>Prepare Smarter. Learn Better. Succeed.</h1>
             <p class="ev-hero-sub">MCQ Questions &amp; Verified Solutions with Explanations for CSS, PMS, FPSC, FIA, SPSC, PPSC &amp; All Competitive Exams.</p>
             <div class="search-box-container">
-                <form id="searchForm" class="search-box" onsubmit="return false;" role="search">
+                <form id="searchForm" class="search-box" onsubmit="if(window.executeHeroSearch){window.executeHeroSearch();} return false;" role="search">
                     <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
-                    <input type="text" id="searchInput" placeholder="Search 16,000+ MCQs, subjects, FIA topics, laws or essays..." autocomplete="off" aria-label="Search MCQs and Study Resources" />
+                    <input type="search" id="searchInput" enterkeyhint="search" placeholder="Search 16,000+ MCQs, subjects, FIA topics, laws or essays..." autocomplete="off" aria-label="Search MCQs and Study Resources" />
                     <button type="button" id="clearSearchBtn" class="clear-search-btn hidden" title="Clear search" aria-label="Clear search">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
-                    <button type="button" id="searchBtn" class="btn-primary search-btn" aria-label="Submit search">
+                    <button type="submit" id="searchBtn" class="btn-primary search-btn" onclick="if(window.executeHeroSearch){window.executeHeroSearch();} return false;" aria-label="Submit search">
                         <i class="fa-solid fa-magnifying-glass"></i> <span>Search</span>
                     </button>
                 </form>
+
+                <!-- Instant Live Search Results Panel (Portals, Topics & Solved MCQs right below the search bar) -->
+                <div id="heroSearchResultsPanel" class="ev-search-results-panel hidden" aria-live="polite"></div>
 
                 <!-- 2x2 Mobile Quick-Launch Grid (Thumb-Friendly One-Tap Access) -->
                 <div class="ev-quick-launch-grid">

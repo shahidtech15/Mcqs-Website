@@ -58,7 +58,9 @@
         'js/data_aao.js',
         'js/data_islamiat_1000.js',
         'js/data_pedagogy_500.js',
-        'js/data_computer_fundamentals.js'
+        'js/data_computer_fundamentals.js',
+        'js/data_science_capsule.js',
+        'js/data_science_instruments.js'
       ];
     }
 

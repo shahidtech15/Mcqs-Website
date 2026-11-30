@@ -1151,6 +1151,13 @@ async function loadMcqs(page = 1) {
     const sectionTitle = document.querySelector('.latest-mcqs .section-title h2');
     if (sectionTitle) sectionTitle.innerText = heading;
 
+    // For search queries, immediately search all local frontend question banks (16,000+ MCQs)
+    // so search works 100% instantly without waiting on or failing when remote DB lacks static banks
+    if (currentFetchOptions.type === 'search') {
+      await renderSampleQuestionsFallback();
+      return;
+    }
+
     const response = await apiFetch(url);
     if (!response.ok) throw new Error('Failed to load questions from backend');
     const data = await response.json();
@@ -1158,13 +1165,13 @@ async function loadMcqs(page = 1) {
     const questions = Array.isArray(data) ? data : data.questions;
     const totalPages = data.totalPages || 1;
 
-    latestMcqsList.innerHTML = '';
-
+    // If remote DB has 0 questions for a static frontend category, fall back to static frontend banks
     if (!questions || questions.length === 0) {
-      latestMcqsList.innerHTML = '<p class="text-center" style="padding:20px; color:var(--text-light);">No questions found for this topic yet. Check back soon!</p>';
-      renderPagination(1, 1);
+      await renderSampleQuestionsFallback();
       return;
     }
+
+    latestMcqsList.innerHTML = '';
 
     questions.forEach((q, index) => {
       renderQuestionCard(q, index);
@@ -1214,6 +1221,7 @@ async function renderSampleQuestionsFallback() {
   const antMcqs = (typeof window !== 'undefined' && Array.isArray(window.ANTONYMS_MCQS)) ? window.ANTONYMS_MCQS : [];
   const spscCce26 = (typeof window !== 'undefined' && Array.isArray(window.SPSC_CCE_2026_PAPER_MCQS)) ? window.SPSC_CCE_2026_PAPER_MCQS : [];
   const fia84Mcqs = (typeof window !== 'undefined' && Array.isArray(window.FIA_AD_INSPECTOR_84_MCQS)) ? window.FIA_AD_INSPECTOR_84_MCQS : [];
+  const compFund = (typeof window !== 'undefined' && Array.isArray(window.COMPUTER_FUNDAMENTALS_MCQS)) ? window.COMPUTER_FUNDAMENTALS_MCQS : [];
   const isFia84 = categoryName.toLowerCase().includes('84-topic') || catId.toLowerCase().includes('cat_fia_84_topics');
   const isSpscCce26 = categoryName.toLowerCase().includes('spsc cce') || catId.toLowerCase().includes('cat_spsc_cce_2026');
   const isSynonyms = categoryName.toLowerCase().includes('synonym') || catId.toLowerCase().includes('cat_synonyms');
@@ -1455,10 +1463,14 @@ async function renderSampleQuestionsFallback() {
       ];
     }
   } else if (currentFetchOptions.type === 'search') {
-    const q = (currentFetchOptions.query || '').toLowerCase();
+    const q = (currentFetchOptions.query || '').trim().toLowerCase();
+    const tokens = q.split(/\s+/).filter(Boolean);
     const combinedPool = [
       ...fia84Mcqs,
+      ...islamiat1000,
       ...spscCce26,
+      ...pedagogy500,
+      ...compFund,
       ...all2200,
       ...FIA_AD_INVESTIGATION_MCQS,
       ...FIA_AD_LEGAL_MCQS,
@@ -1471,14 +1483,38 @@ async function renderSampleQuestionsFallback() {
       ...aiMcqs,
       ...worldOrgMcqs,
       ...CIVIL_SERVANTS_ACT_MCQS,
-      ...aao
+      ...aao,
+      ...sciInst,
+      ...sciCapsule,
+      ...examveda,
+      ...synMcqs,
+      ...antMcqs
     ];
-    pool = combinedPool.filter(m => 
-      m.questionText.toLowerCase().includes(q) || 
-      (m.subCategory && m.subCategory.toLowerCase().includes(q)) ||
-      (m.category && m.category.name && m.category.name.toLowerCase().includes(q)) ||
-      (m.options && Object.values(m.options).some(opt => opt && opt.toLowerCase().includes(q)))
-    );
+    const buildHaystack = (m) => {
+      if (!m || typeof m.questionText !== 'string') return '';
+      const catStr = m.category ? (typeof m.category === 'string' ? m.category : (m.category.name || '')) : '';
+      const subStr = typeof m.subCategory === 'string' ? m.subCategory : '';
+      const expStr = typeof m.explanation === 'string' ? m.explanation : '';
+      const optStr = m.options && typeof m.options === 'object'
+        ? Object.values(m.options).filter(v => typeof v === 'string').join(' ')
+        : '';
+      return `${m.questionText} ${catStr} ${subStr} ${optStr} ${expStr}`.toLowerCase();
+    };
+    pool = combinedPool.filter(m => {
+      const hay = buildHaystack(m);
+      if (!hay) return false;
+      if (hay.includes(q)) return true;
+      return tokens.length > 1 && tokens.every(t => hay.includes(t));
+    });
+    if (pool.length === 0 && tokens.length > 1) {
+      pool = combinedPool.filter(m => {
+        const hay = buildHaystack(m);
+        return hay && tokens.some(t => t.length >= 3 && hay.includes(t));
+      });
+    }
+    if (typeof window.renderHeroSearchPanel === 'function') {
+      window.renderHeroSearchPanel(currentFetchOptions.query || '', pool);
+    }
   } else {
     // Latest MCQs feed: include representative sample across subjects
     pool = all2200.length > 0
@@ -1747,34 +1783,155 @@ window.checkAnswer = function (element, selectedLetter, correctLetter, questionI
 
 
 
+// Instant Hero Search Results Panel Renderer (Portals + Top Solved MCQs right below the search bar)
+window.renderHeroSearchPanel = function (rawQuery, matchedMcqs) {
+  const panel = document.getElementById('heroSearchResultsPanel');
+  if (!panel) return;
+  const q = (rawQuery || '').trim();
+  if (!q) {
+    panel.classList.add('hidden');
+    panel.innerHTML = '';
+    return;
+  }
+
+  const qLower = q.toLowerCase();
+  const tokens = qLower.split(/\s+/).filter(Boolean);
+
+  // 1. Find matching Subject / Topic links from the ExamVeda directory & Categories
+  const dirLinks = [];
+  const seenHrefs = new Set();
+  document.querySelectorAll('#evSubjectGrid .ev-topic-list a, .hub-cat-links a').forEach(a => {
+    const text = (a.textContent || '').trim();
+    const href = a.getAttribute('href') || '';
+    if (!text || !href || seenHrefs.has(href + text)) return;
+    const hay = (text + ' ' + href).toLowerCase();
+    if (hay.includes(qLower) || (tokens.length > 0 && tokens.every(t => hay.includes(t)))) {
+      seenHrefs.add(href + text);
+      dirLinks.push({ title: text, href, onclick: a.getAttribute('onclick') || '' });
+    }
+  });
+
+  const mcqs = Array.isArray(matchedMcqs) ? matchedMcqs : null;
+  const topMcqs = mcqs ? mcqs.slice(0, 4) : [];
+
+  const linksHtml = dirLinks.slice(0, 6).map(item => `
+    <a href="${escapeHtml(item.href)}" class="ev-srp-link" ${item.onclick ? `onclick="${escapeHtml(item.onclick)}"` : ''}>
+      <i class="fa-solid fa-arrow-up-right-from-square"></i>
+      <span>${escapeHtml(item.title)}</span>
+    </a>
+  `).join('');
+
+  const mcqsHtml = topMcqs.map((m, idx) => {
+    const corrKey = m.correctAnswer || 'A';
+    const corrVal = (m.options && m.options[corrKey]) ? m.options[corrKey] : corrKey;
+    const catLabel = m.subCategory || (m.category && m.category.name) || 'Exam MCQ';
+    return `
+      <div class="ev-srp-mcq-item">
+        <div class="ev-srp-mcq-q"><strong>Q${idx + 1}.</strong> ${escapeHtml(m.questionText)}</div>
+        <div class="ev-srp-mcq-meta">
+          <span class="ev-srp-ans"><i class="fa-solid fa-circle-check"></i> Ans: <strong>${escapeHtml(corrKey)} — ${escapeHtml(corrVal)}</strong></span>
+          <span class="ev-srp-cat">${escapeHtml(catLabel)}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  panel.classList.remove('hidden');
+  panel.innerHTML = `
+    <div class="ev-srp-header">
+      <div>
+        <strong><i class="fa-solid fa-magnifying-glass"></i> Search Results for "${escapeHtml(q)}"</strong>
+        <span class="ev-srp-count">${mcqs ? `${mcqs.length} Solved MCQs` : 'Searching question banks...'}${dirLinks.length ? ` &bull; ${dirLinks.length} Study Portals` : ''}</span>
+      </div>
+      <button type="button" class="ev-srp-close" onclick="document.getElementById('heroSearchResultsPanel').classList.add('hidden')" aria-label="Close search results">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    ${dirLinks.length > 0 ? `
+      <div class="ev-srp-section">
+        <div class="ev-srp-label">Matching Subject Portals &amp; Study Hubs</div>
+        <div class="ev-srp-links-grid">${linksHtml}</div>
+      </div>
+    ` : ''}
+    <div class="ev-srp-section">
+      <div class="ev-srp-label">${mcqs ? (mcqs.length > 0 ? `Top Matching Solved MCQs (${mcqs.length} found)` : 'No exact MCQ match found — try a shorter keyword like "Quran", "FIA", "Article", "Capital", or "RAM"') : 'Loading matching MCQs...'}</div>
+      ${mcqsHtml ? `<div class="ev-srp-mcq-list">${mcqsHtml}</div>` : ''}
+    </div>
+    ${mcqs && mcqs.length > 0 ? `
+      <div class="ev-srp-footer">
+        <button type="button" class="btn-primary ev-srp-viewall" onclick="window.scrollToSection('.latest-mcqs'); document.getElementById('heroSearchResultsPanel').classList.add('hidden');">
+          <i class="fa-solid fa-list-check"></i> Practice All ${mcqs.length} Matching MCQs Below &darr;
+        </button>
+      </div>
+    ` : ''}
+  `;
+};
+
 // Setup Search Functionality
 function setupSearch() {
   const searchInputEl = document.getElementById('searchInput');
   const searchBtnEl = document.getElementById('searchBtn');
   const clearSearchBtnEl = document.getElementById('clearSearchBtn');
   const searchFormEl = document.getElementById('searchForm');
+  const panelEl = document.getElementById('heroSearchResultsPanel');
 
-  if (!searchInputEl || !searchBtnEl) return;
+  if (!searchInputEl) return;
 
-  const handleSearch = () => {
+  const handleSearch = (shouldScroll = false) => {
     const query = searchInputEl.value.trim();
     if (query) {
       if (clearSearchBtnEl) clearSearchBtnEl.classList.remove('hidden');
-      fetchSearchedMcqs(query);
+      window.renderHeroSearchPanel(query, null);
+      currentFetchOptions = { type: 'search', query };
+      loadMcqs(1).then(() => {
+        if (shouldScroll) {
+          const panel = document.getElementById('heroSearchResultsPanel');
+          if (panel && !panel.classList.contains('hidden')) {
+            window.scrollToSection('#searchForm', 75);
+          } else {
+            window.scrollToSection('.latest-mcqs');
+          }
+        }
+      });
     } else {
       if (clearSearchBtnEl) clearSearchBtnEl.classList.add('hidden');
+      if (panelEl) {
+        panelEl.classList.add('hidden');
+        panelEl.innerHTML = '';
+      }
       fetchLatestMcqs();
     }
   };
 
-  searchBtnEl.addEventListener('click', handleSearch);
+  window.executeHeroSearch = () => handleSearch(true);
 
+  if (searchBtnEl) {
+    searchBtnEl.addEventListener('click', (e) => {
+      e.preventDefault();
+      handleSearch(true);
+    });
+  }
+
+  let liveSearchTimer = null;
   searchInputEl.addEventListener('input', () => {
+    const val = searchInputEl.value.trim();
     if (clearSearchBtnEl) {
-      if (searchInputEl.value.trim().length > 0) {
+      if (val.length > 0) {
         clearSearchBtnEl.classList.remove('hidden');
       } else {
         clearSearchBtnEl.classList.add('hidden');
+      }
+    }
+    clearTimeout(liveSearchTimer);
+    if (val.length >= 2) {
+      window.renderHeroSearchPanel(val, null);
+      liveSearchTimer = setTimeout(() => {
+        handleSearch(false);
+      }, 280);
+    } else if (val.length === 0) {
+      if (panelEl) {
+        panelEl.classList.add('hidden');
+        panelEl.innerHTML = '';
       }
     }
   });
@@ -1782,14 +1939,18 @@ function setupSearch() {
   searchInputEl.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
-      handleSearch();
+      clearTimeout(liveSearchTimer);
+      handleSearch(true);
+    } else if (e.key === 'Escape' && panelEl) {
+      panelEl.classList.add('hidden');
     }
   });
 
   if (searchFormEl) {
     searchFormEl.addEventListener('submit', (e) => {
       e.preventDefault();
-      handleSearch();
+      clearTimeout(liveSearchTimer);
+      handleSearch(true);
     });
   }
 
@@ -1797,6 +1958,10 @@ function setupSearch() {
     clearSearchBtnEl.addEventListener('click', () => {
       searchInputEl.value = '';
       clearSearchBtnEl.classList.add('hidden');
+      if (panelEl) {
+        panelEl.classList.add('hidden');
+        panelEl.innerHTML = '';
+      }
       searchInputEl.focus();
       fetchLatestMcqs();
     });
