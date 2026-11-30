@@ -1240,6 +1240,22 @@
                     .replace(/'/g, '&#039;');
             }
 
+            // Check URL param or homepage preselected subcategory
+            try {
+                const urlSub = new URLSearchParams(window.location.search).get('subcat');
+                const preSub = urlSub || localStorage.getItem('isl_pre_subcat');
+                if (preSub) {
+                    localStorage.removeItem('isl_pre_subcat');
+                    const matchBtn = Array.from(subcatsBar.querySelectorAll('.isl-subcat-pill'))
+                        .find(p => p.getAttribute('data-subcat') === preSub);
+                    if (matchBtn) {
+                        subcatsBar.querySelectorAll('.isl-subcat-pill').forEach(p => p.classList.remove('active'));
+                        matchBtn.classList.add('active');
+                        currentFilterSubcat = preSub;
+                    }
+                }
+            } catch (e) {}
+
             // Initial render
             render();
         });

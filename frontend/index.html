@@ -379,56 +379,288 @@
         </div>
     </nav>
 
-        <!-- Hero Section -->
-    <section class="hero">
+        <!-- Hero Section (Compact Mobile-First ExamVeda Style) -->
+    <section class="hero ev-hero">
         <div class="container hero-content">
             <h1>Prepare Smarter. Learn Better. Succeed.</h1>
-            <p>Your complete destination for CSS, PMS, FPSC, SPSC and other competitive examinations. Practice thousands of MCQs, explore interactive educational tools and access comprehensive study resources.</p>
+            <p class="ev-hero-sub">MCQ Questions &amp; Verified Solutions with Explanations for CSS, PMS, FPSC, FIA, SPSC, PPSC &amp; All Competitive Exams.</p>
             <div class="search-box-container">
                 <form id="searchForm" class="search-box" onsubmit="return false;" role="search">
                     <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
-                    <input type="text" id="searchInput" placeholder="Search 15,000+ MCQs, Constitution articles, essays, maps &amp; study tools (or press Ctrl+K)..." autocomplete="off" aria-label="Search MCQs and Study Resources" />
+                    <input type="text" id="searchInput" placeholder="Search 16,000+ MCQs, subjects, FIA topics, laws or essays..." autocomplete="off" aria-label="Search MCQs and Study Resources" />
                     <button type="button" id="clearSearchBtn" class="clear-search-btn hidden" title="Clear search" aria-label="Clear search">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                     <button type="button" id="searchBtn" class="btn-primary search-btn" aria-label="Submit search">
-                        <i class="fa-solid fa-magnifying-glass"></i> Search
+                        <i class="fa-solid fa-magnifying-glass"></i> <span>Search</span>
                     </button>
                 </form>
 
-                <!-- Primary Hero Action Buttons (Section 4.2) -->
-                <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:18px 0 14px;">
-                    <a href="quiz.html" class="btn-primary" style="padding:11px 22px; border-radius:10px; font-weight:700; font-size:0.92rem; display:inline-flex; align-items:center; gap:8px; text-decoration:none; box-shadow:0 4px 14px rgba(37,99,235,0.28);">
-                        <i class="fa-solid fa-circle-play"></i> Start MCQ Practice
+                <!-- 2x2 Mobile Quick-Launch Grid (Thumb-Friendly One-Tap Access) -->
+                <div class="ev-quick-launch-grid">
+                    <a href="fia-ad-inspector-syllabus-hub.html" class="ev-launch-card ev-launch-emerald">
+                        <i class="fa-solid fa-user-shield"></i>
+                        <div>
+                            <strong>FIA AD &amp; Inspector</strong>
+                            <span>84 Topics &bull; 1,336 MCQs</span>
+                        </div>
                     </a>
-                    <a href="#study-resources" style="background:#ffffff; color:#1e3a8a; border:1.5px solid #cbd5e1; padding:11px 20px; border-radius:10px; font-weight:700; font-size:0.92rem; display:inline-flex; align-items:center; gap:8px; text-decoration:none;">
-                        <i class="fa-solid fa-book-open"></i> Explore Study Resources
+                    <a href="islamiat-mcqs.html" class="ev-launch-card ev-launch-teal">
+                        <i class="fa-solid fa-kaaba"></i>
+                        <div>
+                            <strong>Islamiat 2,000 Bank</strong>
+                            <span>30 Subcats &bull; Solved</span>
+                        </div>
                     </a>
-                    <a href="#tools-hub" style="background:#0f766e; color:#ffffff; padding:11px 20px; border-radius:10px; font-weight:700; font-size:0.92rem; display:inline-flex; align-items:center; gap:8px; text-decoration:none;">
-                        <i class="fa-solid fa-compass"></i> Explore Interactive Tools
+                    <a href="quiz.html" class="ev-launch-card ev-launch-blue">
+                        <i class="fa-solid fa-bolt"></i>
+                        <div>
+                            <strong>Timed Mock Quiz</strong>
+                            <span>16,000+ Exam MCQs</span>
+                        </div>
+                    </a>
+                    <a href="spsc-cce-2026-screening-paper.html" class="ev-launch-card ev-launch-indigo">
+                        <i class="fa-solid fa-file-circle-check"></i>
+                        <div>
+                            <strong>SPSC CCE-2026 Paper</strong>
+                            <span>206 Solved &bull; OMR Key</span>
+                        </div>
                     </a>
                 </div>
 
-                <div class="search-suggestions-chips" aria-label="Popular search topics">
-                    <span class="suggestion-label"><i class="fa-solid fa-fire"></i> Quick Access:</span>
-                    <button type="button" class="search-chip" onclick="window.location.href='fia-ad-inspector-syllabus-hub.html'" style="font-weight:700; border-color:#047857; color:#047857;"><i class="fa-solid fa-user-shield"></i> NEW: AD FIA &amp; Inspector 84-Topic Hub</button>
-                    <button type="button" class="search-chip" onclick="window.location.href='spsc-cce-2026-screening-paper.html'" style="font-weight:700; border-color:#0f4c81; color:#0f4c81;"><i class="fa-solid fa-file-circle-check"></i> TODAY: SPSC CCE-2026 Paper (28 Nov)</button>
+                <!-- Single-Row Horizontal Swipeable Chips on Mobile -->
+                <div class="search-suggestions-chips ev-swipe-chips" aria-label="Popular search topics">
+                    <span class="suggestion-label"><i class="fa-solid fa-fire"></i> Trending:</span>
+                    <button type="button" class="search-chip" onclick="window.location.href='fia-ad-inspector-syllabus-hub.html'" style="font-weight:700; border-color:#047857; color:#047857;"><i class="fa-solid fa-user-shield"></i> AD FIA 84-Topic Hub</button>
+                    <button type="button" class="search-chip" onclick="window.location.href='islamiat-mcqs.html'" style="font-weight:700; border-color:#059669; color:#059669;"><i class="fa-solid fa-kaaba"></i> 2,000 Islamiat MCQs</button>
+                    <button type="button" class="search-chip" onclick="window.location.href='spsc-cce-2026-screening-paper.html'" style="font-weight:700; border-color:#0f4c81; color:#0f4c81;"><i class="fa-solid fa-file-circle-check"></i> SPSC CCE-2026 Paper</button>
                     <button type="button" class="search-chip" onclick="window.location.href='quiz.html?categoryId=cat_css_mpt'" style="font-weight:700; border-color:#1e3a8a; color:#1e3a8a;"><i class="fa-solid fa-award"></i> CSS MPT 200-Mark Mock</button>
+                    <button type="button" class="search-chip" onclick="window.location.href='fia-sample-papers.html'" style="font-weight:700; border-color:#0284c7; color:#0284c7;"><i class="fa-solid fa-file-shield"></i> FIA 20 Sample Papers</button>
                     <button type="button" class="search-chip" onclick="window.location.href='css-essays-2026.html'" style="font-weight:700; border-color:#002b66; color:#002b66;"><i class="fa-solid fa-pen-nib"></i> CSS 2026 Solved Essays</button>
                     <button type="button" class="search-chip" onclick="window.location.href='constitution-explorer.html'" style="font-weight:700; border-color:#0f766e; color:#0f766e;"><i class="fa-solid fa-scale-balanced"></i> Constitution Explorer</button>
-                    <button type="button" class="search-chip" onclick="window.location.href='pakistan-map.html'" style="font-weight:700; border-color:#047857; color:#047857;"><i class="fa-solid fa-map"></i> Pakistan Geography Map</button>
+                    <button type="button" class="search-chip" onclick="window.location.href='pakistan-map.html'" style="font-weight:700; border-color:#047857; color:#047857;"><i class="fa-solid fa-map"></i> Pakistan Map</button>
                     <button type="button" class="search-chip" onclick="window.location.href='periodic-table.html'" style="font-weight:700; border-color:#7c3aed; color:#7c3aed;"><i class="fa-solid fa-atom"></i> Periodic Table</button>
-                    <button type="button" class="search-chip" onclick="window.location.href='recruitment-prep.html'" style="font-weight:700; border-color:#0f766e; color:#0f766e;"><i class="fa-solid fa-briefcase"></i> FPSC &amp; FIA Prep</button>
-                    <button type="button" class="search-chip" onclick="window.location.href='guess-pkr-price-game.html'" style="font-weight:700; border-color:#d97706; color:#d97706;"><i class="fa-solid fa-sack-dollar"></i> Guess Price &amp; Salary in PKR</button>
-                    <button type="button" class="search-chip" onclick="window.location.href='ai-tech-essays.html'" style="font-weight:700; border-color:#4f46e5; color:#4f46e5;"><i class="fa-solid fa-microchip"></i> 14 AI &amp; Tech Master Essays</button>
-                    <button type="button" class="search-chip" onclick="window.location.href='climate-change-essays.html'" style="font-weight:700; border-color:#059669; color:#059669;"><i class="fa-solid fa-leaf"></i> 10 Climate Master Essays</button>
-                    <button type="button" class="search-chip" onclick="window.location.href='english-prep.html'" style="font-weight:700; border-color:#2563eb; color:#2563eb;"><i class="fa-solid fa-spell-check"></i> English Prep &amp; Daily Vocab</button>
-                    <button type="button" class="search-chip" onclick="window.location.href='latest-jobs.html#fpsc-fia-superintendent-2026'" style="font-weight:700; border-color:#059669; color:#059669;"><i class="fa-solid fa-award"></i> NEW: FIA Superintendent (BS-16) Result</button>
+                    <button type="button" class="search-chip" onclick="window.location.href='math-mcqs.html'" style="font-weight:700; border-color:#d97706; color:#d97706;"><i class="fa-solid fa-calculator"></i> Math MCQs</button>
+                    <button type="button" class="search-chip" onclick="window.location.href='pedagogy-mcqs.html'" style="font-weight:700; border-color:#4f46e5; color:#4f46e5;"><i class="fa-solid fa-chalkboard-user"></i> Pedagogy 500 MCQs</button>
                     <button type="button" class="search-chip" onclick="window.location.href='latest-jobs.html'" style="font-weight:700; border-color:#e11d48; color:#e11d48;"><i class="fa-solid fa-bullhorn"></i> Jobs &amp; Scholarships</button>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- ═══ EXAMVEDA-STYLE MOBILE-FIRST SUBJECT & MCQ DIRECTORY ═══ -->
+    <section id="examveda-directory" class="ev-directory-section">
+        <div class="container">
+            <div class="ev-dir-top">
+                <div>
+                    <h2 class="ev-dir-title"><i class="fa-solid fa-layer-group"></i> MCQ Questions &amp; Solutions by Subject</h2>
+                    <p class="ev-dir-subtitle">Tap any subject or sub-topic below to start practicing solved MCQs with step-by-step explanations.</p>
+                </div>
+                <div class="ev-dir-filter-tabs" id="evDirTabs" role="tablist">
+                    <button type="button" class="ev-tab-btn active" data-ev-filter="all">All Subjects</button>
+                    <button type="button" class="ev-tab-btn" data-ev-filter="core">Core MCQs</button>
+                    <button type="button" class="ev-tab-btn" data-ev-filter="exams">FIA / FPSC / CSS</button>
+                    <button type="button" class="ev-tab-btn" data-ev-filter="tech">Science &amp; IT</button>
+                    <button type="button" class="ev-tab-btn" data-ev-filter="essays">Essays &amp; Tools</button>
+                </div>
+            </div>
+
+            <div class="ev-subject-grid" id="evSubjectGrid">
+                <!-- 1. Competitive Exams & Past Papers -->
+                <div class="ev-subject-card" data-ev-cat="exams">
+                    <div class="ev-card-head" onclick="toggleEvCard(this)">
+                        <div class="ev-head-left">
+                            <span class="ev-icon" style="background:#ecfdf5; color:#047857;"><i class="fa-solid fa-user-shield"></i></span>
+                            <div>
+                                <h3>Competitive Exams &amp; Past Papers</h3>
+                                <span class="ev-count-tag">84-Topic FIA Hub &bull; 20 Sample Papers</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-down ev-chevron"></i>
+                    </div>
+                    <ul class="ev-topic-list">
+                        <li><a href="fia-ad-inspector-syllabus-hub.html"><span><i class="fa-solid fa-shield-halved"></i> AD FIA &amp; Inspector 84-Topic Syllabus Hub</span><span class="ev-pill-badge ev-badge-green">1,336 MCQs</span></a></li>
+                        <li><a href="fia-sample-papers.html"><span><i class="fa-solid fa-file-shield"></i> FIA Assistant Director 20 Sample Papers</span><span class="ev-pill-badge">2,000 MCQs</span></a></li>
+                        <li><a href="spsc-cce-2026-screening-paper.html"><span><i class="fa-solid fa-file-circle-check"></i> SPSC CCE-2026 Screening Paper (Type-A)</span><span class="ev-pill-badge ev-badge-blue">206 MCQs</span></a></li>
+                        <li><a href="quiz.html?categoryId=cat_css_mpt"><span><i class="fa-solid fa-award"></i> FPSC CSS MPT 200-Mark Screening Mock</span><span class="ev-pill-badge">200 Marks</span></a></li>
+                        <li><a href="quiz.html?categoryName=FIA%20Assistant%20Director%20Investigation"><span><i class="fa-solid fa-user-secret"></i> FIA AD Investigation &amp; FIA Act 1974</span><span class="ev-pill-badge">210 MCQs</span></a></li>
+                        <li><a href="quiz.html?categoryName=FIA%20Assistant%20Director%20Legal"><span><i class="fa-solid fa-gavel"></i> FIA AD Legal (PPC, CrPC, QSO, AMLA)</span><span class="ev-pill-badge">210 MCQs</span></a></li>
+                        <li><a href="quiz.html?categoryName=Assistant%20Audit%20Officer%20(BS-17)"><span><i class="fa-solid fa-file-invoice-dollar"></i> Assistant Audit Officer (BS-17) Bank</span><span class="ev-pill-badge">750 MCQs</span></a></li>
+                        <li><a href="recruitment-prep.html"><span><i class="fa-solid fa-briefcase"></i> Recruitment Prep Hub &amp; Past Papers</span><span class="ev-pill-badge">Open Hub</span></a></li>
+                    </ul>
+                </div>
+
+                <!-- 2. Islamic Studies (Islamiat) -->
+                <div class="ev-subject-card" data-ev-cat="core">
+                    <div class="ev-card-head" onclick="toggleEvCard(this)">
+                        <div class="ev-head-left">
+                            <span class="ev-icon" style="background:#ecfdf5; color:#059669;"><i class="fa-solid fa-kaaba"></i></span>
+                            <div>
+                                <h3>Islamic Studies (Islamiat MCQs)</h3>
+                                <span class="ev-count-tag">2,100+ Solved MCQs &bull; 30 Subcategories</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-down ev-chevron"></i>
+                    </div>
+                    <ul class="ev-topic-list">
+                        <li><a href="islamiat-mcqs.html"><span><i class="fa-solid fa-star-and-crescent"></i> Complete 2,000 Islamiat MCQs Master Bank</span><span class="ev-pill-badge ev-badge-green">2,000 MCQs</span></a></li>
+                        <li><a href="islamiat-mcqs.html" onclick="localStorage.setItem('isl_pre_subcat','1. Basic Information about Holy Quran')"><span><i class="fa-solid fa-book-quran"></i> Holy Quran, Surahs &amp; Sciences</span><span class="ev-pill-badge">170 MCQs</span></a></li>
+                        <li><a href="islamiat-mcqs.html" onclick="localStorage.setItem('isl_pre_subcat','2. Basic Information about Hadith & Sunnah')"><span><i class="fa-solid fa-scroll"></i> Hadith, Sunnah &amp; Sihah-e-Sitta</span><span class="ev-pill-badge">200 MCQs</span></a></li>
+                        <li><a href="islamiat-mcqs.html" onclick="localStorage.setItem('isl_pre_subcat','3. Basic Information about Sharia Law (Inheritance, Qisas & Diyat, Tazir, Zakat System)')"><span><i class="fa-solid fa-scale-balanced"></i> Sharia Law: Inheritance, Qisas, Diyat &amp; Zakat</span><span class="ev-pill-badge">130 MCQs</span></a></li>
+                        <li><a href="islamiat-mcqs.html" onclick="localStorage.setItem('isl_pre_subcat','5. Life of Holy Prophet (P.B.U.H)')"><span><i class="fa-solid fa-mosque"></i> Life of Holy Prophet (PBUH) &amp; Ghazwat</span><span class="ev-pill-badge">350 MCQs</span></a></li>
+                        <li><a href="islamiat-mcqs.html" onclick="localStorage.setItem('isl_pre_subcat','6. Khilafat-e-Rashida')"><span><i class="fa-solid fa-crown"></i> Khilafat-e-Rashida, Umayyads &amp; Abbasids</span><span class="ev-pill-badge">220 MCQs</span></a></li>
+                        <li><a href="islamiat-mcqs.html" onclick="localStorage.setItem('isl_pre_subcat','11. Questions about Hajj')"><span><i class="fa-solid fa-moon"></i> Hajj, Roza/Ramzan, Angels &amp; Prophets</span><span class="ev-pill-badge">320 MCQs</span></a></li>
+                        <li><a href="islamiat-mcqs.html" onclick="localStorage.setItem('isl_pre_subcat','10. OIC (Organization of Islamic Cooperation)')"><span><i class="fa-solid fa-globe"></i> OIC, Spain, Books, Landmarks &amp; Indo-Pak</span><span class="ev-pill-badge">300 MCQs</span></a></li>
+                    </ul>
+                </div>
+
+                <!-- 3. English Grammar & Verbal Ability -->
+                <div class="ev-subject-card" data-ev-cat="core">
+                    <div class="ev-card-head" onclick="toggleEvCard(this)">
+                        <div class="ev-head-left">
+                            <span class="ev-icon" style="background:#eff6ff; color:#2563eb;"><i class="fa-solid fa-spell-check"></i></span>
+                            <div>
+                                <h3>English &amp; Verbal Ability</h3>
+                                <span class="ev-count-tag">5,800+ MCQs &bull; Grammar &amp; Vocabulary</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-down ev-chevron"></i>
+                    </div>
+                    <ul class="ev-topic-list">
+                        <li><a href="quiz.html?categoryName=English%20Synonyms"><span><i class="fa-solid fa-check-double"></i> High-Yield English Synonyms Bank</span><span class="ev-pill-badge ev-badge-blue">2,000 MCQs</span></a></li>
+                        <li><a href="quiz.html?categoryName=English%20Antonyms"><span><i class="fa-solid fa-arrows-split-up-and-left"></i> High-Yield English Antonyms Bank</span><span class="ev-pill-badge ev-badge-blue">2,000 MCQs</span></a></li>
+                        <li><a href="quiz.html?categoryName=English"><span><i class="fa-solid fa-book-open"></i> Sentence Completion, Correction &amp; Errors</span><span class="ev-pill-badge">1,889 MCQs</span></a></li>
+                        <li><a href="grammar-rules.html#sec-voice"><span><i class="fa-solid fa-repeat"></i> Active &amp; Passive Voice Rules + Drills</span><span class="ev-pill-badge">Handbook</span></a></li>
+                        <li><a href="grammar-rules.html#sec-narration"><span><i class="fa-solid fa-comments"></i> Direct &amp; Indirect Speech (Narration)</span><span class="ev-pill-badge">Handbook</span></a></li>
+                        <li><a href="grammar-rules.html#sec-prepositions"><span><i class="fa-solid fa-location-crosshairs"></i> Prepositions, Idioms &amp; Pair of Words</span><span class="ev-pill-badge">Rules + Quiz</span></a></li>
+                        <li><a href="english-prep.html"><span><i class="fa-solid fa-language"></i> Competitive English &amp; Daily Vocabulary</span><span class="ev-pill-badge">Practice</span></a></li>
+                        <li><a href="written-prep.html#sec-precis"><span><i class="fa-solid fa-compress"></i> Précis Writing, Report Writing &amp; Para</span><span class="ev-pill-badge">Guide</span></a></li>
+                    </ul>
+                </div>
+
+                <!-- 4. General Knowledge & Current Affairs -->
+                <div class="ev-subject-card" data-ev-cat="core">
+                    <div class="ev-card-head" onclick="toggleEvCard(this)">
+                        <div class="ev-head-left">
+                            <span class="ev-icon" style="background:#f0f9ff; color:#0284c7;"><i class="fa-solid fa-globe"></i></span>
+                            <div>
+                                <h3>General Knowledge &amp; Current Affairs</h3>
+                                <span class="ev-count-tag">4,800+ MCQs &bull; World GK &amp; 2026 Updates</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-down ev-chevron"></i>
+                    </div>
+                    <ul class="ev-topic-list">
+                        <li><a href="quiz.html?categoryName=General%20Knowledge"><span><i class="fa-solid fa-earth-americas"></i> Complete General Knowledge Master Bank</span><span class="ev-pill-badge ev-badge-blue">4,005 MCQs</span></a></li>
+                        <li><a href="quiz.html?categoryName=Current%20Affairs"><span><i class="fa-solid fa-newspaper"></i> Pakistan &amp; World Current Affairs (2025–26)</span><span class="ev-pill-badge">779 MCQs</span></a></li>
+                        <li><a href="quiz.html?categoryName=World%20Organizations"><span><i class="fa-solid fa-sitemap"></i> International Organizations (UN, EU, NATO, OIC)</span><span class="ev-pill-badge">100 MCQs</span></a></li>
+                        <li><a href="quiz.html?categoryName=Geography"><span><i class="fa-solid fa-mountain-sun"></i> World Geography: Rivers, Deserts &amp; Forests</span><span class="ev-pill-badge">177 MCQs</span></a></li>
+                        <li><a href="international-organizations-explorer.html"><span><i class="fa-solid fa-building-columns"></i> Int'l Organizations &amp; Treaties Explorer</span><span class="ev-pill-badge">10 Blocs</span></a></li>
+                        <li><a href="world-map.html"><span><i class="fa-solid fa-map-location-dot"></i> Capitals, Currencies &amp; 180 Countries Map</span><span class="ev-pill-badge">Interactive</span></a></li>
+                        <li><a href="topic-united-nations.html"><span><i class="fa-solid fa-flag"></i> One-Topic Master Dossiers: UN, EU &amp; NATO</span><span class="ev-pill-badge">150 MCQs</span></a></li>
+                        <li><a href="daily-fact.html"><span><i class="fa-solid fa-lightbulb"></i> Famous Personalities, Nobel Winners &amp; Facts</span><span class="ev-pill-badge">Daily</span></a></li>
+                    </ul>
+                </div>
+
+                <!-- 5. Quantitative Aptitude, Math & I.Q. -->
+                <div class="ev-subject-card" data-ev-cat="core">
+                    <div class="ev-card-head" onclick="toggleEvCard(this)">
+                        <div class="ev-head-left">
+                            <span class="ev-icon" style="background:#fffbeb; color:#d97706;"><i class="fa-solid fa-calculator"></i></span>
+                            <div>
+                                <h3>Aptitude, Mathematics &amp; I.Q.</h3>
+                                <span class="ev-count-tag">400+ Solved Problems &bull; 46 Sub-Topics</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-down ev-chevron"></i>
+                    </div>
+                    <ul class="ev-topic-list">
+                        <li><a href="math-mcqs.html"><span><i class="fa-solid fa-square-root-variable"></i> Complete Quantitative Mathematics Portal</span><span class="ev-pill-badge ev-badge-amber">324 MCQs</span></a></li>
+                        <li><a href="math-tricks.html"><span><i class="fa-solid fa-wand-magic-sparkles"></i> Fast Math Shortcut Tricks &amp; Formulas</span><span class="ev-pill-badge">Shortcuts</span></a></li>
+                        <li><a href="quiz.html?categoryName=Mathematics"><span><i class="fa-solid fa-percent"></i> Ratio, Percentage, Average &amp; Profit/Loss</span><span class="ev-pill-badge">Practice</span></a></li>
+                        <li><a href="quiz.html?categoryName=Mathematics"><span><i class="fa-solid fa-train"></i> Word Problems: Age, Work, Speed &amp; Trains</span><span class="ev-pill-badge">Practice</span></a></li>
+                        <li><a href="quiz.html?categoryName=Mathematics"><span><i class="fa-solid fa-coins"></i> Simple &amp; Compound Interest, Partnership</span><span class="ev-pill-badge">Practice</span></a></li>
+                        <li><a href="quiz.html?categoryName=Mathematics"><span><i class="fa-solid fa-superscript"></i> Algebra, Equations, Limits &amp; Calculus</span><span class="ev-pill-badge">Practice</span></a></li>
+                        <li><a href="quiz.html?categoryName=IQ%20%26%20Analytical%20Reasoning"><span><i class="fa-solid fa-brain"></i> I.Q., Coding-Decoding, Series &amp; Graphs</span><span class="ev-pill-badge">77 MCQs</span></a></li>
+                        <li><a href="fia-ad-inspector-syllabus-hub.html"><span><i class="fa-solid fa-chart-Simple"></i> FIA I.Q. &amp; Diagnostic Test Sub-Topics</span><span class="ev-pill-badge">5 Topics</span></a></li>
+                    </ul>
+                </div>
+
+                <!-- 6. Pakistan Studies & Sindh GK -->
+                <div class="ev-subject-card" data-ev-cat="core">
+                    <div class="ev-card-head" onclick="toggleEvCard(this)">
+                        <div class="ev-head-left">
+                            <span class="ev-icon" style="background:#ecfdf5; color:#047857;"><i class="fa-solid fa-flag"></i></span>
+                            <div>
+                                <h3>Pakistan Studies &amp; Provincial GK</h3>
+                                <span class="ev-count-tag">400+ MCQs &bull; 23 FIA Pak Studies Topics</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-down ev-chevron"></i>
+                    </div>
+                    <ul class="ev-topic-list">
+                        <li><a href="quiz.html?categoryName=Pakistan%20Affairs"><span><i class="fa-solid fa-landmark"></i> Pakistan Affairs Complete MCQ Bank</span><span class="ev-pill-badge ev-badge-green">284 MCQs</span></a></li>
+                        <li><a href="fia-ad-inspector-syllabus-hub.html"><span><i class="fa-solid fa-list-check"></i> All 23 FIA Pakistan Studies Sub-Topics</span><span class="ev-pill-badge">Notes + MCQs</span></a></li>
+                        <li><a href="pakistan-map.html"><span><i class="fa-solid fa-map"></i> Geography: Dams, Mountains, Deserts &amp; Ports</span><span class="ev-pill-badge">62 Features</span></a></li>
+                        <li><a href="timeline.html"><span><i class="fa-solid fa-timeline"></i> Pakistan Movement (712–1947) &amp; Quaid/Iqbal</span><span class="ev-pill-badge">Timeline</span></a></li>
+                        <li><a href="constitution-explorer.html"><span><i class="fa-solid fa-scale-balanced"></i> 1973 Constitution &amp; All 26 Amendments</span><span class="ev-pill-badge">280 Articles</span></a></li>
+                        <li><a href="quiz.html?categoryName=Sindh%20General%20Knowledge"><span><i class="fa-solid fa-monument"></i> Sindh General Knowledge, History &amp; Heritage</span><span class="ev-pill-badge">117 MCQs</span></a></li>
+                        <li><a href="sindh-map.html"><span><i class="fa-solid fa-map-marked-alt"></i> Sindh 30 Districts, Barrages &amp; Lakes Map</span><span class="ev-pill-badge">SPSC Hub</span></a></li>
+                        <li><a href="world-economy-dashboard.html"><span><i class="fa-solid fa-chart-line"></i> Economy of Pakistan, CPEC, Motorways &amp; GDP</span><span class="ev-pill-badge">Dashboard</span></a></li>
+                    </ul>
+                </div>
+
+                <!-- 7. Everyday Science, Computer Science & AI -->
+                <div class="ev-subject-card" data-ev-cat="tech">
+                    <div class="ev-card-head" onclick="toggleEvCard(this)">
+                        <div class="ev-head-left">
+                            <span class="ev-icon" style="background:#f5f3ff; color:#7c3aed;"><i class="fa-solid fa-laptop-code"></i></span>
+                            <div>
+                                <h3>Everyday Science, Computer &amp; AI</h3>
+                                <span class="ev-count-tag">2,200+ MCQs &bull; MS Office, Science &amp; AI</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-down ev-chevron"></i>
+                    </div>
+                    <ul class="ev-topic-list">
+                        <li><a href="quiz.html?categoryName=Computer%20Science"><span><i class="fa-solid fa-desktop"></i> Computer Science: MS Word, Excel, PPT &amp; OS</span><span class="ev-pill-badge ev-badge-purple">1,418 MCQs</span></a></li>
+                        <li><a href="computer-fundamentals-mcqs.html"><span><i class="fa-solid fa-microchip"></i> Computer Fundamentals, RAM/ROM &amp; Hardware</span><span class="ev-pill-badge">300 MCQs</span></a></li>
+                        <li><a href="quiz.html?categoryName=Artificial%20Intelligence"><span><i class="fa-solid fa-robot"></i> Artificial Intelligence (LLMs, GenAI &amp; Safety)</span><span class="ev-pill-badge">200 MCQs</span></a></li>
+                        <li><a href="quiz.html?categoryName=Everyday%20Science"><span><i class="fa-solid fa-flask"></i> Everyday Science: Biology, Physics, Chemistry</span><span class="ev-pill-badge">414 MCQs</span></a></li>
+                        <li><a href="science-notes.html"><span><i class="fa-solid fa-bolt"></i> General Science Capsule (Vitamins, Vaccines, SI)</span><span class="ev-pill-badge">145+ Facts</span></a></li>
+                        <li><a href="human-body-explorer.html"><span><i class="fa-solid fa-heart-pulse"></i> Human Anatomy &amp; Organ Systems Explorer</span><span class="ev-pill-badge">Interactive</span></a></li>
+                        <li><a href="periodic-table.html"><span><i class="fa-solid fa-atom"></i> Interactive Periodic Table (All 118 Elements)</span><span class="ev-pill-badge">118 Elements</span></a></li>
+                        <li><a href="quiz.html?categoryName=Chemistry"><span><i class="fa-solid fa-flask-vial"></i> Chemistry (90) &amp; Metallurgy Engineering (85)</span><span class="ev-pill-badge">175 MCQs</span></a></li>
+                    </ul>
+                </div>
+
+                <!-- 8. Law, Pedagogy, Solved Essays & Career -->
+                <div class="ev-subject-card" data-ev-cat="essays">
+                    <div class="ev-card-head" onclick="toggleEvCard(this)">
+                        <div class="ev-head-left">
+                            <span class="ev-icon" style="background:#fff1f2; color:#e11d48;"><i class="fa-solid fa-feather-pointed"></i></span>
+                            <div>
+                                <h3>Law, Pedagogy, Solved Essays &amp; Jobs</h3>
+                                <span class="ev-count-tag">60+ Full Solved Essays &bull; 500 Pedagogy MCQs</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-down ev-chevron"></i>
+                    </div>
+                    <ul class="ev-topic-list">
+                        <li><a href="pedagogy-mcqs.html"><span><i class="fa-solid fa-chalkboard-user"></i> Pedagogy &amp; Teaching Methods (Easy to Hard)</span><span class="ev-pill-badge ev-badge-rose">500 MCQs</span></a></li>
+                        <li><a href="css-essays-2026.html"><span><i class="fa-solid fa-pen-nib"></i> CSS 2026 &amp; CSS 2021 Solved Model Essays</span><span class="ev-pill-badge">20 Essays</span></a></li>
+                        <li><a href="cce-essays-2025.html"><span><i class="fa-solid fa-landmark"></i> SPSC CCE 2025 &amp; UPSC 2023 Solved Essays</span><span class="ev-pill-badge">16 Essays</span></a></li>
+                        <li><a href="international-relations-essays.html"><span><i class="fa-solid fa-earth-asia"></i> IR, Security, Geoeconomics, AI &amp; Climate Essays</span><span class="ev-pill-badge">60 Essays</span></a></li>
+                        <li><a href="fia-laws-explorer.html"><span><i class="fa-solid fa-building-shield"></i> FIA Act 1974, PECA 2016 &amp; AMLA 2010 Explorer</span><span class="ev-pill-badge">6 Statutes</span></a></li>
+                        <li><a href="ppc-section-finder.html"><span><i class="fa-solid fa-gavel"></i> PPC 1860 Section Finder &amp; CrPC Flowchart</span><span class="ev-pill-badge">511 Sections</span></a></li>
+                        <li><a href="latest-jobs.html"><span><i class="fa-solid fa-bullhorn"></i> Latest Govt Jobs (17,500+) &amp; FPSC Results</span><span class="ev-pill-badge ev-badge-rose">HOT</span></a></li>
+                        <li><a href="scholarships.html"><span><i class="fa-solid fa-graduation-cap"></i> Fully Funded MS &amp; PhD Global Scholarships</span><span class="ev-pill-badge">Apply</span></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ═══ END EXAMVEDA-STYLE SUBJECT DIRECTORY ═══ -->
 
     <!-- ═══ SECTION 3: 13 MAIN LEARNING CATEGORIES (Master Prompt Section 4.3) ═══ -->
     <section id="main-learning-categories" style="padding: 48px 0 24px; background: var(--bg-color);">
@@ -1843,6 +2075,30 @@
         </div>
     </footer>
 
+    <!-- Sticky Mobile Bottom Quick-Navigation Bar (ExamVeda / App-Style Thumb Bar on <=768px) -->
+    <nav class="ev-mobile-bottom-bar" aria-label="Mobile Quick Access">
+        <a href="#examveda-directory" class="ev-mnav-item active">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Subjects</span>
+        </a>
+        <a href="#categories" class="ev-mnav-item" onclick="window.scrollToSection && window.scrollToSection('.latest-mcqs')">
+            <i class="fa-solid fa-list-check"></i>
+            <span>Practice</span>
+        </a>
+        <a href="quiz.html" class="ev-mnav-item ev-mnav-cta">
+            <div class="ev-mnav-fab"><i class="fa-solid fa-bolt"></i></div>
+            <span>Mock Quiz</span>
+        </a>
+        <a href="fia-ad-inspector-syllabus-hub.html" class="ev-mnav-item">
+            <i class="fa-solid fa-user-shield"></i>
+            <span>FIA 84-Topic</span>
+        </a>
+        <a href="#top" class="ev-mnav-item" onclick="window.scrollTo({top:0,behavior:'smooth'}); setTimeout(function(){var s=document.getElementById('searchInput');if(s)s.focus();},350); return false;">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span>Search</span>
+        </a>
+    </nav>
+
     <!-- Lightweight Homepage Data & On-Demand Question Bank Loader -->
     <script src="js/data_facts.js"></script>
     <script src="js/data_exam_guides.js"></script>
@@ -1850,6 +2106,85 @@
     <script src="js/app.js"></script>
     <script src="js/cookie-consent.js"></script>
     <script src="js/nav.js"></script>
+    <script>
+      (function () {
+        // 1. ExamVeda Subject Directory Card Toggle (Mobile Accordion)
+        window.toggleEvCard = function (headEl) {
+          if (window.innerWidth > 768) return;
+          var card = headEl.closest('.ev-subject-card');
+          if (card) card.classList.toggle('ev-collapsed');
+        };
+
+        // 2. ExamVeda Directory Category Filter Tabs
+        var tabBar = document.getElementById('evDirTabs');
+        if (tabBar) {
+          tabBar.addEventListener('click', function (e) {
+            var btn = e.target.closest('.ev-tab-btn');
+            if (!btn) return;
+            tabBar.querySelectorAll('.ev-tab-btn').forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            var filter = btn.getAttribute('data-ev-filter');
+            document.querySelectorAll('#evSubjectGrid .ev-subject-card').forEach(function (card) {
+              if (filter === 'all' || card.getAttribute('data-ev-cat') === filter) {
+                card.style.display = '';
+                card.classList.remove('ev-collapsed');
+              } else {
+                card.style.display = 'none';
+              }
+            });
+          });
+        }
+
+        // 3. On mobile (<=768px), collapse cards 4..8 initially so the user sees the top 3 cards open and the remaining 5 as compact 1-tap accordion headers, plus collapse the deep 45-card study resources grid with a "Show All Deep Guides & Tools" button
+        function applyMobileStreamline() {
+          var isMobile = window.innerWidth <= 768;
+          var cards = document.querySelectorAll('#evSubjectGrid .ev-subject-card');
+          cards.forEach(function (card, idx) {
+            if (isMobile && idx >= 3) {
+              card.classList.add('ev-collapsed');
+            } else {
+              card.classList.remove('ev-collapsed');
+            }
+          });
+
+          var deepSections = [
+            document.getElementById('main-learning-categories'),
+            document.getElementById('tools-hub'),
+            document.getElementById('study-resources'),
+            document.getElementById('exam-preparation-guide'),
+            document.getElementById('written-exam-prep'),
+            document.getElementById('grammar-rules-section')
+          ].filter(Boolean);
+
+          var toggleWrapper = document.getElementById('evMobileDeepToggleWrap');
+          if (!toggleWrapper && deepSections.length > 0) {
+            toggleWrapper = document.createElement('div');
+            toggleWrapper.id = 'evMobileDeepToggleWrap';
+            toggleWrapper.className = 'ev-mobile-deep-toggle-wrap';
+            toggleWrapper.innerHTML = '<button type="button" id="evMobileDeepToggleBtn" class="ev-mobile-deep-btn"><i class="fa-solid fa-chevron-down"></i> Show All 70+ Interactive Tools, Guides &amp; Handbooks</button>';
+            var targetInsert = document.getElementById('daily-mcq-challenge') || deepSections[0];
+            if (targetInsert && targetInsert.parentNode) {
+              targetInsert.parentNode.insertBefore(toggleWrapper, targetInsert);
+            }
+            var btn = document.getElementById('evMobileDeepToggleBtn');
+            if (btn) {
+              btn.addEventListener('click', function () {
+                var expanded = document.body.classList.toggle('ev-mobile-deep-expanded');
+                btn.innerHTML = expanded
+                  ? '<i class="fa-solid fa-chevron-up"></i> Hide Extended Study Modules &amp; Tools'
+                  : '<i class="fa-solid fa-chevron-down"></i> Show All 70+ Interactive Tools, Guides &amp; Handbooks';
+              });
+            }
+          }
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', applyMobileStreamline);
+        } else {
+          applyMobileStreamline();
+        }
+      })();
+    </script>
 </body>
 
 </html>
