@@ -4,8 +4,8 @@
 
 | Metric | Status |
 |--------|--------|
-| Total HTML pages | 92 |
-| Indexable pages | 90 |
+| Total HTML pages | 96 |
+| Indexable pages | 94 |
 | Titles > 60 chars | 0 |
 | Meta descriptions > 160 chars | 0 |
 | Missing / Multiple H1 | 0 |
@@ -17,7 +17,7 @@
 | Duplicate titles | 0 |
 | Duplicate descriptions | 0 |
 | robots.txt Sitemap matches canonical host | Yes |
-| sitemap.xml coverage | 90/90 (missing: 0, extra: 0) |
+| sitemap.xml coverage | 94/94 (missing: 0, extra: 0) |
 
 ## Issues Found (0)
 
@@ -66,11 +66,13 @@ All SEO checks passed with 0 issues!
 | `fia-ad-inspector-syllabus-hub.html` | 51 | 157 | 1 | 0 | Yes | Yes | 1 |
 | `fia-laws-explorer.html` | 28 | 156 | 1 | 0 | Yes | Yes | 1 |
 | `fia-sample-papers.html` | 41 | 152 | 1 | 0 | Yes | Yes | 1 |
+| `general_knowledge.html` | 54 | 147 | 1 | 0 | Yes | Yes | 1 |
 | `geoeconomics-finance-essays.html` | 55 | 149 | 1 | 0 | Yes | Yes | 1 |
 | `geopolitical-hotspots-map.html` | 43 | 102 | 1 | 0 | Yes | Yes | 1 |
 | `global-power-comparison.html` | 60 | 135 | 1 | 0 | Yes | Yes | 1 |
 | `global-security-conflict-essays.html` | 57 | 146 | 1 | 0 | Yes | Yes | 1 |
 | `grammar-rules.html` | 43 | 90 | 1 | 0 | Yes | Yes | 1 |
+| `guess-company-logo-game.html` | 55 | 145 | 1 | 0 | Yes | Yes | 1 |
 | `guess-pkr-price-game.html` | 47 | 150 | 1 | 0 | Yes | Yes | 1 |
 | `guess-the-country.html` | 28 | 109 | 1 | 0 | Yes | Yes | 1 |
 | `half-face-game.html` | 55 | 153 | 1 | 0 | Yes | Yes | 1 |
@@ -80,7 +82,8 @@ All SEO checks passed with 0 issues!
 | `international-organizations-explorer.html` | 47 | 155 | 1 | 0 | Yes | Yes | 1 |
 | `international-relations-essays.html` | 58 | 158 | 1 | 0 | Yes | Yes | 1 |
 | `international-trade-routes-map.html` | 41 | 107 | 1 | 0 | Yes | Yes | 1 |
-| `islamiat-mcqs.html` | 46 | 150 | 1 | 0 | Yes | Yes | 1 |
+| `islamiat-mcqs.html` | 44 | 146 | 1 | 0 | Yes | Yes | 1 |
+| `islamic_studies.html` | 52 | 150 | 1 | 0 | Yes | Yes | 1 |
 | `jumbled-words-game.html` | 59 | 154 | 1 | 0 | Yes | Yes | 1 |
 | `kids-animal-picture-game.html` | 60 | 155 | 1 | 0 | Yes | Yes | 1 |
 | `latest-jobs.html` | 58 | 149 | 1 | 0 | Yes | Yes | 1 |
@@ -91,6 +94,7 @@ All SEO checks passed with 0 issues!
 | `math-tricks.html` | 52 | 102 | 1 | 0 | Yes | Yes | 1 |
 | `nordic-phd-positions.html` | 56 | 157 | 1 | 0 | Yes | Yes | 1 |
 | `pakistan-map.html` | 58 | 106 | 1 | 0 | Yes | Yes | 1 |
+| `pakistan_studies.html` | 53 | 149 | 1 | 0 | Yes | Yes | 1 |
 | `pedagogy-mcqs.html` | 48 | 138 | 1 | 0 | Yes | Yes | 1 |
 | `periodic-table.html` | 49 | 93 | 1 | 0 | Yes | Yes | 1 |
 | `physical-geography-map.html` | 45 | 86 | 1 | 0 | Yes | Yes | 1 |

@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TEPBG0KLFR"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-TEPBG0KLFR');
+      (function() {
+        var consentChoice = null;
+        try { consentChoice = localStorage.getItem('cssprep_cookie_consent_v1'); } catch (e) {}
+        if (consentChoice === 'declined') {
+          window['ga-disable-G-TEPBG0KLFR'] = true;
+          gtag('consent', 'default', {
+            'analytics_storage': 'denied',
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied'
+          });
+        }
+      })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess the Company Logo Quiz Game (48 Brands) | CSS Prep</title>
+    <meta name="description" content="Play Guess the Company Logo Quiz! Identify 48 famous global &amp; Pakistani brand emblems across 6 categories with hints, 60s blitz mode &amp; GK trivia.">
+    <link rel="canonical" href="https://www.cssprepcentral.com/guess-company-logo-game.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.cssprepcentral.com/guess-company-logo-game.html">
+    <meta property="og:title" content="Guess the Company Logo Quiz Game (48 Brands) | CSS Prep">
+    <meta property="og:description" content="Play Guess the Company Logo Quiz! Identify 48 famous global &amp; Pakistani brand emblems across 6 categories with hints, 60s blitz mode &amp; GK trivia.">
+    <meta property="og:image" content="https://www.cssprepcentral.com/img/logo.png">
+    <meta property="og:site_name" content="CSS Prep Central">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://www.cssprepcentral.com/guess-company-logo-game.html">
+    <meta name="twitter:title" content="Guess the Company Logo Quiz Game (48 Brands) | CSS Prep">
+    <meta name="twitter:description" content="Play Guess the Company Logo Quiz! Identify 48 famous global &amp; Pakistani brand emblems across 6 categories with hints, 60s blitz mode &amp; GK trivia.">
+    <meta name="twitter:image" content="https://www.cssprepcentral.com/img/logo.png">
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4f46e5">
+
+    <!-- Anti-FOUC Dark Mode -->
+    <script>if(localStorage.getItem('mcqs_dark_mode')==='true')document.documentElement.classList.add('dark-mode');</script>
+
+    <!-- Google Fonts & Styles -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "VideoGame",
+          "name": "Guess the Company Logo Quiz Game",
+          "description": "Interactive visual brand quiz featuring 48 iconic global and Pakistani company logos across 6 categories with Mystery Silhouette mode, 60-second Blitz, and GK trivia.",
+          "url": "https://www.cssprepcentral.com/guess-company-logo-game.html",
+          "genre": ["Quiz", "Educational", "Trivia"],
+          "applicationCategory": "Game",
+          "operatingSystem": "Web Browser",
+          "isAccessibleForFree": true,
+          "author": {
+            "@type": "EducationalOrganization",
+            "name": "CSS Prep Central",
+            "url": "https://www.cssprepcentral.com/"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.cssprepcentral.com/" },
+            { "@type": "ListItem", "position": 2, "name": "Guess the Company Logo Game", "item": "https://www.cssprepcentral.com/guess-company-logo-game.html" }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        :root {
+            --lg-bg: #f8fafc;
+            --lg-card: #ffffff;
+            --lg-border: #e2e8f0;
+            --lg-text: #0f172a;
+            --lg-muted: #64748b;
+            --lg-primary: #4f46e5;
+            --lg-primary-dark: #4338ca;
+            --lg-primary-soft: rgba(79, 70, 229, 0.12);
+            --lg-success: #10b981;
+            --lg-danger: #ef4444;
+            --lg-amber: #f59e0b;
+            --lg-stage-bg: radial-gradient(circle at 50% 35%, #ffffff 0%, #f1f5f9 100%);
+        }
+
+        html.dark-mode {
+            --lg-bg: #0b1120;
+            --lg-card: #1e293b;
+            --lg-border: #334155;
+            --lg-text: #f8fafc;
+            --lg-muted: #94a3b8;
+            --lg-primary: #818cf8;
+            --lg-primary-dark: #6366f1;
+            --lg-primary-soft: rgba(129, 140, 248, 0.16);
+            --lg-stage-bg: radial-gradient(circle at 50% 35%, #f8fafc 0%, #e2e8f0 100%);
+        }
+
+        body {
+            background: var(--lg-bg);
+            color: var(--lg-text);
+        }
+
+        /* Hero */
+        .lg-hero {
+            background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 52%, #0284c7 100%);
+            color: #ffffff;
+            padding: 36px 0 28px;
+            text-align: center;
+        }
+
+        .lg-hero h1 {
+            font-size: clamp(1.6rem, 4vw, 2.35rem);
+            font-weight: 800;
+            margin: 0 0 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .lg-hero p {
+            max-width: 720px;
+            margin: 0 auto 18px;
+            font-size: 0.98rem;
+            opacity: 0.93;
+            line-height: 1.55;
+        }
+
+        .lg-view-tabs {
+            display: inline-flex;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 999px;
+            padding: 4px;
+            gap: 4px;
+        }
+
+        .lg-view-tab {
+            border: none;
+            background: transparent;
+            color: #ffffff;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.2s;
+        }
+
+        .lg-view-tab.active {
+            background: #ffffff;
+            color: #312e81;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+        }
+
+        /* Main Container */
+        .lg-wrap {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 22px 16px 60px;
+        }
+
+        /* Top Controls Bar */
+        .lg-controls-card {
+            background: var(--lg-card);
+            border: 1px solid var(--lg-border);
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+        }
+
+        .lg-modes-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .lg-mode-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .lg-mode-btn {
+            border: 1.5px solid var(--lg-border);
+            background: var(--lg-bg);
+            color: var(--lg-text);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .lg-mode-btn:hover {
+            border-color: var(--lg-primary);
+        }
+
+        .lg-mode-btn.active {
+            background: var(--lg-primary);
+            border-color: var(--lg-primary);
+            color: #ffffff;
+        }
+
+        .lg-toggles-group {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .lg-toggle-pill {
+            border: 1.5px solid var(--lg-border);
+            background: var(--lg-bg);
+            color: var(--lg-text);
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .lg-toggle-pill.active {
+            background: #111827;
+            color: #fbbf24;
+            border-color: #fbbf24;
+        }
+
+        /* Category Strip */
+        .lg-cats-strip {
+            display: flex;
+            gap: 7px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+        }
+
+        .lg-cat-pill {
+            flex: 0 0 auto;
+            border: 1px solid var(--lg-border);
+            background: var(--lg-bg);
+            color: var(--lg-muted);
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 0.81rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .lg-cat-pill.active {
+            background: var(--lg-primary-soft);
+            color: var(--lg-primary);
+            border-color: var(--lg-primary);
+            font-weight: 700;
+        }
+
+        /* Scoreboard HUD */
+        .lg-hud {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .lg-stat-box {
+            background: var(--lg-card);
+            border: 1px solid var(--lg-border);
+            border-radius: 14px;
+            padding: 12px 10px;
+            text-align: center;
+        }
+
+        .lg-stat-val {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--lg-primary);
+            line-height: 1.15;
+        }
+
+        .lg-stat-lbl {
+            font-size: 0.75rem;
+            color: var(--lg-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-top: 3px;
+        }
+
+        /* Game Arena Card */
+        .lg-arena {
+            background: var(--lg-card);
+            border: 1px solid var(--lg-border);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.07);
+        }
+
+        .lg-arena-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .lg-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            background: var(--lg-primary-soft);
+            color: var(--lg-primary);
+        }
+
+        .lg-diff-Easy { background: rgba(16, 185, 129, 0.14); color: #059669; }
+        .lg-diff-Medium { background: rgba(245, 158, 11, 0.15); color: #d97706; }
+        .lg-diff-Hard { background: rgba(239, 68, 68, 0.15); color: #dc2626; }
+
+        .lg-timer-badge {
+            background: #fee2e2;
+            color: #dc2626;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            display: none;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Logo Stage */
+        .lg-stage-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .lg-stage {
+            width: 210px;
+            height: 210px;
+            border-radius: 28px;
+            background: var(--lg-stage-bg);
+            border: 2px solid #e2e8f0;
+            box-shadow: inset 0 2px 8px rgba(15, 23, 42, 0.04), 0 10px 25px rgba(15, 23, 42, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            position: relative;
+        }
+
+        .lg-stage svg {
+            width: 100%;
+            height: 100%;
+            transition: filter 0.35s ease, transform 0.35s ease;
+        }
+
+        .lg-stage.silhouette svg {
+            filter: brightness(0) contrast(1.2);
+        }
+
+        .lg-stage.correct-pop {
+            border-color: var(--lg-success);
+            transform: scale(1.04);
+        }
+
+        .lg-stage.wrong-shake {
+            border-color: var(--lg-danger);
+            animation: lgShake 0.38s ease;
+        }
+
+        @keyframes lgShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .lg-prompt {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin: 14px 0 6px;
+            text-align: center;
+        }
+
+        /* Hints Row */
+        .lg-hints-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .lg-hint-btn {
+            border: 1px dashed var(--lg-amber);
+            background: rgba(245, 158, 11, 0.08);
+            color: #b45309;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        html.dark-mode .lg-hint-btn {
+            color: #fbbf24;
+        }
+
+        .lg-hint-btn:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        .lg-hint-box {
+            display: none;
+            background: rgba(245, 158, 11, 0.1);
+            border-left: 4px solid var(--lg-amber);
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        /* 4-Choice Grid */
+        .lg-choices-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .lg-choice-btn {
+            border: 2px solid var(--lg-border);
+            background: var(--lg-bg);
+            color: var(--lg-text);
+            padding: 14px 16px;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: left;
+            transition: all 0.18s ease;
+        }
+
+        .lg-choice-btn:hover:not(:disabled) {
+            border-color: var(--lg-primary);
+            background: var(--lg-primary-soft);
+            transform: translateY(-1px);
+        }
+
+        .lg-key-num {
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            background: var(--lg-card);
+            border: 1px solid var(--lg-border);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--lg-muted);
+            flex-shrink: 0;
+        }
+
+        .lg-choice-btn.is-correct {
+            background: rgba(16, 185, 129, 0.16);
+            border-color: var(--lg-success);
+            color: #065f46;
+        }
+
+        html.dark-mode .lg-choice-btn.is-correct {
+            color: #6ee7b7;
+        }
+
+        .lg-choice-btn.is-wrong {
+            background: rgba(239, 68, 68, 0.14);
+            border-color: var(--lg-danger);
+            color: #991b1b;
+        }
+
+        html.dark-mode .lg-choice-btn.is-wrong {
+            color: #fca5a5;
+        }
+
+        /* Type-to-Guess Box */
+        .lg-type-wrap {
+            display: none;
+            max-width: 480px;
+            margin: 0 auto;
+            gap: 8px;
+        }
+
+        .lg-type-input {
+            flex: 1;
+            padding: 13px 16px;
+            border-radius: 12px;
+            border: 2px solid var(--lg-border);
+            background: var(--lg-bg);
+            color: var(--lg-text);
+            font-size: 1rem;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .lg-type-input:focus {
+            border-color: var(--lg-primary);
+        }
+
+        .lg-submit-btn {
+            padding: 13px 20px;
+            border-radius: 12px;
+            border: none;
+            background: var(--lg-primary);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .lg-giveup-btn {
+            padding: 13px 14px;
+            border-radius: 12px;
+            border: 1.5px solid var(--lg-border);
+            background: transparent;
+            color: var(--lg-muted);
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+
+        /* Reveal Trivia Card */
+        .lg-reveal-card {
+            display: none;
+            margin-top: 20px;
+            padding: 18px 20px;
+            border-radius: 16px;
+            border: 1.5px solid var(--lg-border);
+            background: var(--lg-bg);
+        }
+
+        .lg-reveal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .lg-reveal-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lg-next-btn {
+            padding: 10px 22px;
+            border-radius: 999px;
+            border: none;
+            background: var(--lg-primary);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.94rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+        }
+
+        .lg-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .lg-meta-item {
+            background: var(--lg-card);
+            border: 1px solid var(--lg-border);
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-size: 0.84rem;
+        }
+
+        .lg-meta-item strong {
+            display: block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            color: var(--lg-muted);
+            margin-bottom: 2px;
+        }
+
+        .lg-fact-text {
+            font-size: 0.92rem;
+            line-height: 1.55;
+            padding: 10px 13px;
+            border-radius: 10px;
+            background: var(--lg-primary-soft);
+        }
+
+        /* Blitz Summary Modal/Panel */
+        .lg-blitz-over {
+            display: none;
+            text-align: center;
+            padding: 28px 20px;
+        }
+
+        /* Gallery / Brand Encyclopedia View */
+        .lg-gallery-view {
+            display: none;
+        }
+
+        .lg-gallery-search {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1.5px solid var(--lg-border);
+            background: var(--lg-card);
+            color: var(--lg-text);
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+            outline: none;
+        }
+
+        .lg-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+            gap: 16px;
+        }
+
+        .lg-brand-card {
+            background: var(--lg-card);
+            border: 1px solid var(--lg-border);
+            border-radius: 16px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .lg-brand-card-top {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .lg-mini-logo {
+            width: 64px;
+            height: 64px;
+            border-radius: 14px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 8px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lg-mini-logo svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        @media (max-width: 640px) {
+            .lg-hud { grid-template-columns: repeat(2, 1fr); }
+            .lg-choices-grid { grid-template-columns: 1fr; }
+            .lg-arena { padding: 18px 14px; }
+            .lg-stage { width: 175px; height: 175px; padding: 20px; }
+            .lg-type-wrap { flex-direction: column; }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="/">
+                    <img src="img/logo.png" alt="MCQs Portal Logo" class="site-logo">
+                    <span>MCQs<span class="highlight">Portal</span></span>
+                </a>
+            </div>
+            
+            <nav class="nav-links" id="mainNav" aria-label="Main Navigation">
+                <a href="index.html">Home</a>
+
+                <!-- MEGA-MENU: Exam Prep -->
+                <div class="nav-dropdown">
+                    <button class="nav-dropdown-btn" aria-haspopup="true" aria-expanded="false">
+                        <i class="fa-solid fa-graduation-cap"></i> Exam Prep <i class="fa-solid fa-chevron-down nav-caret"></i>
+                    </button>
+                    <div class="mega-menu" role="menu">
+                        <div class="mega-col">
+                            <h4><i class="fa-solid fa-pen-nib"></i> CSS / PMS Essays</h4>
+                            <a href="css-mpt-syllabus.html"><i class="fa-solid fa-book-bookmark"></i> Official CSS &amp; MPT Syllabus</a>
+                            <a href="css-essays-2026.html">CSS 2026 Essays (10 Solved)</a>
+                            <a href="css-essays-2021.html">CSS 2021 Essays (10 Solved)</a>
+                            <a href="cce-essays-2025.html">SPSC CCE 2025 Essays</a>
+                            <a href="upsc-essays-2023.html">UPSC CSE 2023 Essays</a>
+                            <a href="written-prep.html">Written Exam Hub</a>
+                        </div>
+                        <div class="mega-col">
+                            <h4><i class="fa-solid fa-briefcase"></i> Recruitment Tests</h4>
+                            <a href="fia-ad-inspector-syllabus-hub.html"><i class="fa-solid fa-user-shield"></i> AD FIA &amp; Inspector 84-Topic Hub</a>
+                            <a href="spsc-cce-2026-screening-paper.html"><i class="fa-solid fa-file-circle-check"></i> SPSC CCE-2026 Paper (Type-A)</a>
+                            <a href="recruitment-prep.html">Recruitment Prep Hub</a>
+                            <a href="fia-sample-papers.html">FIA AD Sample Papers (2,000+)</a>
+                            <a href="exam-guide.html">Competitive Exam Guide</a>
+                            <a href="latest-jobs.html"><i class="fa-solid fa-bullhorn"></i> Latest Jobs (17,500+)</a>
+                            <a href="scholarships.html"><i class="fa-solid fa-award"></i> MS/PhD Scholarships</a>
+                            <a href="nordic-phd-positions.html"><i class="fa-solid fa-microscope"></i> Nordic Natural Science PhDs</a>
+                        </div>
+                        <div class="mega-col">
+                            <h4><i class="fa-solid fa-book"></i> Study Resources</h4>
+                            <a href="grammar-rules.html">English Grammar Rules</a>
+                            <a href="science-notes.html">Science Capsule Notes</a>
+                            <a href="math-mcqs.html">Math MCQs (300+)</a>
+                            <a href="math-tricks.html">Math Shortcut Tricks</a>
+                            <a href="islamiat-mcqs.html">Islamiat MCQs (2,845)</a>
+                            <a href="pedagogy-mcqs.html">Pedagogy MCQs (500 Easy&ndash;Hard)</a>
+                            <a href="computer-fundamentals-mcqs.html">Computer Fundamentals (300 MCQs)</a>
+                            <a href="acts-rules.html">Acts &amp; Rules</a>
+                            <a href="pakistan_studies.html">Pakistan Studies One-Liners (23 Topics)</a>
+                            <a href="general_knowledge.html">General Knowledge One-Liners (20 Topics)</a>
+                            <a href="islamic_studies.html">Islamic Studies One-Liners (20 Topics)</a>
+                            <a href="digital-library.html">Digital Library</a>
+                            <a href="recommended-books.html">Recommended Books</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MEGA-MENU: Interactive Tools -->
+                <div class="nav-dropdown">
+                    <button class="nav-dropdown-btn" aria-haspopup="true" aria-expanded="false">
+                        <i class="fa-solid fa-flask"></i> Explore <i class="fa-solid fa-chevron-down nav-caret"></i>
+                    </button>
+                    <div class="mega-menu" role="menu">
+                        <div class="mega-col">
+                            <h4><i class="fa-solid fa-map"></i> Maps &amp; Geography</h4>
+                            <a href="pakistan-map.html">Pakistan Geography Map</a>
+                            <a href="sindh-map.html">Sindh Districts Map</a>
+                            <a href="world-map.html">Interactive World Map</a>
+                            <a href="physical-geography-map.html">Physical Geography Map</a>
+                            <a href="geopolitical-hotspots-map.html">Geopolitical Hotspots</a>
+                            <a href="international-trade-routes-map.html">Trade Routes Map</a>
+                        </div>
+                        <div class="mega-col">
+                            <h4><i class="fa-solid fa-atom"></i> Science &amp; Technology</h4>
+                            <a href="periodic-table.html">Periodic Table (118 Elements)</a>
+                            <a href="solar-system-explorer.html">Solar System Explorer</a>
+                            <a href="human-body-explorer.html">Human Body Explorer</a>
+                            <a href="climate-change-explorer.html">Climate Change Explorer</a>
+                            <a href="technology-explorer.html">Technology Explorer</a>
+                        </div>
+                        <div class="mega-col">
+                            <h4><i class="fa-solid fa-scale-balanced"></i> Law &amp; Governance</h4>
+                            <a href="constitution-explorer.html">Constitution Explorer</a>
+                            <a href="ppc-section-finder.html">PPC Section Finder</a>
+                            <a href="crpc-procedure-flowchart.html">CrPC Flowchart</a>
+                            <a href="identify-legal-provision.html">Legal Provision Quiz</a>
+                            <a href="court-structure-explorer.html">Court Structure</a>
+                            <a href="fia-laws-explorer.html">FIA Laws Explorer</a>
+                        </div>
+                        <div class="mega-col">
+                            <h4><i class="fa-solid fa-chart-line"></i> Economy &amp; History</h4>
+                            <a href="world-economy-dashboard.html">World Economy Dashboard</a>
+                            <a href="currency-exchange-explorer.html">Currency &amp; Exchange</a>
+                            <a href="who-trades-what.html">Who Trades What?</a>
+                            <a href="world-history-timeline.html">World History Timeline</a>
+                            <a href="timeline.html">Pakistan History Timeline</a>
+                            <a href="global-power-comparison.html">Global Power Comparison</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MEGA-MENU: Practice & Games -->
+                <div class="nav-dropdown">
+                    <button class="nav-dropdown-btn" aria-haspopup="true" aria-expanded="false">
+                        <i class="fa-solid fa-gamepad"></i> Practice <i class="fa-solid fa-chevron-down nav-caret"></i>
+                    </button>
+                    <div class="mega-menu" role="menu">
+                        <div class="mega-col">
+                            <h4><i class="fa-solid fa-brain"></i> MCQ Quiz</h4>
+                            <a href="quiz.html">Take a Mock Quiz</a>
+                            <a href="islamiat-mcqs.html">Islamiat MCQs</a>
+                            <a href="math-mcqs.html">Mathematics MCQs</a>
+                            <a href="daily-challenges.html"><i class="fa-solid fa-bolt"></i> Daily Challenges</a>
+                            <a href="daily-fact.html"><i class="fa-solid fa-calendar-day"></i> Daily Fact Explorer</a>
+                            <a href="leaderboard.html"><i class="fa-solid fa-trophy"></i> Leaderboard</a>
+                        </div>
+                        <div class="mega-col">
+                            <h4><i class="fa-solid fa-puzzle-piece"></i> Interactive Games</h4>
+                            <a href="guess-company-logo-game.html"><i class="fa-solid fa-copyright"></i> Guess the Company Logo</a>
+                            <a href="half-face-game.html">Half-Face Personality Quiz</a>
+                            <a href="animal-sounds-game.html">Animal &amp; Bird Sounds</a>
+                            <a href="kids-animal-picture-game.html">Kids Animal Picture Quiz</a>
+                            <a href="jumbled-words-game.html">Jumbled Words Scramble</a>
+                            <a href="guess-the-country.html">Guess the Country</a>
+                            <a href="locate-on-map.html">Locate on Map</a>
+                            <a href="match-the-following.html">Match the Following</a>
+                            <a href="arrange-chronologically.html">Chronology Quiz</a>
+                            <a href="crossword.html">Crossword Puzzle</a>
+                            <a href="scrabble.html">Scrabble Word Game</a>
+                            <a href="word-search.html">Word Search</a>
+                            <a href="unsc-simulator.html">UNSC Simulator</a>
+                        </div>
+                        <div class="mega-col">
+                            <h4><i class="fa-solid fa-globe"></i> Global Affairs</h4>
+                            <a href="international-organizations-explorer.html">Int'l Organizations</a>
+                            <a href="topic-united-nations.html">One-Topic: UN</a>
+                            <a href="topic-european-union.html">One-Topic: EU</a>
+                            <a href="topic-nato.html">One-Topic: NATO</a>
+                            <a href="international-relations-essays.html">IR &amp; Geopolitics Essays</a>
+                            <a href="global-security-conflict-essays.html">Global Security Essays</a>
+                            <a href="geoeconomics-finance-essays.html">Geoeconomics Essays</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MEGA-MENU: Essays & Articles -->
+                <div class="nav-dropdown">
+                    <button class="nav-dropdown-btn" aria-haspopup="true" aria-expanded="false">
+                        <i class="fa-solid fa-feather-pointed"></i> Essays <i class="fa-solid fa-chevron-down nav-caret"></i>
+                    </button>
+                    <div class="mega-menu" role="menu">
+                        <div class="mega-col">
+                            <h4><i class="fa-solid fa-landmark"></i> CSS/PMS Solved</h4>
+                            <a href="css-essays-2026.html">CSS 2026 (10 Essays)</a>
+                            <a href="css-essays-2021.html">CSS 2021 (10 Essays)</a>
+                            <a href="cce-essays-2025.html">CCE/SPSC 2025 (8 Essays)</a>
+                            <a href="upsc-essays-2023.html">UPSC 2023 (8 Essays)</a>
+                        </div>
+                        <div class="mega-col">
+                            <h4><i class="fa-solid fa-globe"></i> Master Essays</h4>
+                            <a href="international-relations-essays.html">IR &amp; Geopolitics (12)</a>
+                            <a href="global-security-conflict-essays.html">Global Security (12)</a>
+                            <a href="geoeconomics-finance-essays.html">Geoeconomics &amp; Finance (12)</a>
+                            <a href="essay-pakistan-education-crisis.html">Pakistan Education Crisis</a>
+                            <a href="essay-russia-ukraine-war.html">Russia-Ukraine War</a>
+                        </div>
+                        <div class="mega-col">
+                            <h4><i class="fa-solid fa-newspaper"></i> Articles &amp; Notes</h4>
+                            <a href="articles.html">In-Depth Study Articles</a>
+                            <a href="editorial-explainer.html">Editorial Explainers</a>
+                            <a href="science-notes.html">Science Capsule Notes</a>
+                            <a href="grammar-rules.html">English Grammar Rules</a>
+                            <a href="ai-assistant.html"><i class="fa-solid fa-robot"></i> AI Study Assistant</a>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="quiz.html" class="nav-cta-btn"><i class="fa-solid fa-bolt"></i> Take Quiz</a>
+                <a href="dashboard.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+                <a href="admin.html" class="admin-link">Admin</a>
+            </nav>
+            <button id="darkModeToggle" class="dark-mode-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <div class="mobile-menu">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="lg-hero">
+        <div class="container">
+            <h1><i class="fa-solid fa-copyright"></i> Guess the Company Logo</h1>
+            <p>Can you identify 48 world-famous global &amp; Pakistani brand emblems without their text wordmarks? Test your visual memory and unlock high-yield GK brand facts!</p>
+            <div class="lg-view-tabs" role="tablist">
+                <button type="button" class="lg-view-tab active" id="tabPlayBtn"><i class="fa-solid fa-gamepad"></i> Play Logo Quiz</button>
+                <button type="button" class="lg-view-tab" id="tabGalleryBtn"><i class="fa-solid fa-book-open"></i> All 48 Logos &amp; GK Facts</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lg-wrap">
+        <!-- ================= PLAY VIEW ================= -->
+        <div id="lgPlayView">
+            <!-- Controls -->
+            <div class="lg-controls-card">
+                <div class="lg-modes-row">
+                    <div class="lg-mode-group" role="group" aria-label="Game Mode">
+                        <button type="button" class="lg-mode-btn active" data-mode="choice"><i class="fa-solid fa-list-check"></i> 4-Choice</button>
+                        <button type="button" class="lg-mode-btn" data-mode="type"><i class="fa-solid fa-keyboard"></i> Type Name (+150)</button>
+                        <button type="button" class="lg-mode-btn" data-mode="blitz"><i class="fa-solid fa-stopwatch"></i> 60s Blitz</button>
+                    </div>
+                    <div class="lg-toggles-group">
+                        <button type="button" class="lg-toggle-pill" id="silhouetteToggle" title="Hide brand colors for +50 bonus points!"><i class="fa-solid fa-mask"></i> Mystery Silhouette (+50)</button>
+                        <button type="button" class="lg-toggle-pill" id="soundToggle" title="Toggle Sound Effects"><i class="fa-solid fa-volume-high"></i> Sound</button>
+                    </div>
+                </div>
+                <div class="lg-cats-strip" id="lgCatsStrip">
+                    <button type="button" class="lg-cat-pill active" data-cat="ALL">All Brands (48)</button>
+                    <button type="button" class="lg-cat-pill" data-cat="Tech & AI">💻 Tech &amp; AI (8)</button>
+                    <button type="button" class="lg-cat-pill" data-cat="Automotive">🚗 Automotive (8)</button>
+                    <button type="button" class="lg-cat-pill" data-cat="Social & Entertainment">🎬 Social &amp; Gaming (8)</button>
+                    <button type="button" class="lg-cat-pill" data-cat="Sports & Fashion">👟 Sports &amp; Fashion (8)</button>
+                    <button type="button" class="lg-cat-pill" data-cat="Food, Finance & Energy">🍔 Food, Finance &amp; Energy (8)</button>
+                    <button type="button" class="lg-cat-pill" data-cat="Global & Pakistani Icons">🌍 Global &amp; Pakistan (8)</button>
+                </div>
+            </div>
+
+            <!-- Scoreboard HUD -->
+            <div class="lg-hud">
+                <div class="lg-stat-box">
+                    <div class="lg-stat-val" id="statScore">0</div>
+                    <div class="lg-stat-lbl">Score</div>
+                </div>
+                <div class="lg-stat-box">
+                    <div class="lg-stat-val" id="statStreak">0 🔥</div>
+                    <div class="lg-stat-lbl">Current Streak</div>
+                </div>
+                <div class="lg-stat-box">
+                    <div class="lg-stat-val" id="statBest">0</div>
+                    <div class="lg-stat-lbl">Best Score</div>
+                </div>
+                <div class="lg-stat-box">
+                    <div class="lg-stat-val" id="statMastered">0 / 48</div>
+                    <div class="lg-stat-lbl">Logos Mastered</div>
+                </div>
+            </div>
+
+            <!-- Game Arena -->
+            <div class="lg-arena" id="lgArenaCard">
+                <div id="lgActiveRound">
+                    <div class="lg-arena-top">
+                        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                            <span class="lg-badge" id="roundCounter">Logo 1 of 48</span>
+                            <span class="lg-badge" id="roundCatBadge">Tech &amp; AI</span>
+                            <span class="lg-badge lg-diff-Easy" id="roundDiffBadge">Easy</span>
+                        </div>
+                        <div class="lg-timer-badge" id="blitzTimerBadge"><i class="fa-solid fa-clock"></i> <span id="blitzSeconds">60</span>s</div>
+                    </div>
+
+                    <div class="lg-stage-wrap">
+                        <div class="lg-stage" id="logoStage" aria-label="Company logo emblem to identify"></div>
+                        <div class="lg-prompt" id="roundPrompt">Which company or organization owns this iconic logo?</div>
+                    </div>
+
+                    <div class="lg-hints-bar">
+                        <button type="button" class="lg-hint-btn" id="hint1Btn"><i class="fa-regular fa-lightbulb"></i> Hint 1: Industry (-15 pts)</button>
+                        <button type="button" class="lg-hint-btn" id="hint2Btn"><i class="fa-solid fa-earth-americas"></i> Hint 2: Origin &amp; HQ (-15 pts)</button>
+                    </div>
+                    <div class="lg-hint-box" id="hintDisplayBox"></div>
+
+                    <!-- 4-Choice Options -->
+                    <div class="lg-choices-grid" id="choicesGrid"></div>
+
+                    <!-- Type-to-Guess Input -->
+                    <div class="lg-type-wrap" id="typeGuessWrap">
+                        <input type="text" class="lg-type-input" id="typeGuessInput" placeholder="Type the company name (e.g., Apple, Nike, Toyota)..." autocomplete="off">
+                        <button type="button" class="lg-submit-btn" id="typeSubmitBtn"><i class="fa-solid fa-check"></i> Check</button>
+                        <button type="button" class="lg-giveup-btn" id="typeSkipBtn">Reveal</button>
+                    </div>
+
+                    <!-- Post-Answer GK Fact Card -->
+                    <div class="lg-reveal-card" id="revealCard">
+                        <div class="lg-reveal-head">
+                            <div class="lg-reveal-title" id="revealTitle"></div>
+                            <button type="button" class="lg-next-btn" id="nextLogoBtn">Next Logo <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                        <div class="lg-meta-grid">
+                            <div class="lg-meta-item"><strong>Founded</strong><span id="metaFounded"></span></div>
+                            <div class="lg-meta-item"><strong>Headquarters</strong><span id="metaHq"></span></div>
+                            <div class="lg-meta-item"><strong>Founder(s)</strong><span id="metaFounders"></span></div>
+                        </div>
+                        <div class="lg-fact-text" id="metaFact"></div>
+                    </div>
+                </div>
+
+                <!-- 60s Blitz Over Screen -->
+                <div class="lg-blitz-over" id="blitzOverPanel">
+                    <i class="fa-solid fa-trophy" style="font-size:3rem; color:#f59e0b; margin-bottom:10px;"></i>
+                    <h2 style="font-size:1.6rem; margin-bottom:6px;">60-Second Blitz Complete!</h2>
+                    <p id="blitzSummaryText" style="color:var(--lg-muted); font-size:1.05rem; margin-bottom:20px;"></p>
+                    <button type="button" class="lg-next-btn" id="restartBlitzBtn"><i class="fa-solid fa-rotate-right"></i> Play Another 60s Blitz</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= GALLERY / ENCYCLOPEDIA VIEW ================= -->
+        <div class="lg-gallery-view" id="lgGalleryView">
+            <input type="search" class="lg-gallery-search" id="gallerySearchInput" placeholder="Search all 48 brands by company name, country, founder, or industry...">
+            <div class="lg-gallery-grid" id="galleryGrid"></div>
+        </div>
+    </main>
+
+    <footer style="background: #0f172a; color: #94a3b8; padding: 50px 20px 30px; margin-top: 60px; border-top: 1px solid #1e293b;">
+        <div class="container" style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 36px; margin-bottom: 36px;">
+            <div>
+                <h4 style="color: #ffffff; font-size: 1.15rem; margin-bottom: 14px; font-family: 'Outfit', sans-serif;">
+                    <i class="fas fa-graduation-cap" style="color: #f59e0b; margin-right: 8px;"></i>CSS Prep Central
+                </h4>
+                <p style="font-size: 0.88rem; line-height: 1.65; color: #94a3b8;">
+                    Pakistan's premier open-access repository for civil services preparation, public service commissions, recruitment test syllabi, verified question banks, and international higher education scholarships.
+                </p>
+                <div style="display: flex; gap: 12px; margin-top: 16px;">
+                    <a href="about.html" style="color: #60a5fa; font-size: 0.85rem; font-weight: 600; text-decoration: none;"><i class="fas fa-info-circle"></i> Read Our Mission</a>
+                </div>
+            </div>
+
+            <div>
+                <h4 style="color: #ffffff; font-size: 1.15rem; margin-bottom: 14px; font-family: 'Outfit', sans-serif;">
+                    <i class="fas fa-book-open" style="color: #3b82f6; margin-right: 8px;"></i>Academic Portals
+                </h4>
+                <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.88rem; line-height: 2.1;">
+                    <li><a href="latest-jobs.html" style="color: #fb7185; font-weight: 700; text-decoration: none;"><i class="fas fa-angle-right" style="color: #fb7185; margin-right: 6px;"></i>Latest Jobs (17,500+ Sindh Police)</a></li>
+                    <li><a href="math-mcqs.html" style="color: #38bdf8; font-weight: 700; text-decoration: none;"><i class="fas fa-angle-right" style="color: #38bdf8; margin-right: 6px;"></i>Math MCQs Portal (300+ Solved)</a></li>
+                    <li><a href="math-tricks.html" style="color: #cbd5e1; text-decoration: none;"><i class="fas fa-angle-right" style="color: #64748b; margin-right: 6px;"></i>Math Shortcuts &amp; Mental Formulas</a></li>
+                    <li><a href="written-prep.html" style="color: #cbd5e1; text-decoration: none;"><i class="fas fa-angle-right" style="color: #64748b; margin-right: 6px;"></i>Written Examination Hub</a></li>
+                    <li><a href="recruitment-prep.html" style="color: #cbd5e1; text-decoration: none;"><i class="fas fa-angle-right" style="color: #64748b; margin-right: 6px;"></i>Recruitment Hub (FIA, Sindh Police)</a></li>
+                    <li><a href="scholarships.html" style="color: #cbd5e1; text-decoration: none;"><i class="fas fa-angle-right" style="color: #64748b; margin-right: 6px;"></i>Master's &amp; PhD Scholarships</a></li>
+                    <li><a href="international-relations-essays.html" style="color: #cbd5e1; text-decoration: none;"><i class="fas fa-angle-right" style="color: #64748b; margin-right: 6px;"></i>12 IR &amp; Geopolitics Master Essays</a></li>
+                    <li><a href="global-security-conflict-essays.html" style="color: #cbd5e1; text-decoration: none;"><i class="fas fa-angle-right" style="color: #64748b; margin-right: 6px;"></i>12 Global Security Master Essays</a></li>
+                    <li><a href="digital-library.html" style="color: #cbd5e1; text-decoration: none;"><i class="fas fa-angle-right" style="color: #64748b; margin-right: 6px;"></i>Digital Library &amp; Reports</a></li>
+                    <li><a href="quiz.html" style="color: #cbd5e1; text-decoration: none;"><i class="fas fa-angle-right" style="color: #64748b; margin-right: 6px;"></i>Interactive Mock Quiz Engine</a></li>
+                    <li><a href="physical-geography-map.html" style="color: #34d399; font-weight: 700; text-decoration: none;"><i class="fas fa-angle-right" style="color: #34d399; margin-right: 6px;"></i>Physical Geography Map (Mountains, Straits)</a></li>
+                    <li><a href="world-map.html" style="color: #cbd5e1; text-decoration: none;"><i class="fas fa-angle-right" style="color: #64748b; margin-right: 6px;"></i>Political World Map &amp; Countries</a></li>
+                    <li><a href="guess-the-country.html" style="color: #a78bfa; font-weight: 700; text-decoration: none;"><i class="fas fa-gamepad" style="color: #a78bfa; margin-right: 6px;"></i>Guess the Country (Interactive Geography Game)</a></li>
+                    <li><a href="locate-on-map.html" style="color: #38bdf8; font-weight: 700; text-decoration: none;"><i class="fas fa-crosshairs" style="color: #38bdf8; margin-right: 6px;"></i>Locate It on the Map (Blank Map Pinpoint Challenge)</a></li>
+                    <li><a href="match-the-following.html" style="color: #a78bfa; font-weight: 700; text-decoration: none;"><i class="fas fa-puzzle-piece" style="color: #a78bfa; margin-right: 6px;"></i>Match the Following (Associative Learning Game)</a></li>
+                    <li><a href="arrange-chronologically.html" style="color: #fbbf24; font-weight: 700; text-decoration: none;"><i class="fas fa-arrow-down-1-9" style="color: #fbbf24; margin-right: 6px;"></i>Arrange Events Chronologically (Timeline Quiz)</a></li>
+                    <li><a href="crossword.html" style="color: #38bdf8; font-weight: 700; text-decoration: none;"><i class="fas fa-chess-board" style="color: #38bdf8; margin-right: 6px;"></i>Civil Service Crossword Puzzle</a></li>
+                    <li><a href="word-search.html" style="color: #a78bfa; font-weight: 700; text-decoration: none;"><i class="fas fa-magnifying-glass" style="color: #a78bfa; margin-right: 6px;"></i>Civil Service Word Search Challenge</a></li>
+                    <li><a href="unsc-simulator.html" style="color: #60a5fa; font-weight: 700; text-decoration: none;"><i class="fas fa-scale-balanced" style="color: #60a5fa; margin-right: 6px;"></i>UN Security Council Simulator &amp; Veto Engine</a></li>
+                    <li><a href="international-organizations-explorer.html" style="color: #38bdf8; font-weight: 700; text-decoration: none;"><i class="fas fa-sitemap" style="color: #38bdf8; margin-right: 6px;"></i>International Organizations Explorer &amp; Maps</a></li>
+                    <li><a href="world-history-timeline.html" style="color: #818cf8; font-weight: 700; text-decoration: none;"><i class="fas fa-timeline" style="color: #818cf8; margin-right: 6px;"></i>World History Timeline (3500 BCE – Present)</a></li>
+                    <li><a href="global-power-comparison.html" style="color: #38bdf8; font-weight: 700; text-decoration: none;"><i class="fas fa-shield-halved" style="color: #38bdf8; margin-right: 6px;"></i>Global Power Comparison &amp; Strategic Index</a></li>
+                    <li><a href="solar-system-explorer.html" style="color: #fbbf24; font-weight: 700; text-decoration: none;"><i class="fas fa-sun" style="color: #fbbf24; margin-right: 6px;"></i>Explore the Solar System (Planets &amp; Space Science)</a></li>
+                    <li><a href="human-body-explorer.html" style="color: #fb7185; font-weight: 700; text-decoration: none;"><i class="fas fa-heart-pulse" style="color: #fb7185; margin-right: 6px;"></i>Human Body Explorer (Organs, Systems &amp; Quizzes)</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 style="color: #ffffff; font-size: 1.15rem; margin-bottom: 14px; font-family: 'Outfit', sans-serif;">
+                    <i class="fas fa-newspaper" style="color: #10b981; margin-right: 8px;"></i>Examination Archives
+                </h4>
+                <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.88rem; line-height: 2.1;">
+                    <li><a href="css-essays-2026.html" style="color: #cbd5e1; text-decoration: none;"><i class="fas fa-angle-right" style="color: #64748b; margin-right: 6px;"></i>CSS 2026 Solved Essays (10 Topics)</a></li>
+                    <li><a href="cce-essays-2025.html" style="color: #cbd5e1; text-decoration: none;"><i class="fas fa-angle-right" style="color: #64748b; margin-right: 6px;"></i>SPSC CCE 2025 Solved Essays (All 8)</a></li>
+                    <li><a href="upsc-essays-2023.html" style="color: #cbd5e1; text-decoration: none;"><i class="fas fa-angle-right" style="color: #64748b; margin-right: 6px;"></i>UPSC CSE 2023 Solved Papers (All 8)</a></li>
+                    <li><a href="fia-sample-papers.html" style="color: #cbd5e1; text-decoration: none;"><i class="fas fa-angle-right" style="color: #64748b; margin-right: 6px;"></i>FIA Assistant Director Past Papers</a></li>
+                    <li><a href="topic-united-nations.html" style="color: #cbd5e1; text-decoration: none;"><i class="fas fa-angle-right" style="color: #64748b; margin-right: 6px;"></i>United Nations Master Guide</a></li>
+                    <li><a href="grammar-rules.html" style="color: #cbd5e1; text-decoration: none;"><i class="fas fa-angle-right" style="color: #64748b; margin-right: 6px;"></i>English Grammar &amp; Composition Rules</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 style="color: #ffffff; font-size: 1.15rem; margin-bottom: 14px; font-family: 'Outfit', sans-serif;">
+                    <i class="fas fa-shield-halved" style="color: #60a5fa; margin-right: 8px;"></i>Legal &amp; Transparency
+                </h4>
+                <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.88rem; line-height: 2.1;">
+                    <li><a href="about.html" style="color: #cbd5e1; text-decoration: none;"><i class="fas fa-users" style="margin-right: 6px;"></i>About Us</a></li>
+                    <li><a href="contact.html" style="color: #cbd5e1; text-decoration: none;"><i class="fas fa-envelope" style="margin-right: 6px;"></i>Contact Us</a></li>
+                    <li><a href="privacy.html" style="color: #60a5fa; font-weight: 600; text-decoration: none;"><i class="fas fa-user-shield" style="margin-right: 6px;"></i>Privacy Policy</a></li>
+                    <li><a href="terms.html" style="color: #cbd5e1; text-decoration: none;"><i class="fas fa-file-contract" style="margin-right: 6px;"></i>Terms and Conditions</a></li>
+                    <li><a href="disclaimer.html" style="color: #f87171; font-weight: 600; text-decoration: none;"><i class="fas fa-triangle-exclamation" style="margin-right: 6px;"></i>Disclaimer</a></li>
+                    <li><a href="editorial-policy.html" style="color: #cbd5e1; text-decoration: none;"><i class="fas fa-check-double" style="margin-right: 6px;"></i>Editorial Policy</a></li>
+                    <li><a href="corrections-policy.html" style="color: #cbd5e1; text-decoration: none;"><i class="fas fa-screwdriver-wrench" style="margin-right: 6px;"></i>Corrections Policy</a></li>
+                    <li><a href="copyright-policy.html" style="color: #cbd5e1; text-decoration: none;"><i class="fas fa-copyright" style="margin-right: 6px;"></i>Copyright Policy</a></li>
+                    <li><a href="faq.html" style="color: #cbd5e1; text-decoration: none;"><i class="fas fa-circle-question" style="margin-right: 6px;"></i>FAQ</a></li>
+                    <li><a href="sitemap.xml" style="color: #cbd5e1; text-decoration: none;"><i class="fas fa-sitemap" style="margin-right: 6px;"></i>Sitemap</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="max-width: 1240px; margin: 0 auto; padding-top: 24px; border-top: 1px solid #1e293b; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; font-size: 0.82rem; color: #64748b;">
+            <div>
+                &copy; 2026 CSS Prep Central &amp; MCQs Portal. All rights reserved.
+            </div>
+            <div style="max-width: 750px; text-align: right; line-height: 1.5;">
+                <strong>Disclaimer:</strong> CSS Prep Central is an independent educational platform and is not affiliated, authorized, or endorsed by FPSC, SPSC, PPSC, NTS, SIBA, FIA, Sindh Police, or the Government of Pakistan. All exam materials are compiled for candidate study under fair use.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data_company_logos.js"></script>
+    <script>
+        (function () {
+            var ALL_LOGOS = window.COMPANY_LOGOS_DATA || [];
+            var STORAGE_BEST = 'cssprep_logo_best_v1';
+            var STORAGE_MASTERED = 'cssprep_logo_mastered_v1';
+
+            var state = {
+                mode: 'choice',        // 'choice' | 'type' | 'blitz'
+                category: 'ALL',
+                silhouette: false,
+                sound: true,
+                deck: [],
+                idx: 0,
+                score: 0,
+                streak: 0,
+                best: 0,
+                mastered: {},
+                answered: false,
+                hintsUsed: 0,
+                blitzTimer: null,
+                blitzTimeLeft: 60,
+                blitzCorrect: 0
+            };
+
+            try {
+                state.best = parseInt(localStorage.getItem(STORAGE_BEST) || '0', 10) || 0;
+                state.mastered = JSON.parse(localStorage.getItem(STORAGE_MASTERED) || '{}') || {};
+            } catch (e) {}
+
+            // Web Audio subtle synthesizer
+            var audioCtx = null;
+            function playTone(type) {
+                if (!state.sound) return;
+                try {
+                    var Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (!Ctx) return;
+                    if (!audioCtx) audioCtx = new Ctx();
+                    var now = audioCtx.currentTime;
+                    var osc = audioCtx.createOscillator();
+                    var gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    if (type === 'correct') {
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(523.25, now);
+                        osc.frequency.setValueAtTime(659.25, now + 0.08);
+                        osc.frequency.setValueAtTime(783.99, now + 0.16);
+                        gain.gain.setValueAtTime(0.14, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                        osc.start(now);
+                        osc.stop(now + 0.35);
+                    } else {
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(220, now);
+                        osc.frequency.setValueAtTime(165, now + 0.12);
+                        gain.gain.setValueAtTime(0.11, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                        osc.start(now);
+                        osc.stop(now + 0.28);
+                    }
+                } catch (e) {}
+            }
+
+            function shuffle(arr) {
+                var a = arr.slice();
+                for (var i = a.length - 1; i > 0; i--) {
+                    var j = Math.floor(Math.random() * (i + 1));
+                    var t = a[i]; a[i] = a[j]; a[j] = t;
+                }
+                return a;
+            }
+
+            function normBrand(s) {
+                return (s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+            }
+
+            // DOM Elements
+            var logoStage = document.getElementById('logoStage');
+            var choicesGrid = document.getElementById('choicesGrid');
+            var typeGuessWrap = document.getElementById('typeGuessWrap');
+            var typeGuessInput = document.getElementById('typeGuessInput');
+            var revealCard = document.getElementById('revealCard');
+            var revealTitle = document.getElementById('revealTitle');
+            var hint1Btn = document.getElementById('hint1Btn');
+            var hint2Btn = document.getElementById('hint2Btn');
+            var hintDisplayBox = document.getElementById('hintDisplayBox');
+            var roundCounter = document.getElementById('roundCounter');
+            var roundCatBadge = document.getElementById('roundCatBadge');
+            var roundDiffBadge = document.getElementById('roundDiffBadge');
+            var blitzTimerBadge = document.getElementById('blitzTimerBadge');
+            var blitzSecondsEl = document.getElementById('blitzSeconds');
+            var activeRoundEl = document.getElementById('lgActiveRound');
+            var blitzOverPanel = document.getElementById('blitzOverPanel');
+
+            function updateHud() {
+                document.getElementById('statScore').textContent = state.score;
+                document.getElementById('statStreak').textContent = state.streak + ' 🔥';
+                if (state.score > state.best) {
+                    state.best = state.score;
+                    try { localStorage.setItem(STORAGE_BEST, String(state.best)); } catch (e) {}
+                }
+                document.getElementById('statBest').textContent = state.best;
+                var mCount = Object.keys(state.mastered).length;
+                document.getElementById('statMastered').textContent = mCount + ' / ' + ALL_LOGOS.length;
+            }
+
+            function buildDeck() {
+                var pool = state.category === 'ALL'
+                    ? ALL_LOGOS
+                    : ALL_LOGOS.filter(function (x) { return x.category === state.category; });
+                state.deck = shuffle(pool);
+                state.idx = 0;
+            }
+
+            function stopBlitzTimer() {
+                if (state.blitzTimer) {
+                    clearInterval(state.blitzTimer);
+                    state.blitzTimer = null;
+                }
+            }
+
+            function startBlitz() {
+                stopBlitzTimer();
+                state.score = 0;
+                state.streak = 0;
+                state.blitzCorrect = 0;
+                state.blitzTimeLeft = 60;
+                blitzSecondsEl.textContent = '60';
+                blitzTimerBadge.style.display = 'inline-flex';
+                activeRoundEl.style.display = 'block';
+                blitzOverPanel.style.display = 'none';
+                buildDeck();
+                updateHud();
+                renderRound();
+                state.blitzTimer = setInterval(function () {
+                    state.blitzTimeLeft--;
+                    blitzSecondsEl.textContent = String(Math.max(0, state.blitzTimeLeft));
+                    if (state.blitzTimeLeft <= 0) {
+                        stopBlitzTimer();
+                        activeRoundEl.style.display = 'none';
+                        blitzOverPanel.style.display = 'block';
+                        document.getElementById('blitzSummaryText').textContent =
+                            'You identified ' + state.blitzCorrect + ' company logos and scored ' + state.score + ' points in 60 seconds!';
+                    }
+                }, 1000);
+            }
+
+            function renderRound() {
+                if (!state.deck.length || state.idx >= state.deck.length) {
+                    buildDeck();
+                }
+                var item = state.deck[state.idx];
+                state.answered = false;
+                state.hintsUsed = 0;
+
+                roundCounter.textContent = 'Logo ' + (state.idx + 1) + ' of ' + state.deck.length;
+                roundCatBadge.textContent = item.category;
+                roundDiffBadge.textContent = item.difficulty;
+                roundDiffBadge.className = 'lg-badge lg-diff-' + item.difficulty;
+
+                logoStage.className = 'lg-stage' + (state.silhouette ? ' silhouette' : '');
+                logoStage.innerHTML = item.svg;
+
+                hint1Btn.disabled = false;
+                hint2Btn.disabled = false;
+                hintDisplayBox.style.display = 'none';
+                hintDisplayBox.innerHTML = '';
+                revealCard.style.display = 'none';
+
+                if (state.mode === 'type') {
+                    choicesGrid.style.display = 'none';
+                    typeGuessWrap.style.display = 'flex';
+                    typeGuessInput.value = '';
+                    typeGuessInput.disabled = false;
+                    setTimeout(function () { typeGuessInput.focus(); }, 50);
+                } else {
+                    choicesGrid.style.display = 'grid';
+                    typeGuessWrap.style.display = 'none';
+                    var opts = shuffle([item.name].concat(item.distractors.slice(0, 3)));
+                    choicesGrid.innerHTML = '';
+                    opts.forEach(function (optName, i) {
+                        var btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'lg-choice-btn';
+                        btn.setAttribute('data-choice', optName);
+                        btn.innerHTML = '<span class="lg-key-num">' + (i + 1) + '</span><span>' + optName + '</span>';
+                        btn.addEventListener('click', function () { handleGuess(optName, btn); });
+                        choicesGrid.appendChild(btn);
+                    });
+                }
+            }
+
+            function finishRound(isCorrect, chosenText) {
+                var item = state.deck[state.idx];
+                state.answered = true;
+                logoStage.classList.remove('silhouette');
+
+                var basePts = state.mode === 'type' ? 150 : 100;
+                if (state.silhouette) basePts += 50;
+                basePts = Math.max(30, basePts - state.hintsUsed * 15);
+
+                if (isCorrect) {
+                    playTone('correct');
+                    state.streak++;
+                    var streakBonus = Math.min(50, (state.streak - 1) * 10);
+                    var earned = basePts + streakBonus;
+                    state.score += earned;
+                    state.blitzCorrect++;
+                    state.mastered[item.id] = true;
+                    try { localStorage.setItem(STORAGE_MASTERED, JSON.stringify(state.mastered)); } catch (e) {}
+                    logoStage.classList.add('correct-pop');
+                    revealTitle.innerHTML = '<span style="color:var(--lg-success);"><i class="fa-solid fa-circle-check"></i> Correct! ' + item.name + ' (+' + earned + ' pts)</span>';
+                } else {
+                    playTone('wrong');
+                    state.streak = 0;
+                    logoStage.classList.add('wrong-shake');
+                    revealTitle.innerHTML = '<span style="color:var(--lg-danger);"><i class="fa-solid fa-circle-xmark"></i> It's ' + item.name + '</span>';
+                }
+
+                updateHud();
+
+                // In 60s Blitz mode, advance rapidly after brief visual feedback
+                if (state.mode === 'blitz') {
+                    setTimeout(function () {
+                        if (state.blitzTimeLeft > 0) {
+                            state.idx++;
+                            renderRound();
+                        }
+                    }, isCorrect ? 420 : 750);
+                    return;
+                }
+
+                document.getElementById('metaFounded').textContent = item.founded;
+                document.getElementById('metaHq').textContent = item.hq;
+                document.getElementById('metaFounders').textContent = item.founders;
+                document.getElementById('metaFact').innerHTML = '<strong><i class="fa-solid fa-wand-magic-sparkles"></i> Logo Story:</strong> ' + item.fact;
+                revealCard.style.display = 'block';
+            }
+
+            function handleGuess(choiceName, clickedBtn) {
+                if (state.answered) return;
+                var item = state.deck[state.idx];
+                var ok = (choiceName === item.name);
+                var buttons = choicesGrid.querySelectorAll('.lg-choice-btn');
+                buttons.forEach(function (b) {
+                    b.disabled = true;
+                    if (b.getAttribute('data-choice') === item.name) {
+                        b.classList.add('is-correct');
+                    } else if (b === clickedBtn && !ok) {
+                        b.classList.add('is-wrong');
+                    }
+                });
+                finishRound(ok, choiceName);
+            }
+
+            function checkTypedGuess(giveUp) {
+                if (state.answered) return;
+                var item = state.deck[state.idx];
+                if (giveUp) {
+                    typeGuessInput.disabled = true;
+                    finishRound(false, '');
+                    return;
+                }
+                var val = normBrand(typeGuessInput.value);
+                if (!val) return;
+                var accepted = [normBrand(item.name)].concat((item.aliases || []).map(normBrand));
+                var isMatch = accepted.indexOf(val) !== -1;
+                typeGuessInput.disabled = true;
+                finishRound(isMatch, typeGuessInput.value);
+            }
+
+            // Hint Buttons
+            hint1Btn.addEventListener('click', function () {
+                if (state.answered || hint1Btn.disabled) return;
+                var item = state.deck[state.idx];
+                state.hintsUsed++;
+                hint1Btn.disabled = true;
+                hintDisplayBox.style.display = 'block';
+                hintDisplayBox.innerHTML += '<div><strong>Hint 1:</strong> ' + item.hint1 + '</div>';
+            });
+
+            hint2Btn.addEventListener('click', function () {
+                if (state.answered || hint2Btn.disabled) return;
+                var item = state.deck[state.idx];
+                state.hintsUsed++;
+                hint2Btn.disabled = true;
+                hintDisplayBox.style.display = 'block';
+                hintDisplayBox.innerHTML += '<div><strong>Hint 2:</strong> ' + item.hint2 + ' (HQ: ' + item.hq + ')</div>';
+            });
+
+            document.getElementById('nextLogoBtn').addEventListener('click', function () {
+                state.idx++;
+                renderRound();
+            });
+
+            document.getElementById('typeSubmitBtn').addEventListener('click', function () { checkTypedGuess(false); });
+            document.getElementById('typeSkipBtn').addEventListener('click', function () { checkTypedGuess(true); });
+            typeGuessInput.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    checkTypedGuess(false);
+                }
+            });
+
+            // Keyboard 1-4 & Enter for next
+            document.addEventListener('keydown', function (e) {
+                if (document.getElementById('lgPlayView').style.display === 'none') return;
+                if (document.activeElement === typeGuessInput) return;
+                if (!state.answered && state.mode !== 'type' && ['1', '2', '3', '4'].indexOf(e.key) !== -1) {
+                    var idx = parseInt(e.key, 10) - 1;
+                    var btns = choicesGrid.querySelectorAll('.lg-choice-btn');
+                    if (btns[idx]) btns[idx].click();
+                } else if (state.answered && state.mode !== 'blitz' && e.key === 'Enter') {
+                    state.idx++;
+                    renderRound();
+                }
+            });
+
+            // Mode Switching
+            document.querySelectorAll('.lg-mode-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('.lg-mode-btn').forEach(function (b) { b.classList.remove('active'); });
+                    btn.classList.add('active');
+                    state.mode = btn.getAttribute('data-mode');
+                    stopBlitzTimer();
+                    blitzTimerBadge.style.display = 'none';
+                    activeRoundEl.style.display = 'block';
+                    blitzOverPanel.style.display = 'none';
+                    if (state.mode === 'blitz') {
+                        startBlitz();
+                    } else {
+                        buildDeck();
+                        renderRound();
+                    }
+                });
+            });
+
+            document.getElementById('restartBlitzBtn').addEventListener('click', startBlitz);
+
+            // Category Switching
+            document.querySelectorAll('.lg-cat-pill').forEach(function (pill) {
+                pill.addEventListener('click', function () {
+                    document.querySelectorAll('.lg-cat-pill').forEach(function (p) { p.classList.remove('active'); });
+                    pill.classList.add('active');
+                    state.category = pill.getAttribute('data-cat');
+                    if (state.mode === 'blitz') startBlitz();
+                    else { buildDeck(); renderRound(); }
+                });
+            });
+
+            // Silhouette & Sound Toggles
+            var silBtn = document.getElementById('silhouetteToggle');
+            silBtn.addEventListener('click', function () {
+                state.silhouette = !state.silhouette;
+                silBtn.classList.toggle('active', state.silhouette);
+                if (!state.answered) {
+                    logoStage.classList.toggle('silhouette', state.silhouette);
+                }
+            });
+
+            var sndBtn = document.getElementById('soundToggle');
+            sndBtn.addEventListener('click', function () {
+                state.sound = !state.sound;
+                sndBtn.innerHTML = state.sound
+                    ? '<i class="fa-solid fa-volume-high"></i> Sound'
+                    : '<i class="fa-solid fa-volume-xmark"></i> Muted';
+            });
+
+            // Gallery / Encyclopedia Rendering
+            var galleryGrid = document.getElementById('galleryGrid');
+            function renderGallery(filterText) {
+                var q = (filterText || '').trim().toLowerCase();
+                galleryGrid.innerHTML = '';
+                ALL_LOGOS.forEach(function (item) {
+                    var hay = (item.name + ' ' + item.category + ' ' + item.hq + ' ' + item.founders + ' ' + item.fact).toLowerCase();
+                    if (q && hay.indexOf(q) === -1) return;
+                    var card = document.createElement('div');
+                    card.className = 'lg-brand-card';
+                    card.innerHTML =
+                        '<div class="lg-brand-card-top">' +
+                          '<div class="lg-mini-logo">' + item.svg + '</div>' +
+                          '<div>' +
+                            '<h3 style="margin:0 0 3px; font-size:1.08rem;">' + item.name + '</h3>' +
+                            '<div style="font-size:0.78rem; color:var(--lg-primary); font-weight:700;">' + item.category + ' &bull; ' + item.founded + '</div>' +
+                            '<div style="font-size:0.78rem; color:var(--lg-muted);">' + item.hq + '</div>' +
+                          '</div>' +
+                        '</div>' +
+                        '<div style="font-size:0.85rem; line-height:1.5; color:var(--lg-text);">' + item.fact + '</div>';
+                    galleryGrid.appendChild(card);
+                });
+            }
+
+            document.getElementById('gallerySearchInput').addEventListener('input', function (e) {
+                renderGallery(e.target.value);
+            });
+
+            // View Tabs (Play vs Gallery)
+            var tabPlayBtn = document.getElementById('tabPlayBtn');
+            var tabGalleryBtn = document.getElementById('tabGalleryBtn');
+            var playView = document.getElementById('lgPlayView');
+            var galleryView = document.getElementById('lgGalleryView');
+
+            tabPlayBtn.addEventListener('click', function () {
+                tabPlayBtn.classList.add('active');
+                tabGalleryBtn.classList.remove('active');
+                playView.style.display = 'block';
+                galleryView.style.display = 'none';
+            });
+
+            tabGalleryBtn.addEventListener('click', function () {
+                tabGalleryBtn.classList.add('active');
+                tabPlayBtn.classList.remove('active');
+                stopBlitzTimer();
+                playView.style.display = 'none';
+                galleryView.style.display = 'block';
+                renderGallery(document.getElementById('gallerySearchInput').value);
+            });
+
+            // Initialize
+            buildDeck();
+            updateHud();
+            renderRound();
+        })();
+    </script>
+    <script src="js/cookie-consent.js"></script>
+    <script src="js/nav.js"></script>
+</body>
+
+</html>

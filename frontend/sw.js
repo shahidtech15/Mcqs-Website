@@ -3,7 +3,7 @@
  * Uses Stale-While-Revalidate for static HTML, CSS, JS, and map assets so
  * students can study quizzes, essays, legal explorers, maps, and games offline.
  */
-const CACHE_NAME = 'cssprep-offline-v2';
+const CACHE_NAME = 'cssprep-offline-v3';
 
 const CORE_ASSETS = [
   './',

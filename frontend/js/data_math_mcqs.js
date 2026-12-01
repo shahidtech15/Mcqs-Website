@@ -1,7 +1,7 @@
 /**
  * CSS Prep Central - Master Mathematics & Quantitative Ability Solved MCQs Bank
  * Extracted from FPSC, PPSC, CSS, PMS, and NTS Past Examinations & Mathematical Handbooks.
- * Total Solved MCQs: 300
+ * Total Solved MCQs: 308
  */
 
 const MATH_MCQS_DATA = [
@@ -5776,6 +5776,167 @@ const MATH_MCQS_DATA = [
       "PMS",
       "PPSC"
     ]
+  },
+  {
+    "question": "7372 × 7372 + 7372 × 628 = ?",
+    "options": {
+      "A": "58,976,000",
+      "B": "58,967,000",
+      "C": "5,897,600",
+      "D": "None of these"
+    },
+    "answer": "A",
+    "answerText": "58,976,000",
+    "explanation": "Factor out 7372: 7372 × (7372 + 628) = 7372 × 8000 = 58,976,000.",
+    "category": "Mathematics & Quantitative Ability",
+    "subcategory": "Basic Math & IQ",
+    "examTags": [
+      "CSS",
+      "FPSC",
+      "PPSC",
+      "NTS"
+    ],
+    "id": 301
+  },
+  {
+    "question": "9999 + 8888 + 777 + ? = 19700",
+    "options": {
+      "A": "36",
+      "B": "16",
+      "C": "64",
+      "D": "26"
+    },
+    "answer": "A",
+    "answerText": "36",
+    "explanation": "9999 + 8888 + 777 = 19,664. Subtracting from 19,700 gives 19,700 − 19,664 = 36.",
+    "category": "Mathematics & Quantitative Ability",
+    "subcategory": "Basic Math & IQ",
+    "examTags": [
+      "FPSC",
+      "PPSC",
+      "NTS"
+    ],
+    "id": 302
+  },
+  {
+    "question": "24 is divided into two parts such that 7 times the first part added to 5 times the second part makes 146. What is the first part?",
+    "options": {
+      "A": "11",
+      "B": "13",
+      "C": "16",
+      "D": "17"
+    },
+    "answer": "B",
+    "answerText": "13",
+    "explanation": "Let the first part be x and the second part be (24 − x). Then 7x + 5(24 − x) = 146 ⇒ 2x + 120 = 146 ⇒ 2x = 26 ⇒ x = 13.",
+    "category": "Mathematics & Quantitative Ability",
+    "subcategory": "Algebra & Equations",
+    "examTags": [
+      "CSS",
+      "FPSC",
+      "PPSC"
+    ],
+    "id": 303
+  },
+  {
+    "question": "If 1/4 of a number subtracted from 1/3 of the same number gives 12, what is the number?",
+    "options": {
+      "A": "144",
+      "B": "120",
+      "C": "72",
+      "D": "63"
+    },
+    "answer": "A",
+    "answerText": "144",
+    "explanation": "(1/3)x − (1/4)x = 12 ⇒ (4 − 3)/12 × x = 12 ⇒ x/12 = 12 ⇒ x = 144.",
+    "category": "Mathematics & Quantitative Ability",
+    "subcategory": "Algebra & Equations",
+    "examTags": [
+      "CSS",
+      "FPSC",
+      "NTS"
+    ],
+    "id": 304
+  },
+  {
+    "question": "What is the sum of all prime numbers from 60 to 80?",
+    "options": {
+      "A": "361",
+      "B": "341",
+      "C": "351",
+      "D": "349"
+    },
+    "answer": "C",
+    "answerText": "351",
+    "explanation": "The prime numbers between 60 and 80 are 61, 67, 71, 73, and 79. Their sum is 61 + 67 + 71 + 73 + 79 = 351.",
+    "category": "Mathematics & Quantitative Ability",
+    "subcategory": "Number System",
+    "examTags": [
+      "CSS",
+      "FPSC",
+      "PPSC"
+    ],
+    "id": 305
+  },
+  {
+    "question": "How many positive whole numbers up to 100 are divisible by 7?",
+    "options": {
+      "A": "14",
+      "B": "15",
+      "C": "13",
+      "D": "12"
+    },
+    "answer": "A",
+    "answerText": "14",
+    "explanation": "Divide 100 by 7 and take the integer quotient: floor(100 / 7) = 14 (from 7 × 1 = 7 up to 7 × 14 = 98).",
+    "category": "Mathematics & Quantitative Ability",
+    "subcategory": "Number System",
+    "examTags": [
+      "FPSC",
+      "PPSC",
+      "NTS"
+    ],
+    "id": 306
+  },
+  {
+    "question": "What is the smallest number greater than 5000 that is exactly divisible by 73?",
+    "options": {
+      "A": "5001",
+      "B": "5009",
+      "C": "5037",
+      "D": "5027"
+    },
+    "answer": "C",
+    "answerText": "5037",
+    "explanation": "5000 ÷ 73 = 68 with remainder 36. The next multiple of 73 is 69 × 73 = 5037 (or 5000 + (73 − 36) = 5037).",
+    "category": "Mathematics & Quantitative Ability",
+    "subcategory": "Number System",
+    "examTags": [
+      "CSS",
+      "FPSC",
+      "PPSC"
+    ],
+    "id": 307
+  },
+  {
+    "question": "The product of two positive numbers is 120 and the sum of their squares is 289. What is the sum of the two numbers?",
+    "options": {
+      "A": "20",
+      "B": "23",
+      "C": "169",
+      "D": "None of these"
+    },
+    "answer": "B",
+    "answerText": "23",
+    "explanation": "Using (a + b)² = a² + b² + 2ab = 289 + 2(120) = 289 + 240 = 529. Taking the square root gives a + b = √529 = 23 (the numbers are 8 and 15).",
+    "category": "Mathematics & Quantitative Ability",
+    "subcategory": "Algebra & Equations",
+    "examTags": [
+      "CSS",
+      "PMS",
+      "FPSC"
+    ],
+    "id": 308
   }
 ];
 
