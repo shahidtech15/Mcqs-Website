@@ -47,7 +47,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="General Science Revision Capsule - 145+ High-Yield Questions, Scientific Instruments, Chemical Formulas, Vitamins, Human Body Records &amp; Laws for Competitive.">
+        content="General Science Revision Capsule - 624 Verified Science &amp; Computer One-Liners, Instruments, Chemical Formulas, Vitamins, Anatomy &amp; Laws for CSS/FPSC.">
     <title>General Science Capsule Notes | MCQs Portal</title>
     <!-- Anti-FOUC: apply dark mode before stylesheets paint -->
     <script>if(localStorage.getItem('mcqs_dark_mode')==='true')document.documentElement.classList.add('dark-mode');</script>
@@ -683,7 +683,7 @@
     <section class="capsule-hero">
         <div class="container">
             <h1>🔬 General Science Revision Capsule</h1>
-            <p>High-yield fast-track revision guide covering 145+ verified questions, scientific instruments, chemical formulas, vitamins & minerals, human anatomy records, and scientific laws for competitive exams (SSC, Railways, FPSC, PPSC, CSS, NTS).</p>
+            <p>High-yield fast-track revision guide covering 624 verified science &amp; computer questions, scientific instruments, chemical formulas, vitamins & minerals, human anatomy records, and scientific laws for competitive exams (SSC, Railways, FPSC, PPSC, CSS, NTS).</p>
             <div class="hero-actions">
                 <a href="quiz.html?categoryName=Everyday%20Science" class="hero-btn hero-btn-primary">
                     <i class="fa-solid fa-clipboard-question"></i> Practice Science Mock Quiz
@@ -706,7 +706,7 @@
                 <input type="text" id="capsuleSearch" placeholder="Search any fact, instrument, formula, vitamin, disease, or scientific law..." autocomplete="off">
             </div>
             <div class="capsule-tabs" id="capsuleTabs">
-                <button class="capsule-tab active" data-target="sec-oneliners"><i class="fa-solid fa-bolt"></i> 145 One-Liners</button>
+                <button class="capsule-tab active" data-target="sec-oneliners"><i class="fa-solid fa-bolt"></i> 624 One-Liners</button>
                 <button class="capsule-tab" data-target="sec-humanbody"><i class="fa-solid fa-dna"></i> Human Body</button>
                 <button class="capsule-tab" data-target="sec-chemistry"><i class="fa-solid fa-flask"></i> Chemistry &amp; Formulas</button>
                 <button class="capsule-tab" data-target="sec-instruments"><i class="fa-solid fa-compass-drafting"></i> 57 Instruments</button>
@@ -722,11 +722,11 @@
     <!-- Main Content Container -->
     <div class="capsule-container">
 
-        <!-- SECTION 1: 145 One-Liners -->
+        <!-- SECTION 1: 624 One-Liners -->
         <section id="sec-oneliners" class="content-section active-section">
             <div class="section-header-box">
-                <h2><i class="fa-solid fa-bolt"></i> 145 High-Yield General Science One-Liners</h2>
-                <span class="badge-count" id="onelinerCount">145 Questions</span>
+                <h2><i class="fa-solid fa-bolt"></i> 624 High-Yield General Science &amp; Computer One-Liners</h2>
+                <span class="badge-count" id="onelinerCount">624 Questions</span>
             </div>
             <div class="oneliner-grid" id="onelinerGrid">
                 <!-- Injected via JavaScript from data_science_capsule.js -->
@@ -984,11 +984,11 @@
                 }
             }
 
-            // Render 145 One-Liners
+            // Render 624 One-Liners
             const onelinerGrid = document.getElementById('onelinerGrid');
             function renderOneLiners(list) {
                 onelinerGrid.innerHTML = list.map(item => `
-                    <div class="oneliner-card" data-search="${(item.q + ' ' + item.a + ' ' + item.topic).toLowerCase()}">
+                    <div class="oneliner-card" data-search="${(item.q + ' ' + item.a + ' ' + item.topic).toLowerCase().replace(/"/g, '&quot;')}">
                         <div>
                             <div class="oneliner-top">
                                 <span class="oneliner-num">#${item.id}</span>
