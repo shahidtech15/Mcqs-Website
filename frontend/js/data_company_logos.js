@@ -25,9 +25,9 @@
       founders: "Steve Jobs, Steve Wozniak & Ronald Wayne",
       hint1: "Consumer electronics giant famous for the iPhone, Mac, and iPad.",
       hint2: "Founded in 1976 in Los Altos/Cupertino; slogan 'Think Different'.",
-      fact: "Rob Janoff designed the bitten apple silhouette in 1977—the bite was added for scale so people wouldn't mistake the shape for a cherry.",
+      fact: "Rob Janoff designed the bitten apple silhouette in 1977â€”the bite was added for scale so people wouldn't mistake the shape for a cherry.",
       distractors: ["Huawei", "LG Electronics", "BlackBerry"],
-      svg: '<svg viewBox="0 0 120 120"><path fill="#111827" class="brand-ink" d="M78.6 63.8c-.1-10.3 8.4-15.3 8.8-15.5-4.8-7-12.3-8-14.9-8.1-6.3-.6-12.4 3.7-15.6 3.7-3.2 0-8.2-3.6-13.5-3.5-6.9.1-13.3 4-16.9 10.2-7.2 12.5-1.8 31 5.1 41.1 3.4 4.9 7.5 10.5 12.8 10.3 5.1-.2 7.1-3.3 13.3-3.3 6.2 0 8 3.3 13.4 3.2 5.5-.1 9-5 12.4-9.9 3.9-5.7 5.5-11.2 5.6-11.5-.1-.1-10.4-4-10.5-16.7zM68.5 33.4c2.8-3.4 4.7-8.2 4.2-13-4 .2-9 2.7-11.9 6.1-2.6 3-4.9 7.8-4.3 12.5 4.5.4 9.2-2.2 12-5.6z"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><path fill="#111827" class="brand-ink" d="M78.6 63.8c-.1-10.3 8.4-15.3 8.8-15.5-4.8-7-12.3-8-14.9-8.1-6.3-.6-12.4 3.7-15.6 3.7-3.2 0-8.2-3.6-13.5-3.5-6.9.1-13.3 4-16.9 10.2-7.2 12.5-1.8 31 5.1 41.1 3.4 4.9 7.5 10.5 12.8 10.3 5.1-.2 7.1-3.3 13.3-3.3 6.2 0 8 3.3 13.4 3.2 5.5-.1 9-5 12.4-9.9 3.9-5.7 5.5-11.2 5.6-11.5-.1-.1-10.4-4-10.5-16.7zM68.5 33.4c2.8-3.4 4.7-8.2 4.2-13-4 .2-9 2.7-11.9 6.1-2.6 3-4.9 7.8-4.3 12.5 4.5.4 9.2-2.2 12-5.6z"/></svg>'
     },
     {
       id: 2,
@@ -42,7 +42,7 @@
       hint2: "Founded in Albuquerque in 1975 by Bill Gates and Paul Allen.",
       fact: "Introduced in 2012, the four colored squares represent key product pillars: red for Office, green for Xbox, blue for Windows, and yellow for Bing.",
       distractors: ["IBM", "Oracle", "Intel"],
-      svg: '<svg viewBox="0 0 120 120"><rect x="20" y="20" width="37" height="37" fill="#F25022"/><rect x="63" y="20" width="37" height="37" fill="#7FBA00"/><rect x="20" y="63" width="37" height="37" fill="#00A4EF"/><rect x="63" y="63" width="37" height="37" fill="#FFB900"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><rect x="20" y="20" width="37" height="37" fill="#F25022"/><rect x="63" y="20" width="37" height="37" fill="#7FBA00"/><rect x="20" y="63" width="37" height="37" fill="#00A4EF"/><rect x="63" y="63" width="37" height="37" fill="#FFB900"/></svg>'
     },
     {
       id: 3,
@@ -57,7 +57,7 @@
       hint2: "Started as a Stanford PhD research project nicknamed 'BackRub'.",
       fact: "Google's four-color 'G' icon uses primary blue, red, and yellow broken intentionally by secondary green to symbolize breaking conventional rules.",
       distractors: ["Yahoo", "Baidu", "Cisco"],
-      svg: '<svg viewBox="0 0 120 120"><path fill="#4285F4" d="M101.6 61.1c0-3.1-.3-6.1-.8-9H60v17.4h23.4c-1 5.4-4.1 10-8.7 13.1v10.8h14.1c8.2-7.6 12.8-18.8 12.8-32.3z"/><path fill="#34A853" d="M60 103.5c11.7 0 21.5-3.9 28.7-10.5L74.6 82.2c-3.9 2.6-8.9 4.2-14.6 4.2-11.2 0-20.7-7.6-24.1-17.8H21.4v11.1c7.1 14.2 21.8 23.8 38.6 23.8z"/><path fill="#FBBC05" d="M35.9 68.6c-.9-2.6-1.4-5.5-1.4-8.6s.5-6 1.4-8.6V40.3H21.4C18.3 46.4 16.5 53 16.5 60s1.8 13.6 4.9 19.7l14.5-11.1z"/><path fill="#EA4335" d="M60 33.6c6.4 0 12.1 2.2 16.6 6.5l12.4-12.4C81.5 20.7 71.7 16.5 60 16.5c-16.8 0-31.5 9.6-38.6 23.8l14.5 11.1C39.3 41.2 48.8 33.6 60 33.6z"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><path fill="#4285F4" d="M101.6 61.1c0-3.1-.3-6.1-.8-9H60v17.4h23.4c-1 5.4-4.1 10-8.7 13.1v10.8h14.1c8.2-7.6 12.8-18.8 12.8-32.3z"/><path fill="#34A853" d="M60 103.5c11.7 0 21.5-3.9 28.7-10.5L74.6 82.2c-3.9 2.6-8.9 4.2-14.6 4.2-11.2 0-20.7-7.6-24.1-17.8H21.4v11.1c7.1 14.2 21.8 23.8 38.6 23.8z"/><path fill="#FBBC05" d="M35.9 68.6c-.9-2.6-1.4-5.5-1.4-8.6s.5-6 1.4-8.6V40.3H21.4C18.3 46.4 16.5 53 16.5 60s1.8 13.6 4.9 19.7l14.5-11.1z"/><path fill="#EA4335" d="M60 33.6c6.4 0 12.1 2.2 16.6 6.5l12.4-12.4C81.5 20.7 71.7 16.5 60 16.5c-16.8 0-31.5 9.6-38.6 23.8l14.5 11.1C39.3 41.2 48.8 33.6 60 33.6z"/></svg>'
     },
     {
       id: 4,
@@ -70,9 +70,9 @@
       founders: "Mark Zuckerberg & co-founders",
       hint1: "Parent company of Facebook, Instagram, WhatsApp, and Threads.",
       hint2: "Rebranded from Facebook, Inc. in October 2021 to focus on virtual worlds.",
-      fact: "The continuous blue Möbius-like loop simultaneously forms an infinity symbol and the letter 'M'.",
+      fact: "The continuous blue MÃ¶bius-like loop simultaneously forms an infinity symbol and the letter 'M'.",
       distractors: ["Dropbox", "Salesforce", "Coursera"],
-      svg: '<svg viewBox="0 0 120 120"><path fill="none" stroke="#0081FB" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" d="M60 56C50 40 39 34 30 34c-10 0-17 9-17 23 0 15 8 25 18 25 9 0 18-8 29-26 11-18 20-22 29-22 10 0 18 9 18 23 0 15-8 25-18 25-9 0-18-7-29-26z"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><path fill="none" stroke="#0081FB" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" d="M60 56C50 40 39 34 30 34c-10 0-17 9-17 23 0 15 8 25 18 25 9 0 18-8 29-26 11-18 20-22 29-22 10 0 18 9 18 23 0 15-8 25-18 25-9 0-18-7-29-26z"/></svg>'
     },
     {
       id: 5,
@@ -87,7 +87,7 @@
       hint2: "Its green circular icon features three curved acoustic sound waves.",
       fact: "Spotify's three curved sound waves are tilted slightly upward to the right (~11 degrees) to create a sense of dynamic motion.",
       distractors: ["SoundCloud", "Shazam", "Deezer"],
-      svg: '<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="#1DB954"/><path fill="none" stroke="#111827" stroke-width="7.5" stroke-linecap="round" d="M35 46c17-5 36-3 51 6"/><path fill="none" stroke="#111827" stroke-width="6.5" stroke-linecap="round" d="M39 62c14-4 29-2 41 5"/><path fill="none" stroke="#111827" stroke-width="5.5" stroke-linecap="round" d="M42 77c11-3 23-2 32 4"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><circle cx="60" cy="60" r="44" fill="#1DB954"/><path fill="none" stroke="#111827" stroke-width="7.5" stroke-linecap="round" d="M35 46c17-5 36-3 51 6"/><path fill="none" stroke="#111827" stroke-width="6.5" stroke-linecap="round" d="M39 62c14-4 29-2 41 5"/><path fill="none" stroke="#111827" stroke-width="5.5" stroke-linecap="round" d="M42 77c11-3 23-2 32 4"/></svg>'
     },
     {
       id: 6,
@@ -102,7 +102,7 @@
       hint2: "Named after a creek that ran behind co-founder John Warnock's house.",
       fact: "Marva Warnock, wife of co-founder John Warnock and a graphic designer, created the stylized geometric 'A' emblem in 1982.",
       distractors: ["Autodesk", "Figma", "Canva"],
-      svg: '<svg viewBox="0 0 120 120"><rect x="18" y="18" width="84" height="84" rx="14" fill="#FA0F00"/><polygon fill="#FFFFFF" points="67,30 92,90 75,90 68,72 51,72"/><polygon fill="#FFFFFF" points="53,30 28,90 45,90 60,53"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><rect x="18" y="18" width="84" height="84" rx="14" fill="#FA0F00"/><polygon fill="#FFFFFF" points="67,30 92,90 75,90 68,72 51,72"/><polygon fill="#FFFFFF" points="53,30 28,90 45,90 60,53"/></svg>'
     },
     {
       id: 7,
@@ -117,7 +117,7 @@
       hint2: "Its pinwheel octothorpe (#) logo uses sky blue, green, yellow, and red lozenges.",
       fact: "SLACK is actually an acronym coined by Stewart Butterfield: 'Searchable Log of All Conversation and Knowledge'.",
       distractors: ["Trello", "Asana", "Zoom"],
-      svg: '<svg viewBox="0 0 120 120"><rect x="33" y="47" width="22" height="10" rx="5" fill="#36C5F0"/><circle cx="49" cy="37" r="5.5" fill="#36C5F0"/><rect x="63" y="32" width="10" height="22" rx="5" fill="#2EB67D"/><circle cx="83" cy="48" r="5.5" fill="#2EB67D"/><rect x="65" y="63" width="22" height="10" rx="5" fill="#ECB22E"/><circle cx="71" cy="83" r="5.5" fill="#ECB22E"/><rect x="47" y="66" width="10" height="22" rx="5" fill="#E01E5A"/><circle cx="37" cy="72" r="5.5" fill="#E01E5A"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><rect x="33" y="47" width="22" height="10" rx="5" fill="#36C5F0"/><circle cx="49" cy="37" r="5.5" fill="#36C5F0"/><rect x="63" y="32" width="10" height="22" rx="5" fill="#2EB67D"/><circle cx="83" cy="48" r="5.5" fill="#2EB67D"/><rect x="65" y="63" width="22" height="10" rx="5" fill="#ECB22E"/><circle cx="71" cy="83" r="5.5" fill="#ECB22E"/><rect x="47" y="66" width="10" height="22" rx="5" fill="#E01E5A"/><circle cx="37" cy="72" r="5.5" fill="#E01E5A"/></svg>'
     },
     {
       id: 8,
@@ -132,7 +132,7 @@
       hint2: "Its blue logo depicts an open geometric box made of five diamonds.",
       fact: "Drew Houston conceived Dropbox on a bus ride from Boston to New York after repeatedly forgetting his USB flash drive.",
       distractors: ["Box", "OneDrive", "Docker"],
-      svg: '<svg viewBox="0 0 120 120"><polygon fill="#0061FF" points="41,24 18,39 37,51 60,37"/><polygon fill="#0061FF" points="79,24 60,37 83,51 102,39"/><polygon fill="#0061FF" points="18,63 41,78 60,65 37,51"/><polygon fill="#0061FF" points="102,63 83,51 60,65 79,78"/><polygon fill="#0061FF" points="60,71 41,84 33,79 33,86 60,102 87,86 87,79 79,84"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><polygon fill="#0061FF" points="41,24 18,39 37,51 60,37"/><polygon fill="#0061FF" points="79,24 60,37 83,51 102,39"/><polygon fill="#0061FF" points="18,63 41,78 60,65 37,51"/><polygon fill="#0061FF" points="102,63 83,51 60,65 79,78"/><polygon fill="#0061FF" points="60,71 41,84 33,79 33,86 60,102 87,86 87,79 79,84"/></svg>'
     },
 
     // ==================== 2. AUTOMOTIVE ====================
@@ -149,7 +149,7 @@
       hint2: "Its three-pointed star represents dominance across land, sea, and air.",
       fact: "Gottlieb Daimler drew a star on a postcard of Cologne in 1872, telling his wife the star would one day shine gloriously over his factory.",
       distractors: ["Lexus", "Chrysler", "Subaru"],
-      svg: '<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="none" stroke="#334155" class="brand-stroke" stroke-width="5.5"/><polygon fill="#334155" class="brand-ink" points="60,18 66,56 60,62 54,56"/><polygon fill="#334155" class="brand-ink" points="96,81 62,64 60,57 67,56"/><polygon fill="#334155" class="brand-ink" points="24,81 53,56 60,57 58,64"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><circle cx="60" cy="60" r="44" fill="none" stroke="#334155" class="brand-stroke" stroke-width="5.5"/><polygon fill="#334155" class="brand-ink" points="60,18 66,56 60,62 54,56"/><polygon fill="#334155" class="brand-ink" points="96,81 62,64 60,57 67,56"/><polygon fill="#334155" class="brand-ink" points="24,81 53,56 60,57 58,64"/></svg>'
     },
     {
       id: 10,
@@ -164,7 +164,7 @@
       hint2: "Famous for four horizontally interlocked silver rings.",
       fact: "'Audi' is the Latin translation of founder August Horch's surname ('Listen!'), and the 4 rings symbolize the 1932 Auto Union merger of Audi, DKW, Horch, and Wanderer.",
       distractors: ["Olympics", "Maserati", "Opel"],
-      svg: '<svg viewBox="0 0 120 120"><g fill="none" stroke="#1e293b" class="brand-stroke" stroke-width="4.5"><circle cx="25" cy="60" r="15"/><circle cx="48" cy="60" r="15"/><circle cx="72" cy="60" r="15"/><circle cx="95" cy="60" r="15"/></g></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><g fill="none" stroke="#1e293b" class="brand-stroke" stroke-width="4.5"><circle cx="25" cy="60" r="15"/><circle cx="48" cy="60" r="15"/><circle cx="72" cy="60" r="15"/><circle cx="95" cy="60" r="15"/></g></svg>'
     },
     {
       id: 11,
@@ -179,7 +179,7 @@
       hint2: "Its circular emblem features blue and white quadrants inside a dark ring.",
       fact: "Contrary to popular myth about a spinning airplane propeller, BMW's blue and white quadrants directly mirror the checkered flag of the Free State of Bavaria.",
       distractors: ["Volvo", "Alfa Romeo", "Mini"],
-      svg: '<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="#111827" stroke="#94a3b8" stroke-width="3"/><circle cx="60" cy="60" r="30" fill="#FFFFFF"/><path d="M60 30 A30 30 0 0 1 90 60 L60 60 Z" fill="#0066B1"/><path d="M30 60 A30 30 0 0 0 60 90 L60 60 Z" fill="#0066B1"/><circle cx="60" cy="60" r="30" fill="none" stroke="#111827" stroke-width="2"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><circle cx="60" cy="60" r="44" fill="#111827" stroke="#94a3b8" stroke-width="3"/><circle cx="60" cy="60" r="30" fill="#FFFFFF"/><path d="M60 30 A30 30 0 0 1 90 60 L60 60 Z" fill="#0066B1"/><path d="M30 60 A30 30 0 0 0 60 90 L60 60 Z" fill="#0066B1"/><circle cx="60" cy="60" r="30" fill="none" stroke="#111827" stroke-width="2"/></svg>'
     },
     {
       id: 12,
@@ -193,8 +193,8 @@
       hint1: "Japanese industrial conglomerate and automaker known for the Pajero and Lancer.",
       hint2: "Its name literally combines the Japanese words 'mitsu' (three) and 'hishi' (water chestnut / diamond).",
       fact: "Adopted in 1870 for shipping vessels, the three red diamonds blend the three-leaf crest of the Tosa Clan with the three stacked diamonds of the Iwasaki family.",
-      distractors: ["Suzuki", "Honda", "Citroën"],
-      svg: '<svg viewBox="0 0 120 120"><polygon fill="#E60012" points="60,18 75,44 60,70 45,44"/><polygon fill="#E60012" points="60,70 90,70 105,96 75,96"/><polygon fill="#E60012" points="60,70 30,70 15,96 45,96"/></svg>'
+      distractors: ["Suzuki", "Honda", "CitroÃ«n"],
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><polygon fill="#E60012" points="60,18 75,44 60,70 45,44"/><polygon fill="#E60012" points="60,70 90,70 105,96 75,96"/><polygon fill="#E60012" points="60,70 30,70 15,96 45,96"/></svg>'
     },
     {
       id: 13,
@@ -207,9 +207,9 @@
       founders: "Martin Eberhard & Marc Tarpenning (led by Elon Musk)",
       hint1: "World's most valuable electric vehicle and clean-energy company.",
       hint2: "Named in tribute to Serbian-American electrical pioneer Nikola Tesla.",
-      fact: "Beyond forming a stylized 'T', Tesla's logo actually depicts a cross-section of an electric motor—a rotor pole topped by a curved stator segment.",
+      fact: "Beyond forming a stylized 'T', Tesla's logo actually depicts a cross-section of an electric motorâ€”a rotor pole topped by a curved stator segment.",
       distractors: ["Rivian", "Polestar", "Maserati"],
-      svg: '<svg viewBox="0 0 120 120"><path fill="#E31937" d="M60 102 L49 38 C36 38 27 41 22 46 L18 37 C29 30 43 27 60 27 C77 27 91 30 102 37 L98 46 C93 41 84 38 71 38 Z"/><path fill="#E31937" d="M24 26 C35 20 47 18 60 18 C73 18 85 20 96 26 L92 31 C82 26 71 24 60 24 C49 24 38 26 28 31 Z"/><polygon fill="#FFFFFF" points="55,34 60,42 65,34"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><path fill="#E31937" d="M60 102 L49 38 C36 38 27 41 22 46 L18 37 C29 30 43 27 60 27 C77 27 91 30 102 37 L98 46 C93 41 84 38 71 38 Z"/><path fill="#E31937" d="M24 26 C35 20 47 18 60 18 C73 18 85 20 96 26 L92 31 C82 26 71 24 60 24 C49 24 38 26 28 31 Z"/><polygon fill="#FFFFFF" points="55,34 60,42 65,34"/></svg>'
     },
     {
       id: 14,
@@ -224,7 +224,7 @@
       hint2: "Three overlapping ellipses inside an outer oval subtly spell every letter of its name.",
       fact: "Unveiled in 1989 for Toyota's 50th anniversary, the two inner perpendicular ovals represent the customer's heart and Toyota's heart, framed by global expansion.",
       distractors: ["Hyundai", "Mazda", "Infiniti"],
-      svg: '<svg viewBox="0 0 120 120"><g fill="none" stroke="#EB0A1E" stroke-width="5.5"><ellipse cx="60" cy="60" rx="45" ry="29"/><ellipse cx="60" cy="46" rx="28" ry="11"/><ellipse cx="60" cy="60" rx="11" ry="28.5"/></g></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><g fill="none" stroke="#EB0A1E" stroke-width="5.5"><ellipse cx="60" cy="60" rx="45" ry="29"/><ellipse cx="60" cy="46" rx="28" ry="11"/><ellipse cx="60" cy="60" rx="11" ry="28.5"/></g></svg>'
     },
     {
       id: 15,
@@ -238,8 +238,8 @@
       hint1: "Historic French automaker partnered in a global alliance with Nissan and Mitsubishi.",
       hint2: "Famous since 1925 for its sleek vertical interlocking geometric diamond.",
       fact: "Renault adopted its signature 'Losange' (diamond) badge in 1925 to match the angular hood lines of its luxury 40CV touring cars.",
-      distractors: ["Peugeot", "Citroën", "Fiat"],
-      svg: '<svg viewBox="0 0 120 120"><g fill="none" stroke="#111827" class="brand-stroke" stroke-width="5.5" stroke-linejoin="miter"><polygon points="60,16 94,60 60,104 26,60"/><polyline points="60,30 82,60 60,90 38,60 54,39"/></g></svg>'
+      distractors: ["Peugeot", "CitroÃ«n", "Fiat"],
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><g fill="none" stroke="#111827" class="brand-stroke" stroke-width="5.5" stroke-linejoin="miter"><polygon points="60,16 94,60 60,104 26,60"/><polyline points="60,30 82,60 60,90 38,60 54,39"/></g></svg>'
     },
     {
       id: 16,
@@ -254,7 +254,7 @@
       hint2: "Its golden cross-like emblem is universally nicknamed the 'Bowtie'.",
       fact: "Co-founder William C. Durant reportedly sketched the 'Bowtie' logo in 1913 after admiring a repeating geometric wallpaper pattern in a Paris hotel.",
       distractors: ["Cadillac", "Dodge", "Ford"],
-      svg: '<svg viewBox="0 0 120 120"><polygon fill="#D99B26" stroke="#854D0E" stroke-width="3" points="45,38 75,38 75,48 104,48 96,72 75,72 75,82 45,82 45,72 16,72 24,48 45,48"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><polygon fill="#D99B26" stroke="#854D0E" stroke-width="3" points="45,38 75,38 75,48 104,48 96,72 75,72 75,82 45,82 45,72 16,72 24,48 45,48"/></svg>'
     },
 
     // ==================== 3. SOCIAL & ENTERTAINMENT ====================
@@ -271,7 +271,7 @@
       hint2: "The first video ever uploaded to it was 'Me at the zoo' in April 2005.",
       fact: "The rounded red screen rectangle paired with a pure white play triangle has become one of the most recognized digital icons on Earth.",
       distractors: ["Vimeo", "Twitch", "Dailymotion"],
-      svg: '<svg viewBox="0 0 120 120"><rect x="14" y="28" width="92" height="64" rx="16" fill="#FF0000"/><polygon fill="#FFFFFF" points="50,44 78,60 50,76"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><rect x="14" y="28" width="92" height="64" rx="16" fill="#FF0000"/><polygon fill="#FFFFFF" points="50,44 78,60 50,76"/></svg>'
     },
     {
       id: 18,
@@ -284,9 +284,9 @@
       founders: "Kevin Systrom & Mike Krieger",
       hint1: "Photo and Reels sharing social network acquired by Facebook in 2012 for $1 billion.",
       hint2: "Features a minimalist white camera outline over a purple-pink-amber sunset gradient.",
-      fact: "Before launching in October 2010, the app was originally prototyped under the name 'Burbn'—a location check-in app inspired by Kevin Systrom's love of Kentucky bourbon.",
+      fact: "Before launching in October 2010, the app was originally prototyped under the name 'Burbn'â€”a location check-in app inspired by Kevin Systrom's love of Kentucky bourbon.",
       distractors: ["Snapchat", "Pinterest", "VSCO"],
-      svg: '<svg viewBox="0 0 120 120"><defs><linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FDCB52"/><stop offset="45%" stop-color="#E1306C"/><stop offset="100%" stop-color="#5851DB"/></linearGradient></defs><rect x="18" y="18" width="84" height="84" rx="22" fill="url(#igGrad)"/><rect x="31" y="31" width="58" height="58" rx="15" fill="none" stroke="#FFFFFF" stroke-width="5.5"/><circle cx="60" cy="60" r="14" fill="none" stroke="#FFFFFF" stroke-width="5.5"/><circle cx="77.5" cy="42.5" r="3.8" fill="#FFFFFF"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><defs><linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FDCB52"/><stop offset="45%" stop-color="#E1306C"/><stop offset="100%" stop-color="#5851DB"/></linearGradient></defs><rect x="18" y="18" width="84" height="84" rx="22" fill="url(#igGrad)"/><rect x="31" y="31" width="58" height="58" rx="15" fill="none" stroke="#FFFFFF" stroke-width="5.5"/><circle cx="60" cy="60" r="14" fill="none" stroke="#FFFFFF" stroke-width="5.5"/><circle cx="77.5" cy="42.5" r="3.8" fill="#FFFFFF"/></svg>'
     },
     {
       id: 19,
@@ -301,7 +301,7 @@
       hint2: "Famous for its 'tudum' sonic intro and folded red ribbon 'N' icon.",
       fact: "Introduced in 2016, the folded red 'N' ribbon mirrors the CinemaScope curve of Netflix's full wordmark against a dark theater backdrop.",
       distractors: ["Hulu", "AMC Theatres", "Nintendo"],
-      svg: '<svg viewBox="0 0 120 120"><rect x="18" y="16" width="84" height="88" rx="16" fill="#111827"/><rect x="36" y="26" width="14" height="68" fill="#B1060F"/><rect x="70" y="26" width="14" height="68" fill="#B1060F"/><polygon fill="#E50914" points="36,26 50,26 84,94 70,94"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><rect x="18" y="16" width="84" height="88" rx="16" fill="#111827"/><rect x="36" y="26" width="14" height="68" fill="#B1060F"/><rect x="70" y="26" width="14" height="68" fill="#B1060F"/><polygon fill="#E50914" points="36,26 50,26 84,94 70,94"/></svg>'
     },
     {
       id: 20,
@@ -316,7 +316,7 @@
       hint2: "A bright green sphere sliced cleanly by a curved X.",
       fact: "The name 'Xbox' originated as a shorthand contraction of 'DirectX Box', referencing Microsoft's DirectX graphics APIs powering the original 2001 console.",
       distractors: ["Razer", "Alienware", "Nvidia"],
-      svg: '<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="42" fill="#107C10"/><path fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" d="M35 30 C52 46 68 68 85 90"/><path fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" d="M85 30 C68 46 52 68 35 90"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><circle cx="60" cy="60" r="42" fill="#107C10"/><path fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" d="M35 30 C52 46 68 68 85 90"/><path fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" d="M85 30 C68 46 52 68 35 90"/></svg>'
     },
     {
       id: 21,
@@ -331,7 +331,7 @@
       hint2: "Its purple blocky speech-bubble mascot with two rectangular eyes is named 'Glitch'.",
       fact: "Twitch spun off in 2011 from the gaming category of Justin.tv and was acquired by Amazon in 2014 for $970 million.",
       distractors: ["Discord", "Kick", "Viber"],
-      svg: '<svg viewBox="0 0 120 120"><polygon fill="#9146FF" points="30,20 22,36 22,88 42,88 42,100 54,88 72,88 96,64 96,20"/><polygon fill="#FFFFFF" points="36,28 88,28 88,60 74,74 54,74 44,84 44,74 36,74"/><rect x="52" y="40" width="7" height="20" fill="#9146FF"/><rect x="69" y="40" width="7" height="20" fill="#9146FF"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><polygon fill="#9146FF" points="30,20 22,36 22,88 42,88 42,100 54,88 72,88 96,64 96,20"/><polygon fill="#FFFFFF" points="36,28 88,28 88,60 74,74 54,74 44,84 44,74 36,74"/><rect x="52" y="40" width="7" height="20" fill="#9146FF"/><rect x="69" y="40" width="7" height="20" fill="#9146FF"/></svg>'
     },
     {
       id: 22,
@@ -346,7 +346,7 @@
       hint2: "Its vibrating musical-note emblem layers cyan and neon pink for a 3D concert stage effect.",
       fact: "Designed by an in-house designer after attending a dark rock concert, the cyan and magenta offset mimics electronic stage lighting.",
       distractors: ["Apple Music", "Spotify", "Triller"],
-      svg: '<svg viewBox="0 0 120 120"><rect x="16" y="16" width="88" height="88" rx="20" fill="#0f172a"/><path fill="none" stroke="#25F4EE" stroke-width="8" stroke-linecap="round" d="M66 30v42a15 15 0 1 1-13-14.8M66 30c3 9 10 15 19 16"/><path fill="none" stroke="#FE2C55" stroke-width="8" stroke-linecap="round" d="M70 33v42a15 15 0 1 1-13-14.8M70 33c3 9 10 15 19 16"/><path fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" d="M68 31.5v42a15 15 0 1 1-13-14.8M68 31.5c3 9 10 15 19 16"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><rect x="16" y="16" width="88" height="88" rx="20" fill="#0f172a"/><path fill="none" stroke="#25F4EE" stroke-width="8" stroke-linecap="round" d="M66 30v42a15 15 0 1 1-13-14.8M66 30c3 9 10 15 19 16"/><path fill="none" stroke="#FE2C55" stroke-width="8" stroke-linecap="round" d="M70 33v42a15 15 0 1 1-13-14.8M70 33c3 9 10 15 19 16"/><path fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" d="M68 31.5v42a15 15 0 1 1-13-14.8M68 31.5c3 9 10 15 19 16"/></svg>'
     },
     {
       id: 23,
@@ -361,7 +361,7 @@
       hint2: "Its white ghost mascot on a bright yellow square is nicknamed 'Ghostface Chillah'.",
       fact: "Co-founder Evan Spiegel drew the ghost outline himself for a Stanford product design class project originally called 'Picaboo'.",
       distractors: ["Bumble", "KakaoTalk", "WeChat"],
-      svg: '<svg viewBox="0 0 120 120"><rect x="16" y="16" width="88" height="88" rx="20" fill="#FFFC00"/><path fill="#FFFFFF" stroke="#111827" stroke-width="3.5" stroke-linejoin="round" d="M60 30c-12 0-19 8-19 20v11c-2 1-6 2-8 4 0 2 4 4 7 5-2 5-6 9-12 11 2 4 9 6 15 6 2 3 4 5 8 5 3 0 5-2 9-2s6 2 9 2c4 0 6-2 8-5 6 0 13-2 15-6-6-2-10-6-12-11 3-1 7-3 7-5-2-2-6-3-8-4V50c0-12-7-20-19-20z"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><rect x="16" y="16" width="88" height="88" rx="20" fill="#FFFC00"/><path fill="#FFFFFF" stroke="#111827" stroke-width="3.5" stroke-linejoin="round" d="M60 30c-12 0-19 8-19 20v11c-2 1-6 2-8 4 0 2 4 4 7 5-2 5-6 9-12 11 2 4 9 6 15 6 2 3 4 5 8 5 3 0 5-2 9-2s6 2 9 2c4 0 6-2 8-5 6 0 13-2 15-6-6-2-10-6-12-11 3-1 7-3 7-5-2-2-6-3-8-4V50c0-12-7-20-19-20z"/></svg>'
     },
     {
       id: 24,
@@ -376,7 +376,7 @@
       hint2: "Its smiling game-controller mascot on a 'Blurple' background is officially named 'Clyde'.",
       fact: "Discord's signature indigo-violet brand color is officially named 'Blurple', and its smiling controller mascot has been called 'Clyde' since launch in 2015.",
       distractors: ["Steam", "TeamSpeak", "Reddit"],
-      svg: '<svg viewBox="0 0 120 120"><rect x="16" y="16" width="88" height="88" rx="20" fill="#5865F2"/><path fill="#FFFFFF" d="M82 38c-5-2.3-10.3-3.9-15.9-4.7l-2 4.1c-2.7-.4-5.5-.4-8.2 0l-2-4.1C48.3 34.1 43 35.7 38 38c-7.5 11.2-9.5 22.1-8.5 32.8 6.6 4.9 13 7.8 19.3 9.8l4-5.5c-2.2-.8-4.3-1.9-6.2-3.1l1.5-1.2c12.1 5.6 25.5 5.6 37.8 0l1.5 1.2c-1.9 1.2-4 2.3-6.2 3.1l4 5.5c6.3-2 12.7-4.9 19.3-9.8 1.2-12.4-2-23.2-8.5-32.8zM49 65c-3.3 0-6-3-6-6.7s2.6-6.7 6-6.7 6.1 3 6 6.7c0 3.7-2.6 6.7-6 6.7zm22 0c-3.3 0-6-3-6-6.7s2.6-6.7 6-6.7 6.1 3 6 6.7c0 3.7-2.7 6.7-6 6.7z"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><rect x="16" y="16" width="88" height="88" rx="20" fill="#5865F2"/><path fill="#FFFFFF" d="M82 38c-5-2.3-10.3-3.9-15.9-4.7l-2 4.1c-2.7-.4-5.5-.4-8.2 0l-2-4.1C48.3 34.1 43 35.7 38 38c-7.5 11.2-9.5 22.1-8.5 32.8 6.6 4.9 13 7.8 19.3 9.8l4-5.5c-2.2-.8-4.3-1.9-6.2-3.1l1.5-1.2c12.1 5.6 25.5 5.6 37.8 0l1.5 1.2c-1.9 1.2-4 2.3-6.2 3.1l4 5.5c6.3-2 12.7-4.9 19.3-9.8 1.2-12.4-2-23.2-8.5-32.8zM49 65c-3.3 0-6-3-6-6.7s2.6-6.7 6-6.7 6.1 3 6 6.7c0 3.7-2.6 6.7-6 6.7zm22 0c-3.3 0-6-3-6-6.7s2.6-6.7 6-6.7 6.1 3 6 6.7c0 3.7-2.7 6.7-6 6.7z"/></svg>'
     },
 
     // ==================== 4. SPORTS & FASHION ====================
@@ -393,7 +393,7 @@
       hint2: "Originally founded in 1964 as 'Blue Ribbon Sports'.",
       fact: "Graphic design student Carolyn Davidson created the Nike 'Swoosh' in 1971 for $35; founder Phil Knight later gifted her 500 shares of Nike stock.",
       distractors: ["Reebok", "Fila", "Asics"],
-      svg: '<svg viewBox="0 0 120 120"><path fill="#111827" class="brand-ink" d="M34 45c-9 11-14 23-8 31 5 7 16 7 29 2 14-5 48-25 48-25S57 65 45 66c-8 1-12-4-10-12 1-3 3-6 5-9z"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><path fill="#111827" class="brand-ink" d="M34 45c-9 11-14 23-8 31 5 7 16 7 29 2 14-5 48-25 48-25S57 65 45 66c-8 1-12-4-10-12 1-3 3-6 5-9z"/></svg>'
     },
     {
       id: 26,
@@ -406,9 +406,9 @@
       founders: "Adolf 'Adi' Dassler",
       hint1: "German sportswear powerhouse and official FIFA World Cup ball supplier since 1970.",
       hint2: "Its sloped three-bar mountain represents overcoming challenges ahead.",
-      fact: "Adi Dassler bought the Three Stripes trademark in 1952 from Finnish footwear brand Karhu Sports for the equivalent of €1,600 and two bottles of whiskey.",
+      fact: "Adi Dassler bought the Three Stripes trademark in 1952 from Finnish footwear brand Karhu Sports for the equivalent of â‚¬1,600 and two bottles of whiskey.",
       distractors: ["Puma", "New Balance", "Kappa"],
-      svg: '<svg viewBox="0 0 120 120"><g fill="#111827" class="brand-ink"><polygon points="22,86 35,86 43,72 30,72"/><polygon points="44,86 57,86 73,56 60,56"/><polygon points="66,86 79,86 103,40 90,40"/></g></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><g fill="#111827" class="brand-ink"><polygon points="22,86 35,86 43,72 30,72"/><polygon points="44,86 57,86 73,56 60,56"/><polygon points="66,86 79,86 103,40 90,40"/></g></svg>'
     },
     {
       id: 27,
@@ -419,11 +419,11 @@
       founded: "1910",
       hq: "Paris / London",
       founders: "Gabrielle 'Coco' Chanel",
-      hint1: "Legendary French haute couture fashion house famed for N°5 perfume and tweed suits.",
+      hint1: "Legendary French haute couture fashion house famed for NÂ°5 perfume and tweed suits.",
       hint2: "Features two mirrored, interlocking black horseshoes/letters.",
       fact: "Coco Chanel designed the interlocking 'CC' monogram herself in 1925, likely inspired by stained-glass geometric arches at the Aubazine Abbey orphanage where she grew up.",
       distractors: ["Gucci", "Cartier", "Fendi"],
-      svg: '<svg viewBox="0 0 120 120"><g fill="none" stroke="#111827" class="brand-stroke" stroke-width="9" stroke-linecap="butt"><path d="M77 38 A26 26 0 1 0 77 82"/><path d="M43 38 A26 26 0 1 1 43 82"/></g></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><g fill="none" stroke="#111827" class="brand-stroke" stroke-width="9" stroke-linecap="butt"><path d="M77 38 A26 26 0 1 0 77 82"/><path d="M43 38 A26 26 0 1 1 43 82"/></g></svg>'
     },
     {
       id: 28,
@@ -436,9 +436,9 @@
       founders: "Kevin Plank",
       hint1: "American performance sportswear brand started in a grandmother's basement in 1996.",
       hint2: "Its symmetrical emblem interlocks an upward 'U' arch with a downward 'A' arch.",
-      fact: "When founder Kevin Plank combined the 'U' and 'A' arches, employees thought the monogram looked like an 'H'—until a phone message asking for 'Under Armour' cemented the icon.",
+      fact: "When founder Kevin Plank combined the 'U' and 'A' arches, employees thought the monogram looked like an 'H'â€”until a phone message asking for 'Under Armour' cemented the icon.",
       distractors: ["Oakley", "Columbia", "Champion"],
-      svg: '<svg viewBox="0 0 120 120"><g fill="none" stroke="#111827" class="brand-stroke" stroke-width="9" stroke-linecap="round"><path d="M30 34 C30 62 90 62 90 34"/><path d="M30 86 C30 58 90 58 90 86"/></g></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><g fill="none" stroke="#111827" class="brand-stroke" stroke-width="9" stroke-linecap="round"><path d="M30 34 C30 62 90 62 90 34"/><path d="M30 86 C30 58 90 58 90 86"/></g></svg>'
     },
     {
       id: 29,
@@ -451,9 +451,9 @@
       founders: "George Dayton",
       hint1: "Major American big-box retail chain headquartered in Minneapolis.",
       hint2: "Its red concentric bullseye logo is one of the simplest corporate marks in retail.",
-      fact: "Originally launched in 1962 with three red rings, the Target Bullseye was simplified in 1968 to a single outer ring and center dot—achieving 96% recognition among US shoppers.",
+      fact: "Originally launched in 1962 with three red rings, the Target Bullseye was simplified in 1968 to a single outer ring and center dotâ€”achieving 96% recognition among US shoppers.",
       distractors: ["Kmart", "Costco", "Uniqlo"],
-      svg: '<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="42" fill="#CC0000"/><circle cx="60" cy="60" r="27" fill="#FFFFFF"/><circle cx="60" cy="60" r="13" fill="#CC0000"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><circle cx="60" cy="60" r="42" fill="#CC0000"/><circle cx="60" cy="60" r="27" fill="#FFFFFF"/><circle cx="60" cy="60" r="13" fill="#CC0000"/></svg>'
     },
     {
       id: 30,
@@ -468,7 +468,7 @@
       hint2: "Its golden five-pointed coronet symbolizes mastery and excellence.",
       fact: "Registered in 1925, Rolex's five-pointed crown ('Coronet') was inspired by the five fingers of a craftsman's hand and the motto 'A Crown for Every Achievement'.",
       distractors: ["Patek Philippe", "Omega", "Tag Heuer"],
-      svg: '<svg viewBox="0 0 120 120"><g fill="#C59B27"><ellipse cx="60" cy="90" rx="24" ry="6"/><path d="M36 84 L24 44 L45 68 L60 28 L75 68 L96 44 L84 84 Z"/><circle cx="23" cy="40" r="4.5"/><circle cx="41" cy="33" r="4.5" transform="translate(-2,10)"/><circle cx="60" cy="24" r="5"/><circle cx="81" cy="43" r="4.5"/><circle cx="97" cy="40" r="4.5"/></g></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><g fill="#C59B27"><ellipse cx="60" cy="90" rx="24" ry="6"/><path d="M36 84 L24 44 L45 68 L60 28 L75 68 L96 44 L84 84 Z"/><circle cx="23" cy="40" r="4.5"/><circle cx="41" cy="33" r="4.5" transform="translate(-2,10)"/><circle cx="60" cy="24" r="5"/><circle cx="81" cy="43" r="4.5"/><circle cx="97" cy="40" r="4.5"/></g></svg>'
     },
     {
       id: 31,
@@ -480,10 +480,10 @@
       hq: "San Francisco, California, USA",
       founders: "Brian Chesky, Joe Gebbia & Nathan Blecharczyk",
       hint1: "Global online marketplace for short-term homestays and travel experiences.",
-      hint2: "Its coral-pink continuous loop symbol is officially named the 'Bélo'.",
-      fact: "Unveiled in 2014, the 'Bélo' combines four visual ideas into one stroke: a person with open arms, a map location pin, an inverted heart, and the letter 'A'.",
+      hint2: "Its coral-pink continuous loop symbol is officially named the 'BÃ©lo'.",
+      fact: "Unveiled in 2014, the 'BÃ©lo' combines four visual ideas into one stroke: a person with open arms, a map location pin, an inverted heart, and the letter 'A'.",
       distractors: ["Tripadvisor", "Booking.com", "Pinterest"],
-      svg: '<svg viewBox="0 0 120 120"><path fill="none" stroke="#FF5A5F" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" d="M60 22 C47 45 27 73 32 86 C36 96 49 97 60 85 C71 97 84 96 88 86 C93 73 73 45 60 22 Z M60 85 C52 76 50 65 60 65 C70 65 68 76 60 85 Z"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><path fill="none" stroke="#FF5A5F" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" d="M60 22 C47 45 27 73 32 86 C36 96 49 97 60 85 C71 97 84 96 88 86 C93 73 73 45 60 22 Z M60 85 C52 76 50 65 60 65 C70 65 68 76 60 85 Z"/></svg>'
     },
     {
       id: 32,
@@ -498,7 +498,7 @@
       hint2: "Five interlaced rings in blue, yellow, black, green, and red on a white field.",
       fact: "Designed by Baron Pierre de Coubertin in 1913, the five rings represent the union of the five inhabited continents, using colors found on every nation's flag at the time.",
       distractors: ["Commonwealth Games", "FIFA", "Audi"],
-      svg: '<svg viewBox="0 0 120 120"><g fill="none" stroke-width="5.5"><circle cx="30" cy="50" r="15" stroke="#0081C8"/><circle cx="60" cy="50" r="15" stroke="#111827" class="brand-stroke"/><circle cx="90" cy="50" r="15" stroke="#EE334E"/><circle cx="45" cy="68" r="15" stroke="#FCB131"/><circle cx="75" cy="68" r="15" stroke="#00A651"/></g></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><g fill="none" stroke-width="5.5"><circle cx="30" cy="50" r="15" stroke="#0081C8"/><circle cx="60" cy="50" r="15" stroke="#111827" class="brand-stroke"/><circle cx="90" cy="50" r="15" stroke="#EE334E"/><circle cx="45" cy="68" r="15" stroke="#FCB131"/><circle cx="75" cy="68" r="15" stroke="#00A651"/></g></svg>'
     },
 
     // ==================== 5. FOOD, FINANCE & ENERGY ====================
@@ -515,7 +515,7 @@
       hint2: "Famous worldwide for its bright yellow 'Golden Arches'.",
       fact: "Architect Stanley Meston originally designed two literal 25-foot yellow parabolic arches framing McDonald's 1953 Phoenix drive-in before they were merged into an 'M'.",
       distractors: ["Burger King", "Wendy's", "Subway"],
-      svg: '<svg viewBox="0 0 120 120"><rect x="16" y="16" width="88" height="88" rx="20" fill="#DA291C"/><path fill="none" stroke="#FFC72C" stroke-width="10" stroke-linecap="round" d="M30 88 C30 42 45 32 45 32 C45 32 60 42 60 84 C60 42 75 32 75 32 C75 32 90 42 90 88"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><rect x="16" y="16" width="88" height="88" rx="20" fill="#DA291C"/><path fill="none" stroke="#FFC72C" stroke-width="10" stroke-linecap="round" d="M30 88 C30 42 45 32 45 32 C45 32 60 42 60 84 C60 42 75 32 75 32 C75 32 90 42 90 88"/></svg>'
     },
     {
       id: 34,
@@ -530,7 +530,7 @@
       hint2: "A circular globe divided by wavy red, white, and royal blue bands.",
       fact: "Pepsi introduced its red, white, and blue bottle-cap globe during World War II in the 1940s to distinguish itself from rival Coca-Cola's all-red branding.",
       distractors: ["Korean Air", "Coca-Cola", "Danone"],
-      svg: '<svg viewBox="0 0 120 120"><clipPath id="pepClip"><circle cx="60" cy="60" r="42"/></clipPath><g clip-path="url(#pepClip)"><rect x="15" y="15" width="90" height="90" fill="#FFFFFF"/><path fill="#E32934" d="M15 15h90v36C80 42 48 68 15 62z"/><path fill="#004B93" d="M15 105h90V62c-26 14-56-6-90 12z"/></g><circle cx="60" cy="60" r="42" fill="none" stroke="#cbd5e1" stroke-width="2"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><clipPath id="pepClip"><circle cx="60" cy="60" r="42"/></clipPath><g clip-path="url(#pepClip)"><rect x="15" y="15" width="90" height="90" fill="#FFFFFF"/><path fill="#E32934" d="M15 15h90v36C80 42 48 68 15 62z"/><path fill="#004B93" d="M15 105h90V62c-26 14-56-6-90 12z"/></g><circle cx="60" cy="60" r="42" fill="none" stroke="#cbd5e1" stroke-width="2"/></svg>'
     },
     {
       id: 35,
@@ -545,7 +545,7 @@
       hint2: "A tilted red-and-blue game tile with three white dots (1 on red, 2 on blue).",
       fact: "The three white dots represent the chain's first three pizzerias in 1965; founder Tom Monaghan planned to add a new dot for every new store until rapid franchising made it impossible!",
       distractors: ["Pizza Hut", "Papa John's", "Little Caesars"],
-      svg: '<svg viewBox="0 0 120 120"><g transform="rotate(-45 60 60)"><rect x="40" y="20" width="40" height="38" rx="6" fill="#E31837"/><rect x="40" y="62" width="40" height="38" rx="6" fill="#006491"/><circle cx="60" cy="39" r="5.5" fill="#FFFFFF"/><circle cx="51" cy="73" r="5.5" fill="#FFFFFF"/><circle cx="69" cy="89" r="5.5" fill="#FFFFFF"/></g></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><g transform="rotate(-45 60 60)"><rect x="40" y="20" width="40" height="38" rx="6" fill="#E31837"/><rect x="40" y="62" width="40" height="38" rx="6" fill="#006491"/><circle cx="60" cy="39" r="5.5" fill="#FFFFFF"/><circle cx="51" cy="73" r="5.5" fill="#FFFFFF"/><circle cx="69" cy="89" r="5.5" fill="#FFFFFF"/></g></svg>'
     },
     {
       id: 36,
@@ -560,7 +560,7 @@
       hint2: "Two overlapping red and yellow-orange circles creating a vivid tangerine intersection.",
       fact: "In 2019, Mastercard officially dropped its name from its standalone card mark, joining the rare club of 'wordless' global symbols alongside Apple and Nike.",
       distractors: ["Maestro", "Visa", "UnionPay"],
-      svg: '<svg viewBox="0 0 120 120"><circle cx="44" cy="60" r="30" fill="#EB001B"/><circle cx="76" cy="60" r="30" fill="#F79E1B"/><path fill="#FF5F00" d="M60 36.5a30 30 0 0 0 0 47 30 30 0 0 0 0-47z"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><circle cx="44" cy="60" r="30" fill="#EB001B"/><circle cx="76" cy="60" r="30" fill="#F79E1B"/><path fill="#FF5F00" d="M60 36.5a30 30 0 0 0 0 47 30 30 0 0 0 0-47z"/></svg>'
     },
     {
       id: 37,
@@ -573,9 +573,9 @@
       founders: "Marcus Samuel & Royal Dutch Petroleum",
       hint1: "British-Dutch multinational oil and gas 'supermajor' headquartered in London.",
       hint2: "Its bold yellow-and-red ribbed sea shell is known as the 'Pecten'.",
-      fact: "Founder Marcus Samuel started in 1833 as a London antiques dealer selling oriental seashells—inspiring his sons to name their kerosene tankers after marine shells.",
+      fact: "Founder Marcus Samuel started in 1833 as a London antiques dealer selling oriental seashellsâ€”inspiring his sons to name their kerosene tankers after marine shells.",
       distractors: ["ExxonMobil", "TotalEnergies", "Texaco"],
-      svg: '<svg viewBox="0 0 120 120"><path fill="#DD1D21" d="M60 22 C33 22 16 44 18 70 L32 86 L46 86 L49 95 L71 95 L74 86 L88 86 L102 70 C104 44 87 22 60 22 Z"/><path fill="#FBCE07" d="M60 30 C39 30 25 48 27 68 L37 79 L52 79 L54 88 L66 88 L68 79 L83 79 L93 68 C95 48 81 30 60 30 Z"/><g stroke="#DD1D21" stroke-width="3"><line x1="60" y1="30" x2="60" y2="80"/><line x1="45" y1="34" x2="53" y2="80"/><line x1="33" y1="45" x2="47" y2="80"/><line x1="75" y1="34" x2="67" y2="80"/><line x1="87" y1="45" x2="73" y2="80"/></g></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><path fill="#DD1D21" d="M60 22 C33 22 16 44 18 70 L32 86 L46 86 L49 95 L71 95 L74 86 L88 86 L102 70 C104 44 87 22 60 22 Z"/><path fill="#FBCE07" d="M60 30 C39 30 25 48 27 68 L37 79 L52 79 L54 88 L66 88 L68 79 L83 79 L93 68 C95 48 81 30 60 30 Z"/><g stroke="#DD1D21" stroke-width="3"><line x1="60" y1="30" x2="60" y2="80"/><line x1="45" y1="34" x2="53" y2="80"/><line x1="33" y1="45" x2="47" y2="80"/><line x1="75" y1="34" x2="67" y2="80"/><line x1="87" y1="45" x2="73" y2="80"/></g></svg>'
     },
     {
       id: 38,
@@ -587,10 +587,10 @@
       hq: "Houston, Texas, USA",
       founders: "Pacific Coast Oil Co. (Standard Oil of California)",
       hint1: "Major American multinational energy corporation descended from Standard Oil of California.",
-      hint2: "Features two stacked V-shaped rank stripes—blue on top, red below.",
+      hint2: "Features two stacked V-shaped rank stripesâ€”blue on top, red below.",
       fact: "A 'chevron' is an inverted or downward heraldic V-stripe symbolizing protection and rank; Standard Oil of California adopted the name and double-chevron badge in the 1930s.",
       distractors: ["ConocoPhillips", "Valero", "Gulf Oil"],
-      svg: '<svg viewBox="0 0 120 120"><polygon fill="#0066B2" points="24,24 60,38 96,24 96,48 60,62 24,48"/><polygon fill="#E2231A" points="24,54 60,68 96,54 96,78 60,92 24,78"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><polygon fill="#0066B2" points="24,24 60,38 96,24 96,48 60,62 24,48"/><polygon fill="#E2231A" points="24,54 60,68 96,54 96,78 60,92 24,78"/></svg>'
     },
     {
       id: 39,
@@ -605,7 +605,7 @@
       hint2: "A green, yellow, and white floral sunburst rosette.",
       fact: "Introduced in 2000, BP's green-and-yellow sunburst emblem is named the 'Helios' after the ancient Greek god of the sun, symbolizing energy in all its forms.",
       distractors: ["Petronas", "Castrol", "Iberdrola"],
-      svg: '<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="40" fill="#009900"/><polygon fill="#99CC00" points="60,16 69,34 88,24 84,44 104,47 89,62 102,77 82,79 83,99 66,88 55,104 49,85 31,93 36,74 17,70 32,56 20,40 40,39 40,19 56,31"/><circle cx="60" cy="60" r="22" fill="#FFCC00"/><circle cx="60" cy="60" r="11" fill="#FFFFFF"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><circle cx="60" cy="60" r="40" fill="#009900"/><polygon fill="#99CC00" points="60,16 69,34 88,24 84,44 104,47 89,62 102,77 82,79 83,99 66,88 55,104 49,85 31,93 36,74 17,70 32,56 20,40 40,39 40,19 56,31"/><circle cx="60" cy="60" r="22" fill="#FFCC00"/><circle cx="60" cy="60" r="11" fill="#FFFFFF"/></svg>'
     },
     {
       id: 40,
@@ -620,7 +620,7 @@
       hint2: "A horizontal hexagon composed of red and white triangles forming an hourglass bow.",
       fact: "Designed in 1983 by Austrian graphic artist Henry Steiner, HSBC's red-and-white hexagon derives from the bank's 19th-century house flag based on Scotland's St. Andrew's Cross.",
       distractors: ["UBS", "Santander", "Citigroup"],
-      svg: '<svg viewBox="0 0 120 120"><polygon fill="#DB0011" points="14,60 37,37 37,83"/><polygon fill="#DB0011" points="106,60 83,37 83,83"/><polygon fill="#DB0011" points="37,37 83,37 60,60"/><polygon fill="#DB0011" points="37,83 83,83 60,60"/><polygon fill="#FFFFFF" points="37,37 60,60 37,83"/><polygon fill="#FFFFFF" points="83,37 60,60 83,83"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><polygon fill="#DB0011" points="14,60 37,37 37,83"/><polygon fill="#DB0011" points="106,60 83,37 83,83"/><polygon fill="#DB0011" points="37,37 83,37 60,60"/><polygon fill="#DB0011" points="37,83 83,83 60,60"/><polygon fill="#FFFFFF" points="37,37 60,60 37,83"/><polygon fill="#FFFFFF" points="83,37 60,60 83,83"/></svg>'
     },
 
     // ==================== 6. GLOBAL, AVIATION & PAKISTAN ====================
@@ -637,7 +637,7 @@
       hint2: "Features a white four-pointed compass rose set on a dark navy field.",
       fact: "Adopted in October 1953, NATO's four-pointed white compass star symbolizes member nations steering on the shared course of peace, encircled by unity.",
       distractors: ["United Nations", "Interpol", "OSCE"],
-      svg: '<svg viewBox="0 0 120 120"><rect x="18" y="18" width="84" height="84" rx="16" fill="#004990"/><circle cx="60" cy="60" r="26" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><polygon fill="#FFFFFF" points="60,20 66,54 100,60 66,66 60,100 54,66 20,60 54,54"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><rect x="18" y="18" width="84" height="84" rx="16" fill="#004990"/><circle cx="60" cy="60" r="26" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><polygon fill="#FFFFFF" points="60,20 66,54 100,60 66,66 60,100 54,66 20,60 54,54"/></svg>'
     },
     {
       id: 42,
@@ -651,8 +651,8 @@
       hint1: "Three-time Nobel Peace Prize-winning humanitarian institution founded in Geneva.",
       hint2: "A symmetrical five-square crimson cross on a pure white background.",
       fact: "Adopted under the 1864 Geneva Convention, the Red Cross emblem is the exact color-reversal of the national flag of Switzerland, honoring founder Henry Dunant's homeland.",
-      distractors: ["World Health Organization", "Médecins Sans Frontières", "Swiss Air"],
-      svg: '<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="#FFFFFF" stroke="#e2e8f0" stroke-width="3"/><rect x="49" y="28" width="22" height="64" fill="#E11D48"/><rect x="28" y="49" width="64" height="22" fill="#E11D48"/></svg>'
+      distractors: ["World Health Organization", "MÃ©decins Sans FrontiÃ¨res", "Swiss Air"],
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><circle cx="60" cy="60" r="44" fill="#FFFFFF" stroke="#e2e8f0" stroke-width="3"/><rect x="49" y="28" width="22" height="64" fill="#E11D48"/><rect x="28" y="49" width="64" height="22" fill="#E11D48"/></svg>'
     },
     {
       id: 43,
@@ -665,9 +665,9 @@
       founders: "Ericsson (Jaap Haartsen & Sven Mattisson)",
       hint1: "Short-range wireless technology standard connecting headphones, keyboards, and cars.",
       hint2: "An angular white Nordic rune inside a blue oval.",
-      fact: "Named after 10th-century King Harald 'Bluetooth' Gormsson who united Denmark and Norway, its icon merges the Nordic runes Hagall (ᚼ) and Bjarkan (ᛒ)—his initials H.B.",
+      fact: "Named after 10th-century King Harald 'Bluetooth' Gormsson who united Denmark and Norway, its icon merges the Nordic runes Hagall (áš¼) and Bjarkan (á›’)â€”his initials H.B.",
       distractors: ["Logitech", "Intel", "Qualcomm"],
-      svg: '<svg viewBox="0 0 120 120"><rect x="28" y="16" width="64" height="88" rx="32" fill="#0082FC"/><polyline fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" points="44,44 76,76 60,92 60,28 76,44 44,76"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><rect x="28" y="16" width="64" height="88" rx="32" fill="#0082FC"/><polyline fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" points="44,44 76,76 60,92 60,28 76,44 44,76"/></svg>'
     },
     {
       id: 44,
@@ -682,7 +682,7 @@
       hint2: "Its friendly green dome-headed robot mascot is internally nicknamed 'Bugdroid'.",
       fact: "Graphic designer Irina Blok sketched the green 'Bugdroid' robot head in 2007 and Google released it open-source so developers worldwide could customize it.",
       distractors: ["Duolingo", "Robinhood", "Evernote"],
-      svg: '<svg viewBox="0 0 120 120"><path fill="#3DDC84" d="M24 78 A36 36 0 0 1 96 78 Z"/><line x1="40" y1="45" x2="31" y2="30" stroke="#3DDC84" stroke-width="5" stroke-linecap="round"/><line x1="80" y1="45" x2="89" y2="30" stroke="#3DDC84" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="61" r="4" fill="#FFFFFF"/><circle cx="76" cy="61" r="4" fill="#FFFFFF"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><path fill="#3DDC84" d="M24 78 A36 36 0 0 1 96 78 Z"/><line x1="40" y1="45" x2="31" y2="30" stroke="#3DDC84" stroke-width="5" stroke-linecap="round"/><line x1="80" y1="45" x2="89" y2="30" stroke="#3DDC84" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="61" r="4" fill="#FFFFFF"/><circle cx="76" cy="61" r="4" fill="#FFFFFF"/></svg>'
     },
     {
       id: 45,
@@ -695,9 +695,9 @@
       founders: "Tom Preston-Werner, Chris Wanstrath, PJ Hyett & Scott Chacon",
       hint1: "World's largest software source-code hosting platform, acquired by Microsoft in 2018.",
       hint2: "Its dark circular silhouette features a cat-eared mascot with a tentacle tail named 'Octocat'.",
-      fact: "Illustrator Simon Oxley—who also drew Twitter's original bird—created 'Octopuss', which GitHub bought for its quirky cat-octopus mascot 'Mona the Octocat'.",
+      fact: "Illustrator Simon Oxleyâ€”who also drew Twitter's original birdâ€”created 'Octopuss', which GitHub bought for its quirky cat-octopus mascot 'Mona the Octocat'.",
       distractors: ["GitLab", "Bitbucket", "Docker"],
-      svg: '<svg viewBox="0 0 120 120"><path fill="#111827" class="brand-ink" fill-rule="evenodd" d="M60 16a44 44 0 0 0-13.9 85.7c2.2.4 3-.9 3-2.1v-7.6c-12.2 2.7-14.8-5.9-14.8-5.9-2-5.1-4.9-6.4-4.9-6.4-4-2.7.3-2.7.3-2.7 4.4.3 6.7 4.5 6.7 4.5 3.9 6.7 10.3 4.8 12.8 3.7.4-2.8 1.5-4.8 2.8-5.9-9.8-1.1-20-4.9-20-21.8 0-4.8 1.7-8.8 4.5-11.9-.5-1.1-2-5.6.4-11.7 0 0 3.7-1.2 12.1 4.5a42 42 0 0 1 22 0c8.4-5.7 12.1-4.5 12.1-4.5 2.4 6.1.9 10.6.4 11.7 2.8 3.1 4.5 7.1 4.5 11.9 0 17-10.3 20.7-20.1 21.8 1.6 1.4 3 4.1 3 8.2v12.2c0 1.2.8 2.5 3 2.1A44 44 0 0 0 60 16z"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><path fill="#111827" class="brand-ink" fill-rule="evenodd" d="M60 16a44 44 0 0 0-13.9 85.7c2.2.4 3-.9 3-2.1v-7.6c-12.2 2.7-14.8-5.9-14.8-5.9-2-5.1-4.9-6.4-4.9-6.4-4-2.7.3-2.7.3-2.7 4.4.3 6.7 4.5 6.7 4.5 3.9 6.7 10.3 4.8 12.8 3.7.4-2.8 1.5-4.8 2.8-5.9-9.8-1.1-20-4.9-20-21.8 0-4.8 1.7-8.8 4.5-11.9-.5-1.1-2-5.6.4-11.7 0 0 3.7-1.2 12.1 4.5a42 42 0 0 1 22 0c8.4-5.7 12.1-4.5 12.1-4.5 2.4 6.1.9 10.6.4 11.7 2.8 3.1 4.5 7.1 4.5 11.9 0 17-10.3 20.7-20.1 21.8 1.6 1.4 3 4.1 3 8.2v12.2c0 1.2.8 2.5 3 2.1A44 44 0 0 0 60 16z"/></svg>'
     },
     {
       id: 46,
@@ -712,7 +712,7 @@
       hint2: "Combines a standing 'P' casting a flat 3D 'S' shadow on the floor.",
       fact: "Japanese designer Manabu Sakamoto created the 3D 'P-over-S' mark in 1994 to emphasize that the original PlayStation brought video games from 2D sprites into real-time 3D.",
       distractors: ["Sega", "Atari", "Capcom"],
-      svg: '<svg viewBox="0 0 120 120"><path fill="#00439C" d="M48 24v68l13 4V42c0-4 3-5 6-4 4 1 5 5 5 9v18c12 3 21-2 21-16 0-14-8-20-22-23-7-2-16-4-23-2z"/><path fill="#00439C" d="M44 74L21 82c-5 2-6 6-1 8 5 2 14 2 21-1l3-1v-7l-9 3c-3 1-6 0-4-2l13-4v-4zm53 5c-7-3-16-3-24 0l-9 3v8l17-6c4-1 7 0 5 2l-22 8v7l29-10c6-2 9-8 4-12z"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><path fill="#00439C" d="M48 24v68l13 4V42c0-4 3-5 6-4 4 1 5 5 5 9v18c12 3 21-2 21-16 0-14-8-20-22-23-7-2-16-4-23-2z"/><path fill="#00439C" d="M44 74L21 82c-5 2-6 6-1 8 5 2 14 2 21-1l3-1v-7l-9 3c-3 1-6 0-4-2l13-4v-4zm53 5c-7-3-16-3-24 0l-9 3v8l17-6c4-1 7 0 5 2l-22 8v7l29-10c6-2 9-8 4-12z"/></svg>'
     },
     {
       id: 47,
@@ -727,7 +727,7 @@
       hint2: "Its green-and-yellow teardrop flame leaf is seen at over 3,500 fuel stations across Pakistan.",
       fact: "Formed on December 30, 1976, PSO is Pakistan's largest energy company by revenue and adopted its green-and-gold leaf-flame emblem to symbolize cleaner sustainable energy.",
       distractors: ["Attock Petroleum", "Sui Southern Gas", "OGDCL"],
-      svg: '<svg viewBox="0 0 120 120"><path fill="#006838" d="M64 18 C36 38 24 62 32 84 C39 100 58 104 74 94 C90 83 94 58 64 18 Z"/><path fill="#FDB913" d="M63 42 C48 56 44 72 50 84 C55 92 67 93 74 85 C81 77 79 60 63 42 Z"/><path fill="#FFFFFF" d="M62 60 C55 68 54 77 58 83 C62 87 68 86 70 81 C73 75 70 67 62 60 Z"/></svg>'
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><path fill="#006838" d="M64 18 C36 38 24 62 32 84 C39 100 58 104 74 94 C90 83 94 58 64 18 Z"/><path fill="#FDB913" d="M63 42 C48 56 44 72 50 84 C55 92 67 93 74 85 C81 77 79 60 63 42 Z"/><path fill="#FFFFFF" d="M62 60 C55 68 54 77 58 83 C62 87 68 86 70 81 C73 75 70 67 62 60 Z"/></svg>'
     },
     {
       id: 48,
@@ -740,9 +740,9 @@
       founders: "Merger of Margarine Unie & Lever Brothers",
       hint1: "Consumer-goods giant behind Dove, Lux, Lifebuoy, Sunsilk, Surf Excel, and Knorr.",
       hint2: "A royal-blue 'U' composed of tiny decorative nature, sun, leaf, wave, and sparkle icons.",
-      fact: "Designed by Wolff Olins in 2004, Unilever's blue 'U' is built from 25 miniature icons—including a bee, tea leaf, sun, DNA double helix, and wave—representing everyday vitality.",
-      distractors: ["Procter & Gamble", "Nestlé", "Reckitt"],
-      svg: '<svg viewBox="0 0 120 120"><g fill="#1F36C7"><circle cx="34" cy="28" r="5"/><path d="M28 38h12v10H28z" rx="3"/><circle cx="34" cy="56" r="6"/><path d="M29 66l10 4-4 10-10-4z"/><circle cx="39" cy="84" r="5.5"/><path d="M46 90c4 4 10 6 14 6s10-2 14-6l-4-8c-3 3-6 4-10 4s-7-1-10-4z"/><circle cx="81" cy="84" r="5.5"/><path d="M81 70l10-4-4 10-10 4z"/><circle cx="86" cy="56" r="6"/><rect x="80" y="38" width="12" height="10" rx="3"/><circle cx="86" cy="28" r="5"/><circle cx="48" cy="96" r="3.5"/><circle cx="72" cy="96" r="3.5"/><circle cx="33" cy="73" r="3.5"/><circle cx="87" cy="73" r="3.5"/></g></svg>'
+      fact: "Designed by Wolff Olins in 2004, Unilever's blue 'U' is built from 25 miniature iconsâ€”including a bee, tea leaf, sun, DNA double helix, and waveâ€”representing everyday vitality.",
+      distractors: ["Procter & Gamble", "NestlÃ©", "Reckitt"],
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><g fill="#1F36C7"><circle cx="34" cy="28" r="5"/><path d="M28 38h12v10H28z" rx="3"/><circle cx="34" cy="56" r="6"/><path d="M29 66l10 4-4 10-10-4z"/><circle cx="39" cy="84" r="5.5"/><path d="M46 90c4 4 10 6 14 6s10-2 14-6l-4-8c-3 3-6 4-10 4s-7-1-10-4z"/><circle cx="81" cy="84" r="5.5"/><path d="M81 70l10-4-4 10-10 4z"/><circle cx="86" cy="56" r="6"/><rect x="80" y="38" width="12" height="10" rx="3"/><circle cx="86" cy="28" r="5"/><circle cx="48" cy="96" r="3.5"/><circle cx="72" cy="96" r="3.5"/><circle cx="33" cy="73" r="3.5"/><circle cx="87" cy="73" r="3.5"/></g></svg>'
     }
   ];
 });
