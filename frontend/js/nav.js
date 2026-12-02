@@ -190,6 +190,7 @@
     { title: 'Arrange Events Chronologically', sub: 'Order Historical Events, Constitutional Amendments, Wars & Treaties', url: 'arrange-chronologically.html', cat: 'Games & Career', icon: 'fa-arrow-down-1-9', kw: 'timeline order history game' },
 
     // Essays & Writing
+    { title: 'CSS 2026 English (Precis & Composition) Complete Solved Paper', sub: 'Full 100-Mark Solution: 20 Interactive Vocabulary MCQs, 100-Word Précis, Comprehension, 8 Corrections, Punctuation, Prepositions & Translation', url: 'css-2026-english-precis-solved.html', cat: 'Essays', icon: 'fa-file-pen', kw: 'css 2026 english precis composition solved paper fpsc vocabulary synonyms antonyms comprehension necklace sentence correction punctuation prepositions pairs of words urdu translation' },
     { title: 'CSS 2026 Solved Model Essays (10 Complete)', sub: 'Outlines, Thesis Statements & Full 3,000-Word Solved CSS Essays', url: 'css-essays-2026.html', cat: 'Essays', icon: 'fa-award', kw: 'english essay fpsc civil services 2026' },
     { title: 'CSS 2021 Solved Past Paper Essays (10 Complete)', sub: 'Complete Solved CSS 2021 Essay Paper with Outlines & Arguments', url: 'css-essays-2021.html', cat: 'Essays', icon: 'fa-pen-nib', kw: 'past papers css essay 2021' },
     { title: 'SPSC CCE 2025 Solved Essays (All 8 Topics)', sub: 'Complete Solved Combined Competitive Exam Essays for Sindh', url: 'cce-essays-2025.html', cat: 'Essays', icon: 'fa-landmark', kw: 'pms sindh spsc essay 2025' },
