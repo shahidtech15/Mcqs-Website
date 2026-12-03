@@ -89,7 +89,7 @@ def audit_site():
         title = re.sub(r"\s+", " ", html.unescape(p.title)).strip()
         desc = re.sub(r"\s+", " ", html.unescape(p.meta_desc)).strip()
         missing_alt = sum(1 for _, alt in p.imgs if alt is None or not alt.strip())
-        indexable = f.name not in NON_INDEXABLE
+        indexable = (f.name not in NON_INDEXABLE) and ("noindex" not in p.robots.lower())
 
         if indexable:
             titles[title] += 1
