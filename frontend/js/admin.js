@@ -32,326 +32,33 @@ let authToken = localStorage.getItem('adminToken');
 let parsedBulkQuestions = [];
 
 // ==========================================
-// SEED DATA FOR OFFLINE / FALLBACK MODE
+// EMPTY-BY-DEFAULT LOCAL CACHE STORES (NO FABRICATED SEED DATA)
 // ==========================================
-const DEFAULT_QUESTIONS = [
-    {
-        _id: 'q_101',
-        questionText: 'Under Article 58(2)(b) of the 1973 Constitution, the President had power to dissolve the National Assembly. In which constitutional amendment was it first introduced?',
-        options: ['8th Amendment (1985)', '13th Amendment (1997)', '17th Amendment (2003)', '18th Amendment (2010)'],
-        correctAnswer: 'A',
-        explanation: 'Article 58(2)(b) was inserted into the 1973 Constitution by General Zia-ul-Haq through the 8th Constitutional Amendment in 1985.',
-        category: 'Pakistan Affairs',
-        subCategory: 'Constitutional History',
-        difficulty: 'Medium',
-        createdAt: '2026-11-10'
-    },
-    {
-        _id: 'q_102',
-        questionText: 'The Federal Investigation Agency (FIA) was established under the FIA Act 1974. Who heads the Agency as per Section 3(2)?',
-        options: ['Inspector General of Police', 'Director General appointed by Federal Govt', 'Federal Interior Minister', 'Chief Commissioner'],
-        correctAnswer: 'B',
-        explanation: 'Section 3(2) of the FIA Act 1974 specifies that the Agency shall consist of a Director-General appointed by the Federal Government and other officers.',
-        category: 'FIA Recruitment',
-        subCategory: 'FIA Act 1974',
-        difficulty: 'Medium',
-        createdAt: '2026-11-11'
-    },
-    {
-        _id: 'q_103',
-        questionText: 'Which astronomical unit represents the average distance from the center of the Earth to the center of the Sun?',
-        options: ['Light Year', 'Astronomical Unit (AU)', 'Parsec', 'Fermi'],
-        correctAnswer: 'B',
-        explanation: 'One Astronomical Unit (AU) is approximately 149.6 million kilometers (93 million miles), representing the mean Earth-Sun orbital distance.',
-        category: 'Everyday Science',
-        subCategory: 'Astronomy',
-        difficulty: 'Easy',
-        createdAt: '2026-11-12'
-    },
-    {
-        _id: 'q_104',
-        questionText: 'What is the primary function of the Indus Waters Treaty signed in Karachi on September 19, 1960?',
-        options: ['Division of 6 Indus Basin rivers between Pakistan and India', 'Construction of Mangla and Tarbela dams', 'Joint hydro-power generation', 'Flood control along Ravi and Sutlej'],
-        correctAnswer: 'A',
-        explanation: 'Brokered by the World Bank, the treaty allocated the three western rivers (Indus, Jhelum, Chenab) to Pakistan and the three eastern rivers (Ravi, Beas, Sutlej) to India.',
-        category: 'Pakistan Affairs',
-        subCategory: 'Water Diplomacy',
-        difficulty: 'Medium',
-        createdAt: '2026-11-13'
-    },
-    {
-        _id: 'q_105',
-        questionText: 'Choose the correct meaning of the foreign phrase "Status Quo":',
-        options: ['State of extreme emergency', 'The existing state of affairs', 'A legal pardon', 'An unwritten agreement'],
-        correctAnswer: 'B',
-        explanation: '"Status quo" is a Latin phrase meaning the state of affairs that existed previously or exists currently without change.',
-        category: 'English Vocabulary',
-        subCategory: 'Foreign Phrases',
-        difficulty: 'Easy',
-        createdAt: '2026-11-14'
-    },
-    {
-        _id: 'q_106',
-        questionText: 'Which constitutional body in Pakistan is responsible for the distribution of financial resources between the Federal government and the Provinces under Article 160?',
-        options: ['Council of Common Interests (CCI)', 'National Economic Council (NEC)', 'National Finance Commission (NFC)', 'Planning Commission of Pakistan'],
-        correctAnswer: 'C',
-        explanation: 'Article 160 of the Constitution mandates the President to constitute the National Finance Commission (NFC) every 5 years.',
-        category: 'Pakistan Affairs',
-        subCategory: 'Constitutional Bodies',
-        difficulty: 'Hard',
-        createdAt: '2026-11-15'
-    }
-];
+const DEFAULT_QUESTIONS = [];
+const DEFAULT_JOBS = [];
+const DEFAULT_NOTES = [];
+const DEFAULT_ARTICLES = [];
+const DEFAULT_SCHEDULER = [];
+const DEFAULT_CATEGORIES = [];
+const DEFAULT_PAGEVIEWS = [];
+const DEFAULT_STUDENTS = [];
+const DEFAULT_REPORTS = [];
 
-const DEFAULT_JOBS = [
-    {
-        _id: 'job_1',
-        title: 'Inspector (BS-16)',
-        department: 'Federal Investigation Agency (FIA)',
-        advtNo: 'FPSC 03/2026, Case F.4-52/2026-R',
-        vacancies: 114,
-        qualification: "Second Class Bachelor's Degree from HEC recognized University; Physical Standards: 5'6\" height, 32\"-33.5\" chest",
-        deadline: '2026-12-22',
-        pdfUrl: 'https://fpsc.gov.pk/advertisement-03-2026.pdf',
-        applyUrl: 'https://online.fpsc.gov.pk',
-        status: 'Active'
-    },
-    {
-        _id: 'job_2',
-        title: 'Assistant Director (BS-17)',
-        department: 'Intelligence Bureau (IB)',
-        advtNo: 'FPSC 04/2026, Case F.4-78/2026-R',
-        vacancies: 38,
-        qualification: "Second Class or Grade C Master's Degree or 4-year BS Honors in any discipline",
-        deadline: '2026-12-30',
-        pdfUrl: 'https://fpsc.gov.pk/advertisement-04-2026.pdf',
-        applyUrl: 'https://online.fpsc.gov.pk',
-        status: 'Active'
-    },
-    {
-        _id: 'job_3',
-        title: 'Sub-Inspector (BS-14)',
-        department: 'Punjab Police Department (PPSC)',
-        advtNo: 'PPSC Advt No. 08/2026',
-        vacancies: 215,
-        qualification: 'Graduate from a recognized university (2nd Division); Age: 20-25 years',
-        deadline: '2027-01-10',
-        pdfUrl: 'https://ppsc.gop.pk/advt-08-2026.pdf',
-        applyUrl: 'https://ppsc.gop.pk',
-        status: 'Active'
-    },
-    {
-        _id: 'job_4',
-        title: 'PMS Combined Competitive Exam 2026',
-        department: 'KPPSC / SPSC Services & General Admin',
-        advtNo: 'CCE-2026/01',
-        vacancies: 45,
-        qualification: "Bachelor's Degree (14 Years of Education) with minimum 2nd Division",
-        deadline: '2027-01-20',
-        pdfUrl: 'https://kppsc.gov.pk/pms-cce-2026.pdf',
-        applyUrl: 'https://kppsc.gov.pk',
-        status: 'Upcoming'
-    }
-];
-
-const DEFAULT_NOTES = [
-    {
-        _id: 'note_aml_2010',
-        title: 'Anti-Money Laundering Act, 2010 (As Amended Upto Sept 2020)',
-        exam: 'FPSC / FIA / NAB',
-        fileType: 'PDF',
-        url: 'acts-rules.html#aml_act_2010',
-        description: 'Complete statutory text of Act No. VII of 2010 with September 2020 amendments. Crucial for FIA AD Investigation, Inspector, and Legal tests.',
-        uploadedAt: '2026-11-15'
-    },
-    {
-        _id: 'note_civil_servants_act_1973',
-        title: 'Civil Servants Act, 1973 & E&D Rules 2020 Compendium',
-        exam: 'CSS / PMS / FPSC',
-        fileType: 'PDF',
-        url: 'acts-rules.html#civil_servants_act_1973',
-        description: 'Foundational statutory framework for civil servants: appointments, probation, seniority (Sec 8), CSB, and E&D Rules 2020 disciplinary procedures.',
-        uploadedAt: '2026-11-15'
-    },
-    {
-        _id: 'note_1',
-        title: 'Pakistan Economic Survey 2025-26: Key Indicators & Sectoral Review',
-        exam: 'CSS / PMS',
-        fileType: 'PDF',
-        url: 'https://finance.gov.pk/survey_2025_26_summary.pdf',
-        description: 'Comprehensive chapter-wise breakdown of GDP growth, agricultural output, industrial manufacturing, fiscal deficit, and trade balance.',
-        uploadedAt: '2026-11-08'
-    },
-    {
-        _id: 'note_2',
-        title: 'The Constitution of Pakistan 1973: Fundamental Rights & Amendments Compendium',
-        exam: 'FPSC / Civil Law',
-        fileType: 'PDF',
-        url: 'https://pakistancode.gov.pk/constitution_1973_notes.pdf',
-        description: 'Detailed analysis of Articles 8-28 (Fundamental Rights), Principles of Policy (29-40), and critical amendments from 1st to 26th.',
-        uploadedAt: '2026-11-10'
-    },
-    {
-        _id: 'note_3',
-        title: 'Everyday Science 500 High-Yield MCQs & Conceptual Bullet Notes',
-        exam: 'FPSC / PPSC One-Paper',
-        fileType: 'PDF',
-        url: 'https://fpscprep.pk/notes/everyday_science_500.pdf',
-        description: 'Physics fundamentals, human anatomy, diseases, astronomy, vitamins, chemical elements, and environmental science essentials.',
-        uploadedAt: '2026-11-12'
-    },
-    {
-        _id: 'note_4',
-        title: 'CSS English Précis & Composition: 300 High-Frequency Idioms & Phrasal Verbs',
-        exam: 'CSS / PMS',
-        fileType: 'PDF',
-        url: 'https://fpscprep.pk/notes/css_idioms_vocabulary_mastery.pdf',
-        description: 'Alphabetical list of high-scoring idioms, archaic words, pairs of words, and sentence construction rules.',
-        uploadedAt: '2026-11-14'
-    }
-];
-
-const DEFAULT_ARTICLES = [
-    {
-        _id: 'art_1',
-        title: 'SCO Islamabad Summit 2026 & Regional Economic Integration',
-        category: 'Current Affairs',
-        readingTime: '8 min read',
-        excerpt: 'An analytical deep-dive into regional transit trade, SCO banking consortium, and the strategic positioning of Gwadar port in CPEC Phase-II.',
-        body: 'The Shanghai Cooperation Organisation (SCO) framework represents a cornerstone for Eurasian connectivity and Pakistan\'s shift towards geo-economics...',
-        publishedAt: '2026-11-12',
-        views: 1420
-    },
-    {
-        _id: 'art_2',
-        title: 'Pakistan\'s Energy Sector Circular Debt: Root Causes & Structural Reforms',
-        category: 'Pakistan Affairs',
-        readingTime: '10 min read',
-        excerpt: 'Examining transmission losses, capacity payments, IPP renegotiations, and fiscal subsidies impacting Pakistan\'s sovereign finances.',
-        body: 'Energy circular debt remains the single largest threat to macroeconomic stability, requiring a fundamental overhaul of tariff structures...',
-        publishedAt: '2026-11-13',
-        views: 2180
-    },
-    {
-        _id: 'art_3',
-        title: 'Climate Vulnerability and Transboundary Water Security in the Indus Basin',
-        category: 'International Relations',
-        readingTime: '7 min read',
-        excerpt: 'How glacial melting in the Hindu Kush-Himalayas and extreme rainfall patterns mandate a revised regional water management framework.',
-        body: 'Pakistan ranks among the top ten countries vulnerable to climate catastrophe despite contributing less than one percent of global carbon emissions...',
-        publishedAt: '2026-11-14',
-        views: 1890
-    }
-];
-
-const DEFAULT_SCHEDULER = [
-    {
-        _id: 'sch_1',
-        type: 'Daily Fact',
-        date: '2026-11-16',
-        topic: 'Pakistan Geography',
-        content: 'The Radcliffe Line was published on August 17, 1947, demarcating the international boundary between Pakistan and India.',
-        status: 'Scheduled'
-    },
-    {
-        _id: 'sch_2',
-        type: 'Daily Quiz',
-        date: '2026-11-16',
-        topic: 'Constitutional History & FIA Act 1974',
-        content: 'Daily Challenge #45: 20 Questions on Pakistan Legal History & Federal Laws.',
-        status: 'Scheduled'
-    },
-    {
-        _id: 'sch_3',
-        type: 'Daily Fact',
-        date: '2026-11-17',
-        topic: 'Everyday Science',
-        content: 'Light travels at approximately 299,792 kilometers per second in a vacuum; light from the Sun takes roughly 8 minutes and 20 seconds to reach Earth.',
-        status: 'Scheduled'
-    }
-];
-
-const DEFAULT_CATEGORIES = [
-    { name: 'Pakistan Affairs', desc: 'Constitutional history, geography, economy, foreign policy, and contemporary challenges.', count: 480 },
-    { name: 'Current Affairs', desc: 'National events, regional geopolitics, international organizations, summits, and bilateral ties.', count: 350 },
-    { name: 'Everyday Science', desc: 'Physical sciences, biological sciences, human anatomy, vitamins, environmental issues.', count: 520 },
-    { name: 'English Vocabulary', desc: 'Synonyms, antonyms, idioms, one-word substitutions, analogies, and précis grammar rules.', count: 610 },
-    { name: 'Islamic Studies', desc: 'Quranic history, Seerah of the Holy Prophet (PBUH), Rightly Guided Caliphs, pillars of Islam.', count: 410 },
-    { name: 'FIA Recruitment', desc: 'FIA Act 1974, cybercrime laws, human trafficking laws, immigration rules, and anti-money laundering.', count: 280 },
-    { name: 'General Knowledge', desc: 'World capitals, currencies, straits, mountain ranges, international agreements, and Nobel laureates.', count: 750 }
-];
-
-const DEFAULT_PAGEVIEWS = [
-    { page: 'Interactive Quiz Engine', url: '/quiz.html', visits: 54200, unique: 34100, avgTime: '7m 15s', bounce: '21%' },
-    { page: 'Written Exam Preparation', url: '/written-prep.html', visits: 38900, unique: 26500, avgTime: '9m 40s', bounce: '17%' },
-    { page: 'Digital Library & Notes', url: '/digital-library.html', visits: 32400, unique: 21800, avgTime: '5m 50s', bounce: '24%' },
-    { page: 'Chronological Timeline (1857-Present)', url: '/timeline.html', visits: 28100, unique: 19400, avgTime: '8m 05s', bounce: '19%' },
-    { page: 'Interactive World Map', url: '/world-map.html', visits: 24700, unique: 16800, avgTime: '4m 30s', bounce: '28%' },
-    { page: 'Editorial Explainer & Current Affairs', url: '/editorial-explainer.html', visits: 21600, unique: 15200, avgTime: '6m 20s', bounce: '25%' },
-    { page: 'National Leaderboard & Daily Challenge', url: '/leaderboard.html', visits: 18400, unique: 12100, avgTime: '3m 50s', bounce: '32%' },
-    { page: 'AI Study Assistant', url: '/ai-assistant.html', visits: 16900, unique: 10900, avgTime: '10m 15s', bounce: '14%' }
-];
-
-const DEFAULT_STUDENTS = [
-    { name: 'Muhammad Hamza', email: 'hamza.tariq@gmail.com', target: 'CSS-2027', testsTaken: 52, accuracy: 86.4, weakArea: 'English Précis', status: 'Active' },
-    { name: 'Ayesha Siddiqui', email: 'ayesha.s@outlook.com', target: 'PMS Punjab', testsTaken: 68, accuracy: 91.2, weakArea: 'Everyday Science', status: 'Active' },
-    { name: 'Bilal Ahmed', email: 'bilal.ahmed99@yahoo.com', target: 'FPSC Inspector FIA', testsTaken: 41, accuracy: 79.5, weakArea: 'FIA Act 1974', status: 'Active' },
-    { name: 'Zainab Fatima', email: 'zainab.f@gmail.com', target: 'KPPSC Combined', testsTaken: 36, accuracy: 82.0, weakArea: 'Pakistan Affairs', status: 'Active' },
-    { name: 'Usman Ghani', email: 'usman.ghani@live.com', target: 'PPSC Sub-Inspector', testsTaken: 31, accuracy: 77.8, weakArea: 'Basic Arithmetic', status: 'Active' },
-    { name: 'Sanaullah Khan', email: 'sana.khan@gmail.com', target: 'FPSC Custom Inspector', testsTaken: 47, accuracy: 84.1, weakArea: 'General Knowledge', status: 'Active' }
-];
-
-const DEFAULT_REPORTS = [
-    {
-        _id: 'rep_1',
-        questionId: 'q_101',
-        questionSummary: 'Article 58(2)(b) Presidential Power to dissolve assembly',
-        issue: 'User reported typo in explanation referencing year 1986 instead of 1985.',
-        suggestedFix: '8th Amendment was enacted in November 1985.',
-        reportedBy: 'hamza.tariq@gmail.com',
-        reportedAt: '2026-11-14',
-        status: 'Pending'
-    },
-    {
-        _id: 'rep_2',
-        questionId: 'q_102',
-        questionSummary: 'FIA Director General appointment authority',
-        issue: 'User asked if DG is appointed by Prime Minister directly or Federal Government.',
-        suggestedFix: 'Section 3(2) specifies Federal Government (Federal Cabinet). Option B is verified correct.',
-        reportedBy: 'bilal.ahmed99@yahoo.com',
-        reportedAt: '2026-11-15',
-        status: 'Pending'
-    },
-    {
-        _id: 'rep_3',
-        questionId: 'q_104',
-        questionSummary: 'Indus Waters Treaty signing location and signatory',
-        issue: 'User noted President Ayub Khan and Jawaharlal Nehru signed the treaty.',
-        suggestedFix: 'Clarify both signatories in the detailed explanation field.',
-        reportedBy: 'ayesha.s@outlook.com',
-        reportedAt: '2026-11-15',
-        status: 'Pending'
-    }
-];
-
-// Helper to initialize local persistent state
-function initLocalStore(key, defaultData) {
-    if (!localStorage.getItem(key)) {
-        localStorage.setItem(key, JSON.stringify(defaultData));
-    }
-    try {
-        return JSON.parse(localStorage.getItem(key));
-    } catch (e) {
-        return defaultData;
-    }
+function escapeAdminHtml(str) {
+    return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
 }
 
 function getStoredData(key, defaultData) {
     try {
         const val = localStorage.getItem(key);
-        return val ? JSON.parse(val) : defaultData;
+        return val ? JSON.parse(val) : (defaultData || []);
     } catch (e) {
-        return defaultData;
+        return defaultData || [];
     }
 }
 
@@ -362,17 +69,6 @@ function saveStoredData(key, data) {
         console.error('Failed to save to localStorage:', e);
     }
 }
-
-// Ensure default stores exist
-initLocalStore('mcqs_admin_questions', DEFAULT_QUESTIONS);
-initLocalStore('mcqs_admin_jobs', DEFAULT_JOBS);
-initLocalStore('mcqs_admin_notes', DEFAULT_NOTES);
-initLocalStore('mcqs_admin_articles', DEFAULT_ARTICLES);
-initLocalStore('mcqs_admin_scheduler', DEFAULT_SCHEDULER);
-initLocalStore('mcqs_admin_categories', DEFAULT_CATEGORIES);
-initLocalStore('mcqs_admin_pageviews', DEFAULT_PAGEVIEWS);
-initLocalStore('mcqs_admin_students', DEFAULT_STUDENTS);
-initLocalStore('mcqs_admin_reports', DEFAULT_REPORTS);
 
 // ==========================================
 // TOAST NOTIFICATIONS
@@ -403,7 +99,7 @@ function showAdminNotification(message, type = 'success') {
         transition: all 0.3s ease;
     `;
     const icon = type === 'success' ? 'fa-circle-check' : (type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info');
-    toast.innerHTML = `<i class="fa-solid ${icon}"></i> ${message}`;
+    toast.innerHTML = `<i class="fa-solid ${icon}"></i> <span>${escapeAdminHtml(message)}</span>`;
     document.body.appendChild(toast);
 
     setTimeout(() => {
@@ -414,21 +110,47 @@ function showAdminNotification(message, type = 'success') {
 }
 
 // ==========================================
-// AUTHENTICATION & SESSION HANDLING
+// SERVER-VERIFIED AUTHENTICATION & SESSION HANDLING
 // ==========================================
-function checkAuth() {
-    authToken = localStorage.getItem('adminToken');
+async function checkAuth() {
+    authToken = sessionStorage.getItem('adminToken');
     const loginOverlay = document.getElementById('loginOverlay');
     const adminDashboard = document.getElementById('adminDashboard');
 
-    if (authToken) {
-        if (loginOverlay) loginOverlay.style.display = 'none';
-        if (adminDashboard) adminDashboard.style.display = 'block';
-        initAdminPortal();
-    } else {
+    // Clear any legacy demo tokens stored in localStorage
+    try { localStorage.removeItem('adminToken'); } catch (e) {}
+
+    if (!authToken || authToken === 'demo-local-admin-token' || authToken === 'live-session-jwt') {
+        sessionStorage.removeItem('adminToken');
+        authToken = null;
         if (loginOverlay) loginOverlay.style.display = 'flex';
         if (adminDashboard) adminDashboard.style.display = 'none';
+        return;
     }
+
+    try {
+        const res = await fetch(`${API_URL}/auth/verify`, {
+            method: 'GET',
+            headers: { 'Authorization': `Bearer ${authToken}` }
+        });
+        if (res.ok) {
+            const payload = await res.json();
+            if (payload && payload.user && payload.user.isAdmin) {
+                if (loginOverlay) loginOverlay.style.display = 'none';
+                if (adminDashboard) adminDashboard.style.display = 'block';
+                initAdminPortal();
+                return;
+            }
+        }
+    } catch (err) {
+        console.warn('Unable to verify administrator session with backend.', err);
+    }
+
+    // Invalid, expired, or unverified token -> force sign-in
+    sessionStorage.removeItem('adminToken');
+    authToken = null;
+    if (loginOverlay) loginOverlay.style.display = 'flex';
+    if (adminDashboard) adminDashboard.style.display = 'none';
 }
 
 async function handleLogin(e) {
@@ -439,6 +161,8 @@ async function handleLogin(e) {
 
     const username = usernameInput ? usernameInput.value.trim() : '';
     const password = passwordInput ? passwordInput.value : '';
+
+    if (loginError) loginError.style.display = 'none';
 
     if (!username || !password) {
         if (loginError) {
@@ -455,36 +179,36 @@ async function handleLogin(e) {
             body: JSON.stringify({ username, password })
         });
 
-        if (res.ok) {
-            const data = await res.json();
-            localStorage.setItem('adminToken', data.token || 'live-session-jwt');
-            checkAuth();
-            showAdminNotification('Welcome back! Connected to live backend database.', 'success');
+        const data = await res.json().catch(() => ({}));
+
+        if (res.ok && data.token && data.isAdmin) {
+            sessionStorage.setItem('adminToken', data.token);
+            authToken = data.token;
+            if (passwordInput) passwordInput.value = '';
+            await checkAuth();
+            showAdminNotification('Signed in to live backend console.', 'success');
             return;
         }
-    } catch (err) {
-        console.warn('Backend server offline or unreachable. Falling back to local admin verification.', err);
-    }
 
-    // Offline / Demo fallback authentication
-    if ((username === 'admin' && password === 'admin123') || username.toLowerCase() === 'superadmin') {
-        localStorage.setItem('adminToken', 'demo-local-admin-token');
-        checkAuth();
-        showAdminNotification('Admin authenticated successfully (Full Access Mode).', 'success');
-    } else {
         if (loginError) {
-            loginError.textContent = 'Invalid credentials. Hint: use admin / admin123';
+            loginError.textContent = data.message || 'Invalid administrator credentials.';
+            loginError.style.display = 'block';
+        }
+    } catch (err) {
+        if (loginError) {
+            loginError.textContent = 'Authentication server is currently unreachable. Administrator access requires an active verified backend connection.';
             loginError.style.display = 'block';
         }
     }
 }
 
 function handleLogout() {
-    if (confirm('Are you sure you want to log out of the administration panel?')) {
-        localStorage.removeItem('adminToken');
+    if (confirm('Are you sure you want to sign out of the administration panel?')) {
+        sessionStorage.removeItem('adminToken');
+        try { localStorage.removeItem('adminToken'); } catch (e) {}
         authToken = null;
         checkAuth();
-        showAdminNotification('Successfully logged out.', 'info');
+        showAdminNotification('Successfully signed out.', 'info');
     }
 }
 

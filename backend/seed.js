@@ -17,15 +17,20 @@ const seedDatabase = async () => {
         await Question.deleteMany();
         await User.deleteMany();
 
-        // Seed Admin User
-        const salt = await bcrypt.genSalt(10);
-        const hashedPassword = await bcrypt.hash('admin123', salt);
+        // Seed Admin User (credentials must come from environment variables; no hardcoded passwords)
+        const adminUsername = (process.env.SEED_ADMIN_USERNAME || '').trim();
+        const adminPassword = process.env.SEED_ADMIN_PASSWORD || '';
+        if (!adminUsername || adminPassword.length < 12) {
+            throw new Error('Set SEED_ADMIN_USERNAME and SEED_ADMIN_PASSWORD (min 12 chars) in environment before running seed.js.');
+        }
+        const salt = await bcrypt.genSalt(12);
+        const hashedPassword = await bcrypt.hash(adminPassword, salt);
         await User.create({
-            username: 'admin',
+            username: adminUsername,
             password: hashedPassword,
             isAdmin: true
         });
-        console.log('Admin user created: admin / admin123');
+        console.log(`Admin user created for username: ${adminUsername}`);
 
         // Seed Categories
         const categories = await Category.insertMany([

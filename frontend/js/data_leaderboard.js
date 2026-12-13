@@ -420,280 +420,23 @@ window.LEADERBOARD_ENGINE = (function() {
         }
     ];
 
-    // 2. Realistic Civil Services Benchmark Aspirants Leaderboard Data
-    const SEEDED_LEADERBOARD = [
-        {
-            id: 'asp_1',
-            name: 'Muhammad Hamza',
-            city: 'Lahore, Punjab',
-            targetExam: 'CSS 2025',
-            avatar: 'MH',
-            avatarBg: '#0284c7',
-            score: 15,
-            total: 15,
-            accuracy: 100.0,
-            timeSeconds: 278, // 4m 38s
-            timeFormatted: '4m 38s',
-            streak: 21,
-            weeklyPoints: 104,
-            allTimePoints: 940,
-            badges: ['🥇 Daily Gold', '🔥 21-Day Streak', 'Top 0.1%']
-        },
-        {
-            id: 'asp_2',
-            name: 'Ayesha Siddiqui',
-            city: 'Karachi, Sindh',
-            targetExam: 'CSS Aspirant',
-            avatar: 'AS',
-            avatarBg: '#8b5cf6',
-            score: 15,
-            total: 15,
-            accuracy: 100.0,
-            timeSeconds: 295, // 4m 55s
-            timeFormatted: '4m 55s',
-            streak: 19,
-            weeklyPoints: 102,
-            allTimePoints: 915,
-            badges: ['🥈 Daily Silver', '⚡ Speed Ace']
-        },
-        {
-            id: 'asp_3',
-            name: 'Bilal Ahmed Khan',
-            city: 'Islamabad Capital',
-            targetExam: 'FIA Assistant Director',
-            avatar: 'BK',
-            avatarBg: '#10b981',
-            score: 14.75,
-            total: 15,
-            accuracy: 98.3,
-            timeSeconds: 312, // 5m 12s
-            timeFormatted: '5m 12s',
-            streak: 18,
-            weeklyPoints: 98,
-            allTimePoints: 890,
-            badges: ['🥉 Daily Bronze', '⚖️ FIA Specialist']
-        },
-        {
-            id: 'asp_4',
-            name: 'Fatima Noor',
-            city: 'Rawalpindi, Punjab',
-            targetExam: 'PMS Punjab',
-            avatar: 'FN',
-            avatarBg: '#ec4899',
-            score: 14.75,
-            total: 15,
-            accuracy: 98.3,
-            timeSeconds: 334,
-            timeFormatted: '5m 34s',
-            streak: 15,
-            weeklyPoints: 96,
-            allTimePoints: 865,
-            badges: ['⭐ Provincial Merit']
-        },
-        {
-            id: 'asp_5',
-            name: 'Usman Tariq',
-            city: 'Peshawar, KP',
-            targetExam: 'PMS KP & CSS',
-            avatar: 'UT',
-            avatarBg: '#f59e0b',
-            score: 14.0,
-            total: 15,
-            accuracy: 93.3,
-            timeSeconds: 310,
-            timeFormatted: '5m 10s',
-            streak: 17,
-            weeklyPoints: 95,
-            allTimePoints: 840,
-            badges: ['🔥 17-Day Streak']
-        },
-        {
-            id: 'asp_6',
-            name: 'Zainab Baloch',
-            city: 'Quetta, Balochistan',
-            targetExam: 'CSS 2025',
-            avatar: 'ZB',
-            avatarBg: '#06b6d4',
-            score: 14.0,
-            total: 15,
-            accuracy: 93.3,
-            timeSeconds: 326,
-            timeFormatted: '5m 26s',
-            streak: 14,
-            weeklyPoints: 92,
-            allTimePoints: 810,
-            badges: ['🎯 Top 1% Balochistan']
-        },
-        {
-            id: 'asp_7',
-            name: 'Haris Rauf Cheema',
-            city: 'Faisalabad, Punjab',
-            targetExam: 'FIA Assistant Director',
-            avatar: 'HC',
-            avatarBg: '#14b8a6',
-            score: 14.0,
-            total: 15,
-            accuracy: 93.3,
-            timeSeconds: 345,
-            timeFormatted: '5m 45s',
-            streak: 12,
-            weeklyPoints: 90,
-            allTimePoints: 780,
-            badges: ['📚 Statute Master']
-        },
-        {
-            id: 'asp_8',
-            name: 'Maryam Nawaz Abbasi',
-            city: 'Abbottabad, KP',
-            targetExam: 'CSS Aspirant',
-            avatar: 'MA',
-            avatarBg: '#6366f1',
-            score: 13.75,
-            total: 15,
-            accuracy: 91.6,
-            timeSeconds: 350,
-            timeFormatted: '5m 50s',
-            streak: 16,
-            weeklyPoints: 89,
-            allTimePoints: 795,
-            badges: ['🌟 Consistent Aspirant']
-        },
-        {
-            id: 'asp_9',
-            name: 'Shahmeer Jamali',
-            city: 'Hyderabad, Sindh',
-            targetExam: 'CCE Sindh',
-            avatar: 'SJ',
-            avatarBg: '#e11d48',
-            score: 13.75,
-            total: 15,
-            accuracy: 91.6,
-            timeSeconds: 368,
-            timeFormatted: '6m 08s',
-            streak: 13,
-            weeklyPoints: 87,
-            allTimePoints: 760,
-            badges: ['🌾 Rural Quota Merit']
-        },
-        {
-            id: 'asp_10',
-            name: 'Taimur Shah',
-            city: 'Multan, Punjab',
-            targetExam: 'Customs & NAB Inspector',
-            avatar: 'TS',
-            avatarBg: '#84cc16',
-            score: 13.75,
-            total: 15,
-            accuracy: 91.6,
-            timeSeconds: 382,
-            timeFormatted: '6m 22s',
-            streak: 11,
-            weeklyPoints: 85,
-            allTimePoints: 740,
-            badges: ['🛡️ Enforcement Cadre']
-        },
-        {
-            id: 'asp_11',
-            name: 'Hira Batool',
-            city: 'Gujranwala, Punjab',
-            targetExam: 'CSS 2025',
-            avatar: 'HB',
-            avatarBg: '#a855f7',
-            score: 13.0,
-            total: 15,
-            accuracy: 86.6,
-            timeSeconds: 320,
-            timeFormatted: '5m 20s',
-            streak: 10,
-            weeklyPoints: 84,
-            allTimePoints: 720,
-            badges: ['✍️ Essay Specialist']
-        },
-        {
-            id: 'asp_12',
-            name: 'Danish Ali Qureshi',
-            city: 'Sukkur, Sindh',
-            targetExam: 'FIA Assistant Director',
-            avatar: 'DQ',
-            avatarBg: '#3b82f6',
-            score: 13.0,
-            total: 15,
-            accuracy: 86.6,
-            timeSeconds: 335,
-            timeFormatted: '5m 35s',
-            streak: 14,
-            weeklyPoints: 83,
-            allTimePoints: 710,
-            badges: ['🔎 Law Precision']
-        },
-        {
-            id: 'asp_13',
-            name: 'Mahnoor Farooq',
-            city: 'Sargodha, Punjab',
-            targetExam: 'PMS Punjab',
-            avatar: 'MF',
-            avatarBg: '#f97316',
-            score: 13.0,
-            total: 15,
-            accuracy: 86.6,
-            timeSeconds: 360,
-            timeFormatted: '6m 00s',
-            streak: 9,
-            weeklyPoints: 80,
-            allTimePoints: 680,
-            badges: ['📊 Quant Scholar']
-        },
-        {
-            id: 'asp_14',
-            name: 'Syed Ali Raza',
-            city: 'Gilgit, GB',
-            targetExam: 'CSS Aspirant',
-            avatar: 'AR',
-            avatarBg: '#059669',
-            score: 12.75,
-            total: 15,
-            accuracy: 85.0,
-            timeSeconds: 340,
-            timeFormatted: '5m 40s',
-            streak: 15,
-            weeklyPoints: 79,
-            allTimePoints: 670,
-            badges: ['🏔️ GB Merit Contender']
-        },
-        {
-            id: 'asp_15',
-            name: 'Waleed Akhtar',
-            city: 'Sialkot, Punjab',
-            targetExam: 'FIA Assistant Director',
-            avatar: 'WA',
-            avatarBg: '#64748b',
-            score: 12.5,
-            total: 15,
-            accuracy: 83.3,
-            timeSeconds: 375,
-            timeFormatted: '6m 15s',
-            streak: 8,
-            weeklyPoints: 76,
-            allTimePoints: 645,
-            badges: ['⚡ Rapid Analyst']
-        }
-    ];
+    // 2. Local Personal Scoreboard (Real User-Generated Attempts Only — No Fabricated Aspirant Rankings)
+    const SEEDED_LEADERBOARD = [];
 
-    // Default User Profile
     const DEFAULT_USER_PROFILE = {
         id: 'asp_user_me',
         name: 'Candidate (You)',
-        city: 'Lahore, Punjab',
-        targetExam: 'CSS & FIA AD',
+        city: 'Local Device',
+        targetExam: 'CSS / PMS / FPSC',
         avatar: 'ME',
         avatarBg: '#10b981',
         isUser: true,
-        streak: 14,
-        rankShift: '+3',
-        weeklyImprovementPct: '+8.4%',
-        allTimePoints: 725,
-        weeklyPoints: 88,
-        todayAttempt: null // set when user completes test today
+        streak: 0,
+        rankShift: '—',
+        weeklyImprovementPct: '—',
+        allTimePoints: 0,
+        weeklyPoints: 0,
+        todayAttempt: null
     };
 
     function getTodayKey() {
@@ -703,56 +446,42 @@ window.LEADERBOARD_ENGINE = (function() {
 
     function loadUserProfile() {
         try {
-            const data = localStorage.getItem(STORAGE_KEY_USER);
-            if (data) {
-                return JSON.parse(data);
-            }
-        } catch (e) {
-            console.warn('Could not read user profile:', e);
-        }
+            const data = localStorage.getItem(STORAGE_KEY_USER + '_v2');
+            if (data) return JSON.parse(data);
+        } catch (e) {}
         return JSON.parse(JSON.stringify(DEFAULT_USER_PROFILE));
     }
 
     function saveUserProfile(profile) {
         try {
-            localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(profile));
-        } catch (e) {
-            console.warn('Could not save user profile:', e);
-        }
+            localStorage.setItem(STORAGE_KEY_USER + '_v2', JSON.stringify(profile));
+        } catch (e) {}
     }
 
     function loadUserAttempts() {
         try {
-            const data = localStorage.getItem(STORAGE_KEY_ATTEMPTS);
-            if (data) {
-                return JSON.parse(data);
-            }
-        } catch (e) {
-            console.warn('Could not read user attempts:', e);
-        }
+            const data = localStorage.getItem(STORAGE_KEY_ATTEMPTS + '_v2');
+            if (data) return JSON.parse(data);
+        } catch (e) {}
         return {};
     }
 
     function saveUserAttempts(attempts) {
         try {
-            localStorage.setItem(STORAGE_KEY_ATTEMPTS, JSON.stringify(attempts));
-        } catch (e) {
-            console.warn('Could not save user attempts:', e);
-        }
+            localStorage.setItem(STORAGE_KEY_ATTEMPTS + '_v2', JSON.stringify(attempts));
+        } catch (e) {}
     }
 
-    // Determine which set is active for today
     function getTodayChallenge() {
         const todayStr = getTodayKey();
         const dateNum = parseInt(todayStr.replace(/-/g, ''), 10);
         const setIndex = dateNum % DAILY_CHALLENGE_SETS.length;
         const set = JSON.parse(JSON.stringify(DAILY_CHALLENGE_SETS[setIndex]));
         set.date = todayStr;
-        set.challengeNumber = 140 + (dateNum % 50);
+        set.challengeNumber = 1 + (dateNum % 365);
         return set;
     }
 
-    // Submit Daily Challenge
     function submitDailyChallenge(userSelections, timeTakenSeconds) {
         const challenge = getTodayChallenge();
         const total = challenge.questions.length;
@@ -764,11 +493,9 @@ window.LEADERBOARD_ENGINE = (function() {
             const sel = userSelections[q.id];
             const isAttempted = sel !== undefined && sel !== null && sel !== '';
             const isCorrect = isAttempted && sel === q.correctAnswer;
-
             if (isCorrect) correctCount++;
             else if (isAttempted) wrongCount++;
             else unattemptedCount++;
-
             return {
                 id: q.id,
                 subject: q.subject,
@@ -807,24 +534,22 @@ window.LEADERBOARD_ENGINE = (function() {
             gradedQuestions: graded
         };
 
-        // 1. Save to attempts
         const attempts = loadUserAttempts();
         attempts[todayKey] = attemptResult;
         saveUserAttempts(attempts);
 
-        // 2. Update user profile
         const profile = loadUserProfile();
         profile.todayAttempt = attemptResult;
-        profile.streak = (profile.streak || 14) + 1;
-        profile.weeklyPoints = (profile.weeklyPoints || 80) + Math.round(finalScore * 2);
-        profile.allTimePoints = (profile.allTimePoints || 700) + Math.round(finalScore * 2);
+        profile.streak = Object.keys(attempts).length;
+        const earnedPts = Math.round(finalScore * 2);
+        profile.weeklyPoints = (profile.weeklyPoints || 0) + earnedPts;
+        profile.allTimePoints = (profile.allTimePoints || 0) + earnedPts;
         saveUserProfile(profile);
 
-        // 3. Connect to Learning Dashboard if available
         if (window.LEARNING_DASHBOARD && typeof window.LEARNING_DASHBOARD.recordQuizResult === 'function') {
             try {
                 window.LEARNING_DASHBOARD.recordQuizResult({
-                    testName: 'Daily Challenge #' + challenge.challengeNumber + ' (' + todayKey + ')',
+                    testName: 'Daily Challenge (' + todayKey + ')',
                     categoryName: 'Daily Challenge',
                     totalQuestions: total,
                     score: finalScore,
@@ -836,108 +561,59 @@ window.LEADERBOARD_ENGINE = (function() {
                 if (typeof window.LEARNING_DASHBOARD.addStudyTime === 'function') {
                     window.LEARNING_DASHBOARD.addStudyTime(Math.ceil(timeTakenSeconds / 60));
                 }
-            } catch (err) {
-                console.warn('Could not sync daily challenge to learning dashboard:', err);
-            }
+            } catch (err) {}
         }
 
         return attemptResult;
     }
 
-    // Get Leaderboard for a given period and exam filter
+    // Build personal attempt history list (no fabricated competitors)
     function getLeaderboard(period, examFilter) {
-        period = period || 'today';
-        examFilter = examFilter || 'all';
-
         const profile = loadUserProfile();
         const attempts = loadUserAttempts();
-        const todayKey = getTodayKey();
-        const userTodayAttempt = attempts[todayKey] || profile.todayAttempt || {
-            score: 13.5,
-            accuracy: 90.0,
-            timeSeconds: 338,
-            timeFormatted: '5m 38s'
-        };
+        const keys = Object.keys(attempts).sort().reverse();
+        if (keys.length === 0) return [];
 
-        let list = JSON.parse(JSON.stringify(SEEDED_LEADERBOARD));
-
-        // Create user entry
-        const userEntry = {
-            id: 'asp_user_me',
-            name: profile.name || 'Candidate (You)',
-            city: profile.city || 'Lahore, Punjab',
-            targetExam: profile.targetExam || 'CSS & FIA AD',
-            avatar: profile.avatar || 'ME',
-            avatarBg: profile.avatarBg || '#10b981',
-            isUser: true,
-            score: userTodayAttempt ? userTodayAttempt.score : 13.5,
-            total: 15,
-            accuracy: userTodayAttempt ? userTodayAttempt.accuracy : 90.0,
-            timeSeconds: userTodayAttempt ? userTodayAttempt.timeSeconds : 338,
-            timeFormatted: userTodayAttempt ? userTodayAttempt.timeFormatted : '5m 38s',
-            streak: profile.streak || 14,
-            weeklyPoints: profile.weeklyPoints || 88,
-            allTimePoints: profile.allTimePoints || 725,
-            badges: ['⭐ Active Aspirant', '🔥 ' + (profile.streak || 14) + '-Day Streak']
-        };
-
-        // Add user entry to competitors
-        list.push(userEntry);
-
-        // Filter by target exam if not 'all'
-        if (examFilter !== 'all') {
-            list = list.filter(item => {
-                if (item.isUser) return true;
-                const exam = item.targetExam.toLowerCase();
-                if (examFilter === 'css') return exam.includes('css');
-                if (examFilter === 'fia') return exam.includes('fia') || exam.includes('customs');
-                if (examFilter === 'pms') return exam.includes('pms') || exam.includes('cce');
-                return true;
-            });
-        }
-
-        // Sort based on period
-        if (period === 'today') {
-            // Sort by score descending, then by timeSeconds ascending
-            list.sort((a, b) => {
-                if (b.score !== a.score) return b.score - a.score;
-                return a.timeSeconds - b.timeSeconds;
-            });
-        } else if (period === 'weekly') {
-            list.sort((a, b) => b.weeklyPoints - a.weeklyPoints);
-        } else if (period === 'alltime') {
-            list.sort((a, b) => b.allTimePoints - a.allTimePoints);
-        }
-
-        // Assign ranks and medals
-        list.forEach((item, idx) => {
-            item.rank = idx + 1;
-            if (item.rank === 1) item.medal = '🥇 1st Place (Gold)';
-            else if (item.rank === 2) item.medal = '🥈 2nd Place (Silver)';
-            else if (item.rank === 3) item.medal = '🥉 3rd Place (Bronze)';
-            else if (item.rank <= 10) item.medal = 'Top 10 Merit';
-            else item.medal = null;
+        const list = keys.map((dateKey, idx) => {
+            const att = attempts[dateKey];
+            return {
+                id: 'attempt_' + dateKey,
+                name: (profile.name || 'Candidate (You)') + ' (' + dateKey + ')',
+                city: profile.city || 'Local Device',
+                targetExam: profile.targetExam || 'CSS / PMS / FPSC',
+                avatar: profile.avatar || 'ME',
+                avatarBg: profile.avatarBg || '#10b981',
+                isUser: idx === 0,
+                score: att.score,
+                total: att.total || 15,
+                accuracy: att.accuracy,
+                timeSeconds: att.timeSeconds || 0,
+                timeFormatted: att.timeFormatted || '—',
+                streak: profile.streak || keys.length,
+                weeklyPoints: Math.round(att.score * 2),
+                allTimePoints: profile.allTimePoints || Math.round(att.score * 2),
+                badges: [att.accuracy >= 70 ? 'Strong Score (≥70%)' : 'Completed']
+            };
         });
 
+        list.sort((a, b) => (b.score !== a.score ? b.score - a.score : a.timeSeconds - b.timeSeconds));
+        list.forEach((item, idx) => {
+            item.rank = idx + 1;
+            item.medal = idx === 0 ? 'Personal Best' : null;
+        });
         return list;
     }
 
-    // Get user standing
     function getUserStanding(period) {
         const list = getLeaderboard(period || 'today', 'all');
-        const userIndex = list.findIndex(item => item.isUser);
-        const rank = userIndex !== -1 ? userIndex + 1 : 12;
-        const totalAspirants = 1420 + list.length;
-        const percentile = +((1 - (rank / totalAspirants)) * 100).toFixed(1);
         const profile = loadUserProfile();
-
         return {
-            rank: rank,
-            totalCompetitors: totalAspirants,
-            percentile: percentile,
-            rankShift: profile.rankShift || '+3',
-            weeklyImprovement: profile.weeklyImprovementPct || '+8.4%',
-            streak: profile.streak || 14
+            rank: list.length > 0 ? 1 : '—',
+            totalCompetitors: list.length,
+            percentile: list.length > 0 ? list[0].accuracy : 0,
+            rankShift: list.length > 0 ? (list.length + ' Attempt' + (list.length === 1 ? '' : 's')) : '0 Attempts',
+            weeklyImprovement: list.length > 0 ? (list[0].score + '/15 Best') : 'Take Quiz',
+            streak: profile.streak || 0
         };
     }
 

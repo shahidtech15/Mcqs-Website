@@ -1,10 +1,6 @@
-/**
- * CSS Prep Central - Master Mathematics & Quantitative Ability Solved MCQs Bank
- * Extracted from FPSC, PPSC, CSS, PMS, and NTS Past Examinations & Mathematical Handbooks.
- * Total Solved MCQs: 308
- */
-
-const MATH_MCQS_DATA = [
+// Mathematics Solved MCQs Bank (Audited & Deduplicated)
+// Total: 307 MCQs
+window.MATH_MCQS_DATA = [
   {
     "id": 1,
     "question": "12 × 0.012 = ?",
@@ -1913,25 +1909,6 @@ const MATH_MCQS_DATA = [
     "examTags": [
       "FPSC",
       "NTS"
-    ]
-  },
-  {
-    "id": 102,
-    "question": "A man takes 50 minutes to cover a certain distance at a speed of 6 km/hr. If he walks with a speed of 10 km/hr, he covers the same distance in:",
-    "options": {
-      "A": "1 hour",
-      "B": "30 minutes",
-      "C": "20 minutes",
-      "D": "10 minutes"
-    },
-    "answer": "B",
-    "answerText": "30 minutes",
-    "explanation": "Distance = 6 × (50/60) = 5 km. Time = 5 / 10 = 0.5 hr = 30 minutes.",
-    "category": "Mathematics & Quantitative Ability",
-    "subcategory": "Basic Math & IQ",
-    "examTags": [
-      "CSS",
-      "PMS"
     ]
   },
   {
@@ -5939,11 +5916,3 @@ const MATH_MCQS_DATA = [
     "id": 308
   }
 ];
-
-if (typeof window !== 'undefined') {
-  window.MATH_MCQS_DATA = MATH_MCQS_DATA;
-}
-
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = MATH_MCQS_DATA;
-}

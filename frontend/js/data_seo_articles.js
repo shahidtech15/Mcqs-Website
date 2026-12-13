@@ -15,7 +15,7 @@ window.SEO_ARTICLES_DATA = (function() {
             categoryBg: '#d1fae5',
             readingTime: '18 min read',
             publishDate: 'Updated November 2024',
-            author: 'Civil Services Legal Editorial Board',
+            author: 'CSS Prep Central (Independent Study Resource)',
             metaDescription: 'Comprehensive guide to the most important articles of the 1973 Constitution of Pakistan for CSS, PMS, and law exams. Explains Fundamental Rights, Federalism, NFC, CCI, Emergency, and Amendments.',
             excerpt: 'A comprehensive, article-by-article legal and analytical breakdown of the Constitution of Pakistan 1973. Covers Fundamental Rights (Articles 8–28), Provincial Autonomy, Council of Common Interests (Article 153), National Finance Commission (Article 160), Judicial Powers (Articles 175A, 184(3), 199), and major constitutional amendments.',
             tableOfContents: [
@@ -98,7 +98,7 @@ window.SEO_ARTICLES_DATA = (function() {
             categoryBg: '#e0f2fe',
             readingTime: '16 min read',
             publishDate: 'Updated November 2024',
-            author: 'FIA & Federal Law Research Wing',
+            author: 'CSS Prep Central (Independent Study Resource)',
             metaDescription: 'Authoritative analysis of core statutory laws for FIA Assistant Director and Inspector Investigation examinations. Complete breakdown of FIA Act 1974, PECA 2016, and criminal procedure.',
             excerpt: 'An exhaustive, section-by-section breakdown of the primary statutes governing the Federal Investigation Agency (FIA). Detailed examination of the FIA Act 1974 (Sections 3, 5, 5A, 9, 10, and Schedule Offences), Prevention of Electronic Crimes Act (PECA) 2016, National Accountability Ordinance 1999, and Code of Criminal Procedure (CrPC) police powers.',
             tableOfContents: [
@@ -171,7 +171,7 @@ window.SEO_ARTICLES_DATA = (function() {
             categoryBg: '#e0e7ff',
             readingTime: '15 min read',
             publishDate: 'Updated November 2024',
-            author: 'Maritime Strategy & International Relations Wing',
+            author: 'CSS Prep Central (Independent Study Resource)',
             metaDescription: 'In-depth geopolitical and trade analysis of the world\'s most critical maritime chokepoints: Strait of Hormuz, Malacca, Bab-el-Mandeb, Suez Canal, Panama Canal, Bosphorus, and Gibraltar.',
             excerpt: 'An authoritative study of global maritime chokepoints, their geography, legal regimes under UNCLOS 1982, and geopolitical vulnerabilities. Analyzes the Strait of Hormuz, Strait of Malacca, Bab-el-Mandeb, Suez Canal, Panama Canal, Turkish Straits, and Strait of Gibraltar with detailed transit metrics and strategic significance for CSS/PMS.',
             tableOfContents: [
@@ -250,7 +250,7 @@ window.SEO_ARTICLES_DATA = (function() {
             categoryBg: '#f3e8ff',
             readingTime: '20 min read',
             publishDate: 'Updated November 2024',
-            author: 'Diplomatic & Multilateral Affairs Wing',
+            author: 'CSS Prep Central (Independent Study Resource)',
             metaDescription: 'Authoritative reference list of international organizations, secretariats, headquarters cities, founding years, and treaty mandates for CSS, PMS, and competitive exams.',
             excerpt: 'The definitive encyclopedic guide to the world\'s 100 most important international organizations, Bretton Woods bodies, UN specialized agencies, regional alliances, and multilateral banks. Features exact headquarters cities, member counts, founding treaties, and examination questions.',
             tableOfContents: [
@@ -318,7 +318,7 @@ window.SEO_ARTICLES_DATA = (function() {
             categoryBg: '#d1fae5',
             readingTime: '22 min read',
             publishDate: 'Updated November 2024',
-            author: 'Pakistan Affairs & Historical Research Board',
+            author: 'CSS Prep Central (Independent Study Resource)',
             metaDescription: '100 high-yield Pakistan Affairs questions with authentic historical context and deep conceptual rationales. Covers Two-Nation Theory, constitutional milestones, foreign policy, and economy.',
             excerpt: 'A mastercompilation of 100 high-yield, non-generic Pakistan Affairs questions curated from past CSS and PMS papers. Features thorough historical context, constitutional provisions, boundary commissions, and modern strategic milestones with comprehensive rationales.',
             tableOfContents: [
@@ -376,7 +376,7 @@ window.SEO_ARTICLES_DATA = (function() {
             categoryBg: '#fef3c7',
             readingTime: '17 min read',
             publishDate: 'Updated November 2024',
-            author: 'English Linguistics & Lexicography Board',
+            author: 'CSS Prep Central (Independent Study Resource)',
             metaDescription: 'High-frequency advanced vocabulary for FPSC Assistant Director, CSS Precis & Composition, and PMS English exams. Complete with roots, contextual examples, and past paper MCQs.',
             excerpt: 'A curated master-lexicon of high-frequency words that appear consistently in FPSC Assistant Director, Inspector, and CSS English Precis examinations. Features rigorous etymology, Latin/Greek roots, precision nuances, antonyms, synonyms, and formal administrative sentences.',
             tableOfContents: [
@@ -434,7 +434,7 @@ window.SEO_ARTICLES_DATA = (function() {
             categoryBg: '#e0e7ff',
             readingTime: '19 min read',
             publishDate: 'Updated November 2024',
-            author: 'International History & Governance Board',
+            author: 'CSS Prep Central (Independent Study Resource)',
             metaDescription: 'Authoritative historical and analytical account of the United Nations from the League of Nations\' collapse, San Francisco Charter 1945, to modern Security Council reform debates for CSS/PMS.',
             excerpt: 'A comprehensive study of the genesis, institutional mechanics, and historical evolution of the United Nations. Explores the collapse of the League of Nations, the wartime conferences (Atlantic Charter, Dumbarton Oaks, Yalta, San Francisco 1945), Chapter VI and VII powers, Cold War paralysis, peacekeeping evolution, and UNSC reform dynamics.',
             tableOfContents: [
@@ -504,7 +504,7 @@ window.SEO_ARTICLES_DATA = (function() {
             categoryBg: '#d1fae5',
             readingTime: '21 min read',
             publishDate: 'Updated November 2024',
-            author: 'Scientific & Technological Examination Cell',
+            author: 'CSS Prep Central (Independent Study Resource)',
             metaDescription: '200 essential Everyday Science concepts and MCQs for CSS General Science & Ability, FIA, and PMS exams. Covers optics, human physiology, vitamins, greenhouse effect, and scientific units.',
             excerpt: 'A comprehensive, high-yield compendium of core Everyday Science principles tested across CSS General Science & Ability (GSA) and FPSC screening exams. Structured across Optics, Thermodynamics, Human Anatomy, Vitamins, Atmospheric Layers, Scientific Instruments, and SI Units.',
             tableOfContents: [
@@ -571,7 +571,7 @@ window.SEO_ARTICLES_DATA = (function() {
             categoryBg: '#e0e7ff',
             readingTime: '18 min read',
             publishDate: 'Updated November 2024',
-            author: 'Geographical Sciences & Cartography Board',
+            author: 'CSS Prep Central (Independent Study Resource)',
             metaDescription: 'Comprehensive geographical reference guide for CSS General Knowledge and PMS examinations. Covers mountain systems, rivers, deserts, plateaus, straits, and Pakistan\'s physical geography.',
             excerpt: 'An encyclopedic geographical compendium designed for civil services aspirants. Covers global plate tectonics, major world mountain ranges, international river systems, world deserts, oceanic trenches, and Pakistan\'s physical geography, mountain passes, and transboundary river basins.',
             tableOfContents: [

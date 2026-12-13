@@ -1,12 +1,26 @@
 # robots.txt for CSS Prep Central (https://www.cssprepcentral.com)
 
+# Allow Google advertising and search crawlers on public content
 User-agent: Mediapartners-Google
 Allow: /
+Disallow: /admin.html
+Disallow: /js/admin.js
+
+User-agent: Google-Display-Ads-Bot
+Allow: /
+Disallow: /admin.html
+Disallow: /js/admin.js
+
+User-agent: Googlebot
+Allow: /
+Disallow: /admin.html
+Disallow: /js/admin.js
 
 User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /js/admin.js
+Disallow: /404.html
 
-# XML Sitemap declaration
+# Canonical XML Sitemap
 Sitemap: https://www.cssprepcentral.com/sitemap.xml

@@ -1,10 +1,59 @@
 const express = require('express');
+const mongoose = require('mongoose');
 const router = express.Router();
 const Category = require('../models/Category');
 const Question = require('../models/Question');
-const verifyToken = require('../middleware/auth');
+const QuizAttempt = require('../models/QuizAttempt');
+const { verifyToken, verifyAdmin } = require('../middleware/auth');
 
-// Get all categories with question counts and subcategory stats (Optimized aggregation: eliminates N+1 queries)
+function escapeRegex(str) {
+    return String(str || '').replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
+}
+
+function sanitizeText(str, maxLen = 1000) {
+    if (typeof str !== 'string') return '';
+    return str
+        .trim()
+        .slice(0, maxLen)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+// Lightweight per-IP rate limiter for public write endpoints (comments, contact, error reports)
+const publicWriteBuckets = new Map();
+function publicWriteRateLimiter(maxPerWindow = 20, windowMs = 15 * 60 * 1000) {
+    return (req, res, next) => {
+        const ip = req.ip || req.headers['x-forwarded-for'] || 'unknown';
+        const key = `${ip}:${req.path}`;
+        const now = Date.now();
+        const rec = publicWriteBuckets.get(key) || { count: 0, resetAt: now + windowMs };
+        if (now > rec.resetAt) {
+            rec.count = 0;
+            rec.resetAt = now + windowMs;
+        }
+        rec.count += 1;
+        publicWriteBuckets.set(key, rec);
+        if (rec.count > maxPerWindow) {
+            return res.status(429).json({ message: 'Too many requests. Please try again later.' });
+        }
+        next();
+    };
+}
+
+// Empty-by-default runtime stores (populated strictly by authenticated admin actions or genuine user submissions; never seeded with fabricated stats)
+let adminJobsStore = [];
+let adminNotesStore = [];
+let adminReportedErrorsStore = [];
+let adminContactMessagesStore = [];
+
+// =========================================================================
+// PUBLIC READ ROUTES (Categories, Questions, Stats)
+// =========================================================================
+
+// Get all categories with question counts and subcategory stats
 router.get('/categories/with-counts', async (req, res) => {
     try {
         const [categories, stats] = await Promise.all([
@@ -12,19 +61,19 @@ router.get('/categories/with-counts', async (req, res) => {
             Question.aggregate([
                 {
                     $group: {
-                        _id: "$category",
+                        _id: '$category',
                         questionCount: { $sum: 1 },
                         subcategories: {
                             $addToSet: {
                                 $cond: [
                                     {
                                         $and: [
-                                            { $ne: ["$subCategory", null] },
-                                            { $ne: ["$subCategory", ""] }
+                                            { $ne: ['$subCategory', null] },
+                                            { $ne: ['$subCategory', ''] }
                                         ]
                                     },
-                                    "$subCategory",
-                                    "$$REMOVE"
+                                    '$subCategory',
+                                    '$$REMOVE'
                                 ]
                             }
                         }
@@ -35,9 +84,7 @@ router.get('/categories/with-counts', async (req, res) => {
 
         const statsMap = new Map();
         stats.forEach(s => {
-            if (s._id) {
-                statsMap.set(s._id.toString(), s);
-            }
+            if (s._id) statsMap.set(s._id.toString(), s);
         });
 
         const categoriesWithStats = categories.map(cat => {
@@ -53,30 +100,32 @@ router.get('/categories/with-counts', async (req, res) => {
 
         res.json(categoriesWithStats);
     } catch (err) {
-        res.status(500).json({ message: err.message });
+        console.error('Error fetching categories with counts:', err);
+        res.status(500).json({ message: 'Failed to retrieve categories.' });
     }
 });
 
 // Get subcategories for a specific category ID or Name
 router.get('/categories/:id/subcategories', async (req, res) => {
     try {
-        let catId = req.params.id;
-        // Check if ID is not a valid ObjectId, try finding by name
-        const mongoose = require('mongoose');
+        let catId = String(req.params.id || '').trim();
         if (!mongoose.Types.ObjectId.isValid(catId)) {
-            const foundCat = await Category.findOne({ name: new RegExp('^' + String(catId).replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&') + '$', 'i') });
+            const foundCat = await Category.findOne({
+                name: new RegExp('^' + escapeRegex(catId) + '$', 'i')
+            });
             if (foundCat) catId = foundCat._id;
             else return res.json([]);
         }
-        
-        const subcategories = await Question.distinct('subCategory', { 
-            category: catId, 
-            subCategory: { $ne: '', $exists: true } 
+
+        const subcategories = await Question.distinct('subCategory', {
+            category: catId,
+            subCategory: { $ne: '', $exists: true }
         });
-        
+
         res.json(subcategories);
     } catch (err) {
-        res.status(500).json({ message: err.message });
+        console.error('Error fetching subcategories:', err);
+        res.status(500).json({ message: 'Failed to retrieve subcategories.' });
     }
 });
 
@@ -86,48 +135,40 @@ router.get('/categories', async (req, res) => {
         const categories = await Category.find().sort({ name: 1 });
         res.json(categories);
     } catch (err) {
-        res.status(500).json({ message: err.message });
-    }
-});
-
-// Create a category (Admin only)
-router.post('/categories', verifyToken, async (req, res) => {
-    const category = new Category({
-        name: req.body.name,
-        description: req.body.description
-    });
-    try {
-        const newCategory = await category.save();
-        res.status(201).json(newCategory);
-    } catch (err) {
-        res.status(400).json({ message: err.message });
+        console.error('Error fetching categories:', err);
+        res.status(500).json({ message: 'Failed to retrieve categories.' });
     }
 });
 
 // Get all questions (with optional filters and pagination)
 router.get('/questions', async (req, res) => {
     try {
-        let query = {};
-        if (req.query.category) {
-            const mongoose = require('mongoose');
+        const query = {};
+        if (req.query.category && typeof req.query.category === 'string') {
             if (mongoose.Types.ObjectId.isValid(req.query.category)) {
                 query.category = req.query.category;
             } else {
-                // Find category by name
-                const catObj = await Category.findOne({ name: new RegExp('^' + String(req.query.category).replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&') + '$', 'i') });
+                const catObj = await Category.findOne({
+                    name: new RegExp('^' + escapeRegex(req.query.category.trim()) + '$', 'i')
+                });
                 if (catObj) {
                     query.category = catObj._id;
+                } else {
+                    return res.json({ questions: [], currentPage: 1, totalPages: 0, totalQuestions: 0 });
                 }
             }
         }
-        if (req.query.difficulty) {
-            query.difficulty = req.query.difficulty;
+        if (req.query.difficulty && typeof req.query.difficulty === 'string') {
+            const allowedDiffs = ['Easy', 'Medium', 'Hard'];
+            if (allowedDiffs.includes(req.query.difficulty)) {
+                query.difficulty = req.query.difficulty;
+            }
         }
-        if (req.query.subCategory) {
-            query.subCategory = { $regex: new RegExp('^' + req.query.subCategory.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&') + '$', 'i') };
+        if (req.query.subCategory && typeof req.query.subCategory === 'string') {
+            query.subCategory = { $regex: new RegExp('^' + escapeRegex(req.query.subCategory.trim()) + '$', 'i') };
         }
-        if (req.query.search && req.query.search.trim()) {
-            const safeSearch = req.query.search.trim().replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
+        if (req.query.search && typeof req.query.search === 'string' && req.query.search.trim()) {
+            const safeSearch = escapeRegex(req.query.search.trim().slice(0, 120));
             const searchRegex = new RegExp(safeSearch, 'i');
             query.$or = [
                 { questionText: searchRegex },
@@ -139,10 +180,8 @@ router.get('/questions', async (req, res) => {
             ];
         }
 
-        console.log("FINAL QUERY:", query);
-
-        const page = parseInt(req.query.page) || 1;
-        const limit = Math.min(200, Math.max(1, parseInt(req.query.limit) || 10));
+        const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+        const limit = Math.min(200, Math.max(1, parseInt(req.query.limit, 10) || 10));
         const skip = (page - 1) * limit;
 
         const totalQuestions = await Question.countDocuments(query);
@@ -160,110 +199,63 @@ router.get('/questions', async (req, res) => {
             totalQuestions
         });
     } catch (err) {
-        res.status(500).json({ message: err.message });
+        console.error('Error fetching questions:', err);
+        res.status(500).json({ message: 'Failed to retrieve questions.' });
     }
 });
 
 // Get a single question
 router.get('/questions/:id', async (req, res) => {
     try {
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+            return res.status(400).json({ message: 'Invalid question ID.' });
+        }
         const question = await Question.findById(req.params.id).populate('category', 'name');
-        if (!question) return res.status(404).json({ message: 'Question not found' });
+        if (!question) return res.status(404).json({ message: 'Question not found.' });
         res.json(question);
     } catch (err) {
-        res.status(500).json({ message: err.message });
+        console.error('Error fetching question:', err);
+        res.status(500).json({ message: 'Failed to retrieve question.' });
     }
 });
 
-// Create a question (Admin only)
-router.post('/questions', verifyToken, async (req, res) => {
-    const question = new Question({
-        questionText: req.body.questionText,
-        options: req.body.options,
-        correctAnswer: req.body.correctAnswer,
-        explanation: req.body.explanation,
-        category: req.body.category,
-        subCategory: req.body.subCategory || '',
-        difficulty: req.body.difficulty
-    });
-    try {
-        const newQuestion = await question.save();
-        res.status(201).json(newQuestion);
-    } catch (err) {
-        res.status(400).json({ message: err.message });
-    }
-});
-
-// Delete a question (Admin only)
-router.delete('/questions/:id', verifyToken, async (req, res) => {
-    try {
-        const question = await Question.findById(req.params.id);
-        if (!question) return res.status(404).json({ message: 'Question not found' });
-        await question.deleteOne();
-        res.json({ message: 'Question deleted' });
-    } catch (err) {
-        res.status(500).json({ message: err.message });
-    }
-});
-
-// Delete a category (Admin only)
-router.delete('/categories/:id', verifyToken, async (req, res) => {
-    try {
-        const category = await Category.findById(req.params.id);
-        if (!category) return res.status(404).json({ message: 'Category not found' });
-        await category.deleteOne();
-        // Also delete all questions in this category
-        await Question.deleteMany({ category: req.params.id });
-        res.json({ message: 'Category and its questions deleted' });
-    } catch (err) {
-        res.status(500).json({ message: err.message });
-    }
-});
-
-// Dashboard stats
+// Public aggregate stats (real DB document counts only)
 router.get('/stats', async (req, res) => {
     try {
-        const categoriesCount = await Category.countDocuments();
-        const questionsCount = await Question.countDocuments();
+        const [categoriesCount, questionsCount] = await Promise.all([
+            Category.countDocuments(),
+            Question.countDocuments()
+        ]);
         res.json({ categories: categoriesCount, questions: questionsCount });
     } catch (err) {
-        res.status(500).json({ message: err.message });
+        console.error('Error fetching stats:', err);
+        res.status(500).json({ message: 'Failed to retrieve statistics.' });
     }
 });
 
-// Utility: Sanitize text and escape HTML characters to prevent XSS attacks
-function sanitizeCommentText(str) {
-    if (typeof str !== 'string') return '';
-    return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-}
+// =========================================================================
+// PUBLIC INTERACTIVE ROUTES (Comments, Contact, Error Reporting, Quiz)
+// =========================================================================
 
-// Add a comment to a question (Sanitized & Validated)
-router.post('/questions/:id/comments', async (req, res) => {
+// Add a comment to a question (Rate-limited, Sanitized & Validated)
+router.post('/questions/:id/comments', publicWriteRateLimiter(15), async (req, res) => {
     try {
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+            return res.status(400).json({ message: 'Invalid question ID.' });
+        }
         const question = await Question.findById(req.params.id);
-        if (!question) return res.status(404).json({ message: 'Question not found' });
+        if (!question) return res.status(404).json({ message: 'Question not found.' });
 
         if (!req.body || typeof req.body.text !== 'string') {
             return res.status(400).json({ message: 'Comment text is required and must be a string.' });
         }
 
         const rawText = req.body.text.trim();
-        if (rawText.length < 2) {
-            return res.status(400).json({ message: 'Comment must be at least 2 characters long.' });
-        }
-        if (rawText.length > 500) {
-            return res.status(400).json({ message: 'Comment cannot exceed 500 characters.' });
+        if (rawText.length < 2 || rawText.length > 500) {
+            return res.status(400).json({ message: 'Comment must be between 2 and 500 characters.' });
         }
 
-        // Sanitize text against HTML/script injection
-        const cleanText = sanitizeCommentText(rawText);
-
-        // Limit maximum comments per question to prevent database spam
+        const cleanText = sanitizeText(rawText, 500);
         if (!question.comments) question.comments = [];
         if (question.comments.length >= 100) {
             return res.status(400).json({ message: 'Maximum comment limit reached for this question.' });
@@ -273,98 +265,175 @@ router.post('/questions/:id/comments', async (req, res) => {
         await question.save();
         res.status(201).json(question.comments);
     } catch (err) {
-        res.status(500).json({ message: err.message });
+        console.error('Error saving comment:', err);
+        res.status(500).json({ message: 'Failed to save comment.' });
     }
 });
 
-// --- QUIZ SYSTEM ROUTES ---
+// Public Contact Form Submission (Rate-limited & Sanitized)
+router.post('/contact', publicWriteRateLimiter(10), (req, res) => {
+    const { name, email, category, subject, message } = req.body || {};
+    const cleanName = sanitizeText(name, 120);
+    const cleanEmail = String(email || '').trim().slice(0, 160);
+    const cleanCategory = sanitizeText(category || 'General', 80);
+    const cleanSubject = sanitizeText(subject, 200);
+    const cleanMessage = sanitizeText(message, 2500);
 
-const QuizAttempt = require('../models/QuizAttempt');
+    if (!cleanName || cleanName.length < 2) {
+        return res.status(400).json({ message: 'Please provide your full name (at least 2 characters).' });
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+        return res.status(400).json({ message: 'Please provide a valid email address.' });
+    }
+    if (!cleanSubject || cleanSubject.length < 3) {
+        return res.status(400).json({ message: 'Please provide a brief subject.' });
+    }
+    if (!cleanMessage || cleanMessage.length < 10) {
+        return res.status(400).json({ message: 'Please provide message details (at least 10 characters).' });
+    }
 
-// Generate Quiz Questions (omitting exact correct answers to prevent cheating)
+    const entry = {
+        id: 'msg_' + Date.now(),
+        name: cleanName,
+        email: cleanEmail,
+        category: cleanCategory,
+        subject: cleanSubject,
+        message: cleanMessage,
+        receivedAt: new Date().toISOString(),
+        status: 'Received'
+    };
+
+    adminContactMessagesStore.unshift(entry);
+    if (adminContactMessagesStore.length > 500) adminContactMessagesStore.length = 500;
+
+    if (cleanCategory.toLowerCase().includes('error')) {
+        adminReportedErrorsStore.unshift({
+            id: 'rep_' + Date.now(),
+            questionId: 'contact-form',
+            questionText: cleanSubject,
+            reportedBy: cleanEmail,
+            reportType: 'User Correction Report',
+            userComment: cleanMessage,
+            status: 'Pending',
+            reportedDate: new Date().toISOString().split('T')[0]
+        });
+        if (adminReportedErrorsStore.length > 500) adminReportedErrorsStore.length = 500;
+    }
+
+    res.status(201).json({
+        message: 'Your inquiry has been received and logged for review.',
+        referenceId: entry.id
+    });
+});
+
+// Public Question Error Report Endpoint (Rate-limited & Sanitized)
+router.post('/report-error', publicWriteRateLimiter(15), (req, res) => {
+    const { questionId, questionText, reportType, userComment, reportedBy } = req.body || {};
+    const cleanComment = sanitizeText(userComment, 1000);
+    if (!cleanComment || cleanComment.length < 5) {
+        return res.status(400).json({ message: 'Please describe the error (at least 5 characters).' });
+    }
+
+    const report = {
+        id: 'rep_' + Date.now(),
+        questionId: sanitizeText(String(questionId || 'unknown'), 80),
+        questionText: sanitizeText(String(questionText || ''), 400),
+        reportedBy: sanitizeText(String(reportedBy || 'Anonymous'), 160),
+        reportType: sanitizeText(String(reportType || 'Answer Key / Factual Correction'), 80),
+        userComment: cleanComment,
+        status: 'Pending',
+        reportedDate: new Date().toISOString().split('T')[0]
+    };
+
+    adminReportedErrorsStore.unshift(report);
+    if (adminReportedErrorsStore.length > 500) adminReportedErrorsStore.length = 500;
+
+    res.status(201).json({
+        message: 'Correction report submitted for editorial review.',
+        reportId: report.id
+    });
+});
+
+// Generate Quiz Questions (omits correct answers to prevent client-side cheating)
 router.get('/quiz/generate', async (req, res) => {
     try {
-        let query = {};
+        const query = {};
 
-        // Match specific category or subcategory
-        if (req.query.categoryId) {
-            const mongoose = require('mongoose');
+        if (req.query.categoryId && typeof req.query.categoryId === 'string') {
+            if (!mongoose.Types.ObjectId.isValid(req.query.categoryId)) {
+                return res.status(400).json({ message: 'Invalid categoryId.' });
+            }
             query.category = new mongoose.Types.ObjectId(req.query.categoryId);
         }
-        if (req.query.subCategory) {
-            query.subCategory = req.query.subCategory;
+        if (req.query.subCategory && typeof req.query.subCategory === 'string') {
+            query.subCategory = req.query.subCategory.trim();
         }
-
-        // Handle Difficulty (Easy, Medium, Hard, or Mixed i.e., no filter)
         if (req.query.difficulty && req.query.difficulty !== 'Mixed') {
-            query.difficulty = req.query.difficulty;
+            const allowedDiffs = ['Easy', 'Medium', 'Hard'];
+            if (allowedDiffs.includes(req.query.difficulty)) {
+                query.difficulty = req.query.difficulty;
+            }
         }
 
-        const limit = Math.min(200, Math.max(1, parseInt(req.query.limit) || 10));
+        const limit = Math.min(200, Math.max(1, parseInt(req.query.limit, 10) || 10));
 
-        // Fetch randomly using MongoDB aggregation pipeline
         const questions = await Question.aggregate([
             { $match: query },
-            { $sample: { size: limit } } // This pulls randomly
+            { $sample: { size: limit } }
         ]);
 
         if (!questions || questions.length === 0) {
             return res.status(404).json({ message: 'No questions found for the selected criteria.' });
         }
 
-        // Populate category manually since we used aggregate
         await Category.populate(questions, { path: 'category', select: 'name' });
 
-        // Strip correct answers to prevent cheating and randomize options
-        const sanitizedQuestions = questions.map(q => {
-            return {
-                _id: q._id,
-                questionText: q.questionText,
-                options: q.options, // We could randomize the A,B,C,D object keys natively, but keeping standard layout is easier for frontend
-                category: q.category,
-                subCategory: q.subCategory,
-                difficulty: q.difficulty
-                // explicitly omitting correctAnswer and explanation
-            };
-        });
+        const sanitizedQuestions = questions.map(q => ({
+            _id: q._id,
+            questionText: q.questionText,
+            options: q.options,
+            category: q.category,
+            subCategory: q.subCategory,
+            difficulty: q.difficulty
+        }));
 
         res.json(sanitizedQuestions);
-
     } catch (err) {
         console.error('Error generating quiz:', err);
-        res.status(500).json({ message: err.message });
+        res.status(500).json({ message: 'Failed to generate quiz.' });
     }
 });
 
 // Submit Quiz and Grade
-router.post('/quiz/submit', async (req, res) => {
+router.post('/quiz/submit', publicWriteRateLimiter(30), async (req, res) => {
     try {
-        const { categoryName, subCategory, answers, timeTaken, negativeMarking = 0 } = req.body;
+        const { categoryName, subCategory, answers, timeTaken, negativeMarking = 0 } = req.body || {};
 
-        if (!answers || !Array.isArray(answers)) {
-            return res.status(400).json({ message: 'Invalid submission format.' });
+        if (!answers || !Array.isArray(answers) || answers.length === 0 || answers.length > 250) {
+            return res.status(400).json({ message: 'Invalid submission format (1 to 250 answers required).' });
         }
 
-        const negMarkVal = Math.max(0, parseFloat(negativeMarking) || 0);
+        const negMarkVal = Math.min(1, Math.max(0, parseFloat(negativeMarking) || 0));
         let correctCount = 0;
         let wrongCount = 0;
         let unattemptedCount = 0;
-        let gradedResults = [];
+        const gradedResults = [];
 
-        // Grade each question
-        for (let ans of answers) {
-            const question = await Question.findById(ans.questionId);
+        const validIds = answers
+            .map(a => a && a.questionId)
+            .filter(id => mongoose.Types.ObjectId.isValid(id));
+        const dbQuestions = await Question.find({ _id: { $in: validIds } }).lean();
+        const qMap = new Map(dbQuestions.map(q => [q._id.toString(), q]));
+
+        for (const ans of answers) {
+            const question = ans && ans.questionId ? qMap.get(String(ans.questionId)) : null;
             if (question) {
                 const isAttempted = ans.selectedAnswer !== null && ans.selectedAnswer !== undefined && ans.selectedAnswer !== '' && ans.selectedAnswer !== 'None';
                 const isCorrect = isAttempted && question.correctAnswer === ans.selectedAnswer;
 
-                if (isCorrect) {
-                    correctCount++;
-                } else if (isAttempted) {
-                    wrongCount++;
-                } else {
-                    unattemptedCount++;
-                }
+                if (isCorrect) correctCount++;
+                else if (isAttempted) wrongCount++;
+                else unattemptedCount++;
 
                 gradedResults.push({
                     questionId: question._id,
@@ -372,37 +441,35 @@ router.post('/quiz/submit', async (req, res) => {
                     options: question.options,
                     selectedAnswer: ans.selectedAnswer || null,
                     correctAnswer: question.correctAnswer,
-                    isCorrect: isCorrect,
-                    isAttempted: isAttempted,
+                    isCorrect,
+                    isAttempted,
                     explanation: question.explanation
                 });
             }
         }
 
-        const totalQuestions = answers.length;
+        const totalQuestions = gradedResults.length || answers.length;
         const penaltyDeducted = +(wrongCount * negMarkVal).toFixed(2);
         const rawScore = +(correctCount - penaltyDeducted).toFixed(2);
         const finalScore = Math.max(0, rawScore);
         const percentage = totalQuestions > 0 ? +((finalScore / totalQuestions) * 100).toFixed(2) : 0;
 
-        // Save Attempt to DB
         const quizAttempt = new QuizAttempt({
-            categoryName: categoryName || 'Mixed',
-            subCategory: subCategory || 'All',
+            categoryName: sanitizeText(String(categoryName || 'Mixed'), 120),
+            subCategory: sanitizeText(String(subCategory || 'All'), 120),
             score: finalScore,
-            totalQuestions: totalQuestions,
-            percentage: percentage,
-            timeTaken: timeTaken || 0,
+            totalQuestions,
+            percentage,
+            timeTaken: Math.max(0, parseInt(timeTaken, 10) || 0),
             negativeMarking: negMarkVal,
-            penaltyDeducted: penaltyDeducted,
-            correctCount: correctCount,
-            wrongCount: wrongCount,
-            unattemptedCount: unattemptedCount
+            penaltyDeducted,
+            correctCount,
+            wrongCount,
+            unattemptedCount
         });
 
         await quizAttempt.save();
 
-        // Send back final grading and detailed answers
         res.status(200).json({
             score: finalScore,
             rawScore,
@@ -413,316 +480,246 @@ router.post('/quiz/submit', async (req, res) => {
             penaltyDeducted,
             totalQuestions,
             percentage,
-            timeTaken,
+            timeTaken: quizAttempt.timeTaken,
             gradedResults,
             attemptId: quizAttempt._id
         });
-
     } catch (err) {
-        res.status(500).json({ message: err.message });
+        console.error('Error submitting quiz:', err);
+        res.status(500).json({ message: 'Failed to grade quiz submission.' });
     }
 });
 
-// Get Recent Quiz Attempts for Admin (Admin only)
-router.get('/quiz/attempts', verifyToken, async (req, res) => {
+// =========================================================================
+// PROTECTED ADMINISTRATOR ROUTES (Require valid Admin JWT via verifyAdmin)
+// =========================================================================
+
+// Create a category (Admin only)
+router.post('/categories', verifyAdmin, async (req, res) => {
+    const name = sanitizeText(req.body && req.body.name, 120);
+    const description = sanitizeText(req.body && req.body.description, 500);
+    if (!name) return res.status(400).json({ message: 'Category name is required.' });
     try {
-        const attempts = await QuizAttempt.find().sort({ date: -1 }).limit(50);
-        res.json(attempts);
+        const category = new Category({ name, description });
+        const newCategory = await category.save();
+        res.status(201).json(newCategory);
     } catch (err) {
-        res.status(500).json({ message: err.message });
+        res.status(400).json({ message: 'Unable to create category.' });
     }
 });
 
-
-// =========================================================================
-// ENHANCED ADMIN MODULES (Bulk Upload, Job Ads, Notes, Error Reports, Pageviews)
-// =========================================================================
-
-// In-memory stores with realistic civil services seed data
-let adminJobsStore = [
-    {
-        id: 'job_1',
-        title: 'Assistant Director (Investigation) BS-17',
-        department: 'Federal Investigation Agency (FIA)',
-        advtNo: 'FPSC Consolidated Advt No. 10/2024',
-        vacancies: 45,
-        qualification: 'Second Class or Grade C Master’s degree or 16 years education in any discipline',
-        ageLimit: '22-28 years + 5 years general relaxation',
-        deadline: '2024-12-16',
-        status: 'Active',
-        pdfUrl: 'resources/fia_ad_syllabus.pdf',
-        applyUrl: 'https://www.fpsc.gov.pk'
-    },
-    {
-        id: 'job_2',
-        title: 'Inspector Investigation (BS-16)',
-        department: 'Federal Investigation Agency (FIA)',
-        advtNo: 'FPSC Advt No. 10/2024',
-        vacancies: 112,
-        qualification: 'Bachelor’s degree (14 years education) with minimum 2nd Division',
-        ageLimit: '20-28 years + 5 years relaxation',
-        deadline: '2024-12-16',
-        status: 'Active',
-        pdfUrl: 'resources/fia_inspector_syllabus.pdf',
-        applyUrl: 'https://www.fpsc.gov.pk'
-    },
-    {
-        id: 'job_3',
-        title: 'Provincial Management Service (PMS) Officer (BS-17)',
-        department: 'Punjab Public Service Commission (PPSC)',
-        advtNo: 'PPSC Advt No. 34/2024',
-        vacancies: 68,
-        qualification: 'Graduation (14 years education) in any subject from an HEC recognized university',
-        ageLimit: '21-30 years',
-        deadline: '2024-12-30',
-        status: 'Active',
-        pdfUrl: 'resources/pms_punjab_syllabus.pdf',
-        applyUrl: 'https://www.ppsc.gop.pk'
-    },
-    {
-        id: 'job_4',
-        title: 'Assistant Director (BS-17)',
-        department: 'National Accountability Bureau (NAB)',
-        advtNo: 'NAB HQ Recruitment 2024/02',
-        vacancies: 28,
-        qualification: 'Master’s degree or 16-year education in Law, Criminology, Finance, or Computer Science',
-        ageLimit: '22-30 years',
-        deadline: '2024-11-25',
-        status: 'Expiring Soon',
-        pdfUrl: 'resources/nab_ad_syllabus.pdf',
-        applyUrl: 'https://nab.gov.pk'
-    }
-];
-
-let adminNotesStore = [
-    {
-        id: 'note_1',
-        title: 'Complete Constitution of Pakistan 1973 (Articles 1-280 Compendium)',
-        exam: 'CSS, PMS, Law',
-        fileType: 'PDF Document',
-        fileSize: '4.8 MB',
-        downloads: 1420,
-        uploadedAt: '2024-11-01',
-        url: 'resources/constitution_1973_compendium.pdf',
-        description: 'Annotated full text with landmark case laws for Paper-I & Paper-II.'
-    },
-    {
-        id: 'note_2',
-        title: 'Federal Investigation Agency Act 1974 & PECA 2016 Study Guide',
-        exam: 'FIA Assistant Director & Inspector',
-        fileType: 'PDF Document',
-        fileSize: '2.4 MB',
-        downloads: 2890,
-        uploadedAt: '2024-11-05',
-        url: 'resources/fia_act_guide.pdf',
-        description: 'Complete statutory provisions, schedule of offences, and previous past paper solutions.'
-    },
-    {
-        id: 'note_3',
-        title: 'Economic Survey of Pakistan 2023-24 Summary & Key Statistical Tables',
-        exam: 'CSS, PMS, Current Affairs',
-        fileType: 'PDF Document',
-        fileSize: '6.2 MB',
-        downloads: 3650,
-        uploadedAt: '2024-10-20',
-        url: 'resources/economic_survey_summary.pdf',
-        description: 'Official sector-wise GDP, debt, trade deficit, inflation, and fiscal deficit analysis.'
-    },
-    {
-        id: 'note_4',
-        title: 'Everyday Science: Physics, Chemistry & Biology 500 Concept Capsule',
-        exam: 'CSS General Science & Ability, FIA, PMS',
-        fileType: 'PDF Document',
-        fileSize: '3.1 MB',
-        downloads: 1980,
-        uploadedAt: '2024-11-08',
-        url: 'resources/everyday_science_capsule.pdf',
-        description: 'High-yield revision capsule covering optics, atmospheric physics, vitamins, and human anatomy.'
-    }
-];
-
-let adminReportedErrorsStore = [
-    {
-        id: 'rep_1',
-        questionId: 'q_fia_14',
-        questionText: 'Under Section 5A of the FIA Act 1974, which rank of officers may carry arms?',
-        reportedBy: 'candidate_bilal@gmail.com',
-        reportType: 'Incorrect Answer Key',
-        userComment: 'The system marked Option B (Inspector) as correct, but the statute Section 5A explicitly allows Sub-Inspectors and above.',
-        status: 'Pending',
-        reportedDate: '2024-11-14'
-    },
-    {
-        id: 'rep_2',
-        questionId: 'q_pak_affairs_89',
-        questionText: 'In which year was the Indus Waters Treaty brokered by the World Bank?',
-        reportedBy: 'ahmed_css2025@yahoo.com',
-        reportType: 'Typo in Explanation',
-        userComment: 'Explanation mentions Nehru signed with Ayub Khan in 1961, but the signing date was September 19, 1960.',
-        status: 'Pending',
-        reportedDate: '2024-11-13'
-    },
-    {
-        id: 'rep_3',
-        questionId: 'q_sci_optics_03',
-        questionText: 'Total Internal Reflection occurs when angle of incidence is greater than critical angle.',
-        reportedBy: 'fatima_noor@gmail.com',
-        reportType: 'Clarification Needed',
-        userComment: 'Please specify in the question that light must travel from denser to rarer medium.',
-        status: 'Resolved',
-        reportedDate: '2024-11-10'
-    }
-];
-
-let adminPageviewsStore = [
-    { path: '/index.html', title: 'Home — Portal Landing & Search', pageviews: 18450, uniqueVisitors: 12200, avgTime: '4m 12s', bounceRate: '24.2%' },
-    { path: '/quiz.html', title: 'Take a Quiz — Screening Practice Engine', pageviews: 15600, uniqueVisitors: 9800, avgTime: '12m 45s', bounceRate: '14.8%' },
-    { path: '/fia-sample-papers.html', title: 'FIA Assistant Director 20 Sample Papers', pageviews: 12890, uniqueVisitors: 8400, avgTime: '18m 30s', bounceRate: '11.5%' },
-    { path: '/timeline.html', title: 'Interactive Historical Timeline & One-Liners', pageviews: 11200, uniqueVisitors: 7600, avgTime: '9m 15s', bounceRate: '19.4%' },
-    { path: '/articles.html', title: 'In-Depth Civil Services Study Guides & SEO Articles', pageviews: 9850, uniqueVisitors: 6900, avgTime: '8m 40s', bounceRate: '21.0%' },
-    { path: '/leaderboard.html', title: 'All-Pakistan Leaderboard & Daily Challenge', pageviews: 9420, uniqueVisitors: 6400, avgTime: '7m 10s', bounceRate: '16.5%' },
-    { path: '/dashboard.html', title: 'Personalized Learning Dashboard & Analytics', pageviews: 8900, uniqueVisitors: 5800, avgTime: '6m 20s', bounceRate: '18.0%' },
-    { path: '/digital-library.html', title: 'Digital Library & PDF Resources', pageviews: 7800, uniqueVisitors: 5100, avgTime: '5m 50s', bounceRate: '22.8%' },
-    { path: '/world-map.html', title: 'Interactive World Map & Country Profiles', pageviews: 6950, uniqueVisitors: 4700, avgTime: '6m 05s', bounceRate: '25.3%' },
-    { path: '/editorial-explainer.html', title: 'Dawn & Tribune Editorial Explainer', pageviews: 5400, uniqueVisitors: 3600, avgTime: '7m 35s', bounceRate: '20.1%' }
-];
-
-// 1. Update / Edit a Question (Admin only)
-router.put('/questions/:id', verifyToken, async (req, res) => {
+// Delete a category (Admin only)
+router.delete('/categories/:id', verifyAdmin, async (req, res) => {
     try {
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+            return res.status(400).json({ message: 'Invalid category ID.' });
+        }
+        const category = await Category.findById(req.params.id);
+        if (!category) return res.status(404).json({ message: 'Category not found.' });
+        await category.deleteOne();
+        await Question.deleteMany({ category: req.params.id });
+        res.json({ message: 'Category and its questions deleted.' });
+    } catch (err) {
+        res.status(500).json({ message: 'Failed to delete category.' });
+    }
+});
+
+// Create a question (Admin only)
+router.post('/questions', verifyAdmin, async (req, res) => {
+    try {
+        const { questionText, options, correctAnswer, explanation, category, subCategory, difficulty } = req.body || {};
+        if (!questionText || !options || !correctAnswer || !category) {
+            return res.status(400).json({ message: 'questionText, options, correctAnswer, and category are required.' });
+        }
+        const question = new Question({
+            questionText: String(questionText).trim(),
+            options,
+            correctAnswer: String(correctAnswer).trim(),
+            explanation: String(explanation || '').trim(),
+            category,
+            subCategory: String(subCategory || '').trim(),
+            difficulty: ['Easy', 'Medium', 'Hard'].includes(difficulty) ? difficulty : 'Medium'
+        });
+        const newQuestion = await question.save();
+        res.status(201).json(newQuestion);
+    } catch (err) {
+        res.status(400).json({ message: 'Unable to create question.' });
+    }
+});
+
+// Update / Edit a Question (Admin only)
+router.put('/questions/:id', verifyAdmin, async (req, res) => {
+    try {
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+            return res.status(400).json({ message: 'Invalid question ID.' });
+        }
         const question = await Question.findById(req.params.id);
-        if (!question) return res.status(404).json({ message: 'Question not found' });
+        if (!question) return res.status(404).json({ message: 'Question not found.' });
 
-        if (req.body.questionText) question.questionText = req.body.questionText;
+        if (req.body.questionText) question.questionText = String(req.body.questionText).trim();
         if (req.body.options) question.options = req.body.options;
-        if (req.body.correctAnswer) question.correctAnswer = req.body.correctAnswer;
-        if (req.body.explanation !== undefined) question.explanation = req.body.explanation;
+        if (req.body.correctAnswer) question.correctAnswer = String(req.body.correctAnswer).trim();
+        if (req.body.explanation !== undefined) question.explanation = String(req.body.explanation).trim();
         if (req.body.category) question.category = req.body.category;
-        if (req.body.subCategory !== undefined) question.subCategory = req.body.subCategory;
-        if (req.body.difficulty) question.difficulty = req.body.difficulty;
+        if (req.body.subCategory !== undefined) question.subCategory = String(req.body.subCategory).trim();
+        if (req.body.difficulty && ['Easy', 'Medium', 'Hard'].includes(req.body.difficulty)) {
+            question.difficulty = req.body.difficulty;
+        }
 
         const updated = await question.save();
         res.json(updated);
     } catch (err) {
-        res.status(400).json({ message: err.message });
+        res.status(400).json({ message: 'Unable to update question.' });
     }
 });
 
-// 2. Bulk MCQ Upload Endpoint (Admin only)
-router.post('/questions/bulk', verifyToken, async (req, res) => {
+// Delete a question (Admin only)
+router.delete('/questions/:id', verifyAdmin, async (req, res) => {
     try {
-        const { questions } = req.body;
-        if (!Array.isArray(questions) || questions.length === 0) {
-            return res.status(400).json({ message: 'Questions array is required.' });
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+            return res.status(400).json({ message: 'Invalid question ID.' });
+        }
+        const question = await Question.findById(req.params.id);
+        if (!question) return res.status(404).json({ message: 'Question not found.' });
+        await question.deleteOne();
+        res.json({ message: 'Question deleted.' });
+    } catch (err) {
+        res.status(500).json({ message: 'Failed to delete question.' });
+    }
+});
+
+// Bulk MCQ Upload Endpoint (Admin only)
+router.post('/questions/bulk', verifyAdmin, async (req, res) => {
+    try {
+        const { questions } = req.body || {};
+        if (!Array.isArray(questions) || questions.length === 0 || questions.length > 500) {
+            return res.status(400).json({ message: 'Questions array (1 to 500 items) is required.' });
         }
 
         let insertedCount = 0;
-        let errors = [];
+        const errors = [];
 
         for (let i = 0; i < questions.length; i++) {
             const q = questions[i];
-            if (!q.questionText || !q.options || !q.correctAnswer) {
+            if (!q || !q.questionText || !q.options || !q.correctAnswer) {
                 errors.push({ index: i, error: 'Missing mandatory fields (questionText, options, correctAnswer)' });
                 continue;
             }
-
             try {
                 const newQ = new Question({
-                    questionText: q.questionText,
+                    questionText: String(q.questionText).trim(),
                     options: q.options,
-                    correctAnswer: q.correctAnswer,
-                    explanation: q.explanation || 'Verified conceptual standard.',
+                    correctAnswer: String(q.correctAnswer).trim(),
+                    explanation: String(q.explanation || '').trim(),
                     category: q.category || 'General Knowledge',
-                    subCategory: q.subCategory || '',
-                    difficulty: q.difficulty || 'Medium'
+                    subCategory: String(q.subCategory || '').trim(),
+                    difficulty: ['Easy', 'Medium', 'Hard'].includes(q.difficulty) ? q.difficulty : 'Medium'
                 });
                 await newQ.save();
                 insertedCount++;
             } catch (saveErr) {
-                errors.push({ index: i, error: saveErr.message });
+                errors.push({ index: i, error: 'Validation failed' });
             }
         }
 
         res.status(200).json({
-            message: `Successfully processed bulk upload. Inserted ${insertedCount} of ${questions.length} MCQs.`,
+            message: `Processed bulk upload. Inserted ${insertedCount} of ${questions.length} MCQs.`,
             insertedCount,
             totalRequested: questions.length,
             errors
         });
     } catch (err) {
-        res.status(500).json({ message: err.message });
+        res.status(500).json({ message: 'Bulk upload failed.' });
     }
 });
 
-// 3. Job Advertisements Routes
-router.get('/admin/jobs', (req, res) => {
+// Get Recent Quiz Attempts (Admin only)
+router.get('/quiz/attempts', verifyAdmin, async (req, res) => {
+    try {
+        const attempts = await QuizAttempt.find().sort({ date: -1 }).limit(50);
+        res.json(attempts);
+    } catch (err) {
+        res.status(500).json({ message: 'Failed to retrieve quiz attempts.' });
+    }
+});
+
+// Admin Job Advertisements Routes (Admin only)
+router.get('/admin/jobs', verifyAdmin, (req, res) => {
     res.json(adminJobsStore);
 });
 
-router.post('/admin/jobs', verifyToken, (req, res) => {
+router.post('/admin/jobs', verifyAdmin, (req, res) => {
+    const body = req.body || {};
     const newJob = {
         id: 'job_' + Date.now(),
-        title: req.body.title || 'Untitled Post',
-        department: req.body.department || 'Federal Department',
-        advtNo: req.body.advtNo || 'Advt 2024',
-        vacancies: req.body.vacancies || 1,
-        qualification: req.body.qualification || 'Graduation',
-        ageLimit: req.body.ageLimit || '21-28 years',
-        deadline: req.body.deadline || new Date().toISOString().split('T')[0],
-        status: req.body.status || 'Active',
-        pdfUrl: req.body.pdfUrl || '',
-        applyUrl: req.body.applyUrl || ''
+        title: sanitizeText(body.title || 'Untitled Post', 160),
+        department: sanitizeText(body.department || '', 160),
+        advtNo: sanitizeText(body.advtNo || '', 80),
+        vacancies: Math.max(0, parseInt(body.vacancies, 10) || 0),
+        qualification: sanitizeText(body.qualification || '', 300),
+        ageLimit: sanitizeText(body.ageLimit || '', 80),
+        deadline: sanitizeText(body.deadline || new Date().toISOString().split('T')[0], 30),
+        status: sanitizeText(body.status || 'Active', 40),
+        pdfUrl: sanitizeText(body.pdfUrl || '', 300),
+        applyUrl: sanitizeText(body.applyUrl || '', 300)
     };
     adminJobsStore.unshift(newJob);
     res.status(201).json(newJob);
 });
 
-router.delete('/admin/jobs/:id', verifyToken, (req, res) => {
+router.delete('/admin/jobs/:id', verifyAdmin, (req, res) => {
     adminJobsStore = adminJobsStore.filter(j => j.id !== req.params.id);
     res.json({ message: 'Job advertisement deleted.' });
 });
 
-// 4. Notes and PDFs Routes
-router.get('/admin/notes', (req, res) => {
+// Admin Notes and PDFs Routes (Admin only)
+router.get('/admin/notes', verifyAdmin, (req, res) => {
     res.json(adminNotesStore);
 });
 
-router.post('/admin/notes', verifyToken, (req, res) => {
+router.post('/admin/notes', verifyAdmin, (req, res) => {
+    const body = req.body || {};
     const newNote = {
         id: 'note_' + Date.now(),
-        title: req.body.title || 'Untitled Study Resource',
-        exam: req.body.exam || 'CSS & PMS',
-        fileType: req.body.fileType || 'PDF Document',
-        fileSize: req.body.fileSize || '2.0 MB',
+        title: sanitizeText(body.title || 'Untitled Study Resource', 200),
+        exam: sanitizeText(body.exam || 'CSS & PMS', 100),
+        fileType: sanitizeText(body.fileType || 'PDF Document', 50),
+        fileSize: sanitizeText(body.fileSize || '', 40),
         downloads: 0,
         uploadedAt: new Date().toISOString().split('T')[0],
-        url: req.body.url || 'resources/sample.pdf',
-        description: req.body.description || ''
+        url: sanitizeText(body.url || '', 300),
+        description: sanitizeText(body.description || '', 500)
     };
     adminNotesStore.unshift(newNote);
     res.status(201).json(newNote);
 });
 
-router.delete('/admin/notes/:id', verifyToken, (req, res) => {
+router.delete('/admin/notes/:id', verifyAdmin, (req, res) => {
     adminNotesStore = adminNotesStore.filter(n => n.id !== req.params.id);
     res.json({ message: 'Study resource deleted.' });
 });
 
-// 5. Reported Errors & Question Bugs Routes
-router.get('/admin/reported-errors', verifyToken, (req, res) => {
+// Admin Reported Errors & Contact Inquiries Routes (Admin only)
+router.get('/admin/reported-errors', verifyAdmin, (req, res) => {
     res.json(adminReportedErrorsStore);
 });
 
-router.post('/admin/reported-errors/:id/resolve', verifyToken, (req, res) => {
+router.post('/admin/reported-errors/:id/resolve', verifyAdmin, (req, res) => {
     const item = adminReportedErrorsStore.find(r => r.id === req.params.id);
     if (!item) return res.status(404).json({ message: 'Reported issue not found.' });
-    item.status = req.body.status || 'Resolved';
+    const allowedStatuses = ['Pending', 'In Review', 'Resolved', 'Rejected'];
+    const requested = req.body && req.body.status;
+    item.status = allowedStatuses.includes(requested) ? requested : 'Resolved';
     res.json({ message: 'Report status updated.', report: item });
 });
 
-// 6. Pageviews & Traffic Analytics Route
-router.get('/admin/pageviews', (req, res) => {
-    res.json(adminPageviewsStore);
+router.get('/admin/contact-messages', verifyAdmin, (req, res) => {
+    res.json(adminContactMessagesStore);
+});
+
+// Admin Pageviews Route (Admin only; returns empty real telemetry notice instead of fabricated counts)
+router.get('/admin/pageviews', verifyAdmin, (req, res) => {
+    res.json([]);
 });
 
 module.exports = router;

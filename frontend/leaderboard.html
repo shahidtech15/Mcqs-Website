@@ -1089,8 +1089,7 @@
 
                 <a href="quiz.html" class="nav-cta-btn"><i class="fa-solid fa-bolt"></i> Take Quiz</a>
                 <a href="dashboard.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
-                <a href="admin.html" class="admin-link">Admin</a>
-            </nav>
+</nav>
             <div class="header-actions">
                 <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
                     <i class="fa-solid fa-moon"></i>
@@ -1582,6 +1581,10 @@
 
             // Table Rows
             let rowsHtml = '';
+            if (!list || list.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:28px; color:var(--text-muted,#64748b);">No personal Daily Challenge attempts recorded on this device yet. Click <strong>Start Today&rsquo;s Challenge</strong> above to record your first real score and accuracy!</td></tr>';
+                return;
+            }
             list.forEach(item => {
                 let rankClass = '';
                 if (item.rank === 1) rankClass = 'rank-gold';

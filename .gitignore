@@ -6,3 +6,9 @@ backend/.env
 Thumbs.db
 scratch/
 frontend/scratch/
+
+.vercel
+.env*
+
+__pycache__/
+*.pyc

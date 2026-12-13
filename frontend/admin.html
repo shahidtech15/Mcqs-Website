@@ -2,53 +2,11 @@
 <html lang="en">
 
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TEPBG0KLFR"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-TEPBG0KLFR');
-
-      (function() {
-        var consentChoice = null;
-        try { consentChoice = localStorage.getItem('cssprep_cookie_consent_v1'); } catch (e) {}
-        if (consentChoice === 'declined') {
-          window['ga-disable-G-TEPBG0KLFR'] = true;
-          gtag('consent', 'default', {
-            'analytics_storage': 'denied',
-            'ad_storage': 'denied',
-            'ad_user_data': 'denied',
-            'ad_personalization': 'denied'
-          });
-        }
-        window.setGa4Consent = function(granted) {
-          var status = granted ? 'granted' : 'denied';
-          window['ga-disable-G-TEPBG0KLFR'] = !granted;
-          gtag('consent', 'update', {
-            'analytics_storage': status,
-            'ad_storage': status,
-            'ad_user_data': status,
-            'ad_personalization': status
-          });
-          if (!granted) {
-            var hostParts = window.location.hostname.split('.');
-            var rootDomain = hostParts.length >= 2 ? '.' + hostParts.slice(-2).join('.') : window.location.hostname;
-            ['_ga', '_ga_TEPBG0KLFR', '_gid', '_gat'].forEach(function(cName) {
-              document.cookie = cName + '=; Max-Age=0; path=/;';
-              document.cookie = cName + '=; Max-Age=0; path=/; domain=' + window.location.hostname + ';';
-              document.cookie = cName + '=; Max-Age=0; path=/; domain=' + rootDomain + ';';
-            });
-          }
-        };
-      })();
-    </script>
     <meta charset="UTF-8">
-    <meta name="robots" content="noindex, nofollow">
+    <meta name="robots" content="noindex, nofollow, noarchive">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Civil Services Portal Administration Panel. Manage MCQs, bulk imports, PDFs, articles, job ads, scheduling, pageviews, and reported errors.">
-    <title>Administration Control Center — MCQs Portal</title>
+    <meta name="description" content="Private Administration Console for CSS Prep Central.">
+    <title>Administrator Sign In — CSS Prep Central</title>
     <!-- Anti-FOUC: apply dark mode before stylesheets paint -->
     <script>if(localStorage.getItem('mcqs_dark_mode')==='true')document.documentElement.classList.add('dark-mode');</script>
     <!-- Google Fonts -->
@@ -552,8 +510,7 @@
 
                 <a href="quiz.html" class="nav-cta-btn"><i class="fa-solid fa-bolt"></i> Take Quiz</a>
                 <a href="dashboard.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
-                <a href="admin.html" class="admin-link active">Admin</a>
-            </nav>
+</nav>
             <div class="header-actions">
                 <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
                     <i class="fa-solid fa-moon"></i>
@@ -570,8 +527,7 @@
         <div class="secondary-nav-container">
             <ul class="secondary-nav-links">
                 <li><a href="/">Home</a></li>
-                <li><a href="admin.html" class="active" style="font-weight: 700; color: #047857;"><i class="fa-solid fa-lock"></i> Admin Console</a></li>
-                <li><a href="dashboard.html">Dashboard</a></li>
+<li><a href="dashboard.html">Dashboard</a></li>
                 <li><a href="quiz.html">Screening Engine</a></li>
                 <li><a href="articles.html">Articles Hub</a></li>
                 <li><a href="leaderboard.html">Daily Challenges</a></li>
@@ -583,22 +539,24 @@
     <div id="loginOverlay">
         <div class="login-card">
             <div style="font-size: 2.8rem; color: #047857; margin-bottom: 12px;"><i class="fa-solid fa-shield-halved"></i></div>
-            <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-color, #0f172a); margin-bottom: 6px;">Administrator Login</h2>
-            <p style="color: var(--text-muted, #64748b); font-size: 0.88rem; margin-bottom: 24px;">Enter your credentials to access portal management.</p>
-            <div style="text-align: left; margin-bottom: 14px;">
-                <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-color, #1e293b); display: block; margin-bottom: 6px;">Username:</label>
-                <input type="text" id="username" style="width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.95rem;" placeholder="admin" value="admin">
-            </div>
-            <div style="text-align: left; margin-bottom: 20px;">
-                <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-color, #1e293b); display: block; margin-bottom: 6px;">Password:</label>
-                <input type="password" id="password" style="width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.95rem;" placeholder="••••••••" value="admin123">
-            </div>
-            <div id="loginError" style="display: none; color: #ef4444; font-size: 0.85rem; font-weight: 600; margin-bottom: 14px;">Invalid credentials. Please try again.</div>
-            <button type="button" class="btn-admin btn-admin-primary" id="loginBtn" style="width: 100%; justify-content: center; padding: 12px;">
-                <i class="fa-solid fa-right-to-bracket"></i> Login to Console
-            </button>
+            <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-color, #0f172a); margin-bottom: 6px;">Administrator Sign In</h2>
+            <p style="color: var(--text-muted, #64748b); font-size: 0.88rem; margin-bottom: 24px;">Server-verified administrator credentials are required to access this console.</p>
+            <form id="loginForm" autocomplete="on">
+                <div style="text-align: left; margin-bottom: 14px;">
+                    <label for="username" style="font-size: 0.85rem; font-weight: 600; color: var(--text-color, #1e293b); display: block; margin-bottom: 6px;">Username:</label>
+                    <input type="text" id="username" name="username" autocomplete="username" required style="width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.95rem;" placeholder="Enter administrator username">
+                </div>
+                <div style="text-align: left; margin-bottom: 20px;">
+                    <label for="password" style="font-size: 0.85rem; font-weight: 600; color: var(--text-color, #1e293b); display: block; margin-bottom: 6px;">Password:</label>
+                    <input type="password" id="password" name="password" autocomplete="current-password" required style="width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.95rem;" placeholder="Enter administrator password">
+                </div>
+                <div id="loginError" role="alert" style="display: none; color: #ef4444; font-size: 0.85rem; font-weight: 600; margin-bottom: 14px;">Authentication failed.</div>
+                <button type="submit" class="btn-admin btn-admin-primary" id="loginBtn" style="width: 100%; justify-content: center; padding: 12px;">
+                    <i class="fa-solid fa-right-to-bracket"></i> Sign In
+                </button>
+            </form>
             <div style="margin-top: 14px; font-size: 0.8rem; color: var(--text-muted, #64748b);">
-                Default demo access: <strong>admin</strong> / <strong>admin123</strong>
+                Authorized administrators only. <a href="/" style="color: #047857; font-weight: 600;">Return to Homepage</a>
             </div>
         </div>
     </div>

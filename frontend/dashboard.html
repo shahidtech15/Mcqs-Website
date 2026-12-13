@@ -618,8 +618,7 @@
 
                 <a href="quiz.html" class="nav-cta-btn"><i class="fa-solid fa-bolt"></i> Take Quiz</a>
                 <a href="dashboard.html" class="active"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
-                <a href="admin.html" class="admin-link">Admin</a>
-            </nav>
+</nav>
             <button id="darkModeToggle" class="dark-mode-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">
                 <i class="fa-solid fa-moon"></i>
             </button>
@@ -661,15 +660,15 @@
 
     <!-- Main Container -->
     <div class="dash-container">
-        <!-- Top Key Performance Metrics -->
+        <!-- Top Key Performance Metrics (Real Local Browser Statistics) -->
         <div class="dash-metrics-grid">
             <div class="metric-card">
                 <div class="metric-icon-box" style="background:#d1fae5; color:#065f46;">
-                    <i class="fa-solid fa-gauge-high"></i>
+                    <i class="fa-solid fa-check-double"></i>
                 </div>
                 <div class="metric-info">
-                    <h3 id="statReadiness">78%</h3>
-                    <p>Exam Readiness Index</p>
+                    <h3 id="statReadiness">0</h3>
+                    <p>Questions Attempted</p>
                 </div>
             </div>
 
@@ -678,8 +677,8 @@
                     <i class="fa-solid fa-file-circle-check"></i>
                 </div>
                 <div class="metric-info">
-                    <h3 id="statCompleted">16</h3>
-                    <p>Completed Mock Tests</p>
+                    <h3 id="statCompleted">0</h3>
+                    <p>Completed Practice Tests</p>
                 </div>
             </div>
 
@@ -688,7 +687,7 @@
                     <i class="fa-solid fa-bullseye"></i>
                 </div>
                 <div class="metric-info">
-                    <h3 id="statAccuracy">74.2%</h3>
+                    <h3 id="statAccuracy">0%</h3>
                     <p>Overall Accuracy</p>
                 </div>
             </div>
@@ -698,8 +697,8 @@
                     <i class="fa-solid fa-clock"></i>
                 </div>
                 <div class="metric-info">
-                    <h3 id="statHours">54.5h</h3>
-                    <p>Total Study Hours</p>
+                    <h3 id="statHours">0h</h3>
+                    <p>Logged Study Hours</p>
                 </div>
             </div>
 
@@ -708,7 +707,7 @@
                     <i class="fa-solid fa-fire"></i>
                 </div>
                 <div class="metric-info">
-                    <h3 id="statStreak">14 Days</h3>
+                    <h3 id="statStreak">0 Days</h3>
                     <p>Active Study Streak</p>
                 </div>
             </div>
@@ -742,7 +741,7 @@
             <div class="dash-card">
                 <div class="dash-card-header">
                     <h2 class="dash-card-title"><i class="fa-solid fa-hourglass-half" style="color:#f59e0b;"></i> Study Hours &amp; Weekly Tracking</h2>
-                    <span id="weeklyProgressLabel" style="font-size:0.82rem; font-weight:700; color:#059669;">21.8 / 25.0 Hours (87%)</span>
+                    <span id="weeklyProgressLabel" style="font-size:0.82rem; font-weight:700; color:#059669;">0.0 / 15.0 Hours (0%)</span>
                 </div>
 
                 <div class="hours-chart-container" id="hoursChart"></div>
@@ -762,22 +761,21 @@
                 </div>
             </div>
 
-            <!-- Right: Improvement Over Time -->
+            <!-- Right: Recent Attempt History -->
             <div class="dash-card">
                 <div class="dash-card-header">
-                    <h2 class="dash-card-title"><i class="fa-solid fa-chart-line" style="color:#10b981;"></i> Improvement Trajectory Over Time</h2>
-                    <span style="font-size:0.82rem; font-weight:600; color:#10b981;"><i class="fa-solid fa-arrow-trend-up"></i> +15.8% Growth</span>
+                    <h2 class="dash-card-title"><i class="fa-solid fa-chart-line" style="color:#10b981;"></i> Recent Quiz Score Progression</h2>
+                    <span id="trendBadge" style="font-size:0.82rem; font-weight:600; color:#0284c7;">Local Browser History</span>
                 </div>
-                <p style="font-size:0.86rem; color:var(--text-light); margin-top:-8px; margin-bottom:14px;">Historical progression from baseline mock attempts to your current competitive score tier.</p>
+                <p style="font-size:0.86rem; color:var(--text-light); margin-top:-8px; margin-bottom:14px;">Your actual accuracy across your most recent completed mock quizzes on this device.</p>
                 
                 <div class="timeline-steps" id="timelineContainer"></div>
 
                 <div style="background:var(--bg-color); border:1px solid var(--border-color); border-radius:10px; padding:16px; margin-top:20px;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                        <strong style="font-size:0.88rem; color:var(--text-dark);"><i class="fa-solid fa-award" style="color:#f59e0b;"></i> Predicted FPSC Percentile:</strong>
-                        <span style="font-size:0.95rem; font-weight:800; color:#047857;">Top 8.5% (Merit Safe)</span>
+                        <strong style="font-size:0.88rem; color:var(--text-dark);"><i class="fa-solid fa-circle-info" style="color:#2563eb;"></i> Local Progress Privacy Note</strong>
                     </div>
-                    <p style="font-size:0.82rem; color:var(--text-light); margin:0; line-height:1.45;">Candidates scoring above 70% with consistent weekly study hours have historically cleared the written screening phase for FIA, NAB, and CSS examinations.</p>
+                    <p style="font-size:0.82rem; color:var(--text-light); margin:0; line-height:1.5;">All statistics on this dashboard are generated strictly from quizzes you complete and study sessions you log in your browser. Practice quiz scores help identify weak topics but do not predict official FPSC, SPSC, or PPSC examination outcomes.</p>
                 </div>
             </div>
         </div>
@@ -806,7 +804,7 @@
             <div class="dash-card-header">
                 <h2 class="dash-card-title"><i class="fa-solid fa-clock-rotate-left" style="color:#0284c7;"></i> Completed Tests History</h2>
                 <button id="btnResetProfile" style="background:transparent; border:1px solid var(--border-color); padding:5px 12px; border-radius:6px; font-size:0.8rem; color:var(--text-light); cursor:pointer;">
-                    <i class="fa-solid fa-rotate-left"></i> Reset Benchmark Data
+                    <i class="fa-solid fa-trash-can"></i> Clear Local Progress
                 </button>
             </div>
 
@@ -885,62 +883,78 @@
             let profile = db.getProfile();
 
             function renderDashboard() {
-                // Top Metrics
-                document.getElementById('statReadiness').textContent = profile.overallStats.examReadinessIndex + '%';
-                document.getElementById('statCompleted').textContent = profile.overallStats.testsCompleted;
-                document.getElementById('statAccuracy').textContent = profile.overallStats.overallAccuracy + '%';
-                document.getElementById('statHours').textContent = profile.totalStudyHours + 'h';
-                document.getElementById('statStreak').textContent = profile.studyStreakDays + ' Days';
+                // Top Metrics (genuine user-generated stats only)
+                document.getElementById('statReadiness').textContent = String(profile.overallStats.questionsAttempted || 0);
+                document.getElementById('statCompleted').textContent = String(profile.overallStats.testsCompleted || 0);
+                document.getElementById('statAccuracy').textContent = (profile.overallStats.overallAccuracy || 0) + '%';
+                document.getElementById('statHours').textContent = (profile.totalStudyHours || 0) + 'h';
+                document.getElementById('statStreak').textContent = (profile.studyStreakDays || 0) + (profile.studyStreakDays === 1 ? ' Day' : ' Days');
+
+                const weeklyLabel = document.getElementById('weeklyProgressLabel');
+                if (weeklyLabel) {
+                    const goal = profile.weeklyGoalHours || 15;
+                    const cur = profile.currentWeekHours || 0;
+                    const pct = Math.min(100, Math.round((cur / goal) * 100));
+                    weeklyLabel.textContent = `${cur.toFixed(1)} / ${goal.toFixed(1)} Hours (${pct}%)`;
+                }
 
                 // Subject Mastery
                 const subContainer = document.getElementById('subjectMasteryContainer');
                 if (subContainer) {
-                    subContainer.innerHTML = profile.subjectMastery.map(s => {
-                        let statusClass = 'status-moderate';
-                        if (s.status.includes('Mastered')) statusClass = 'status-mastered';
-                        else if (s.status.includes('Strong')) statusClass = 'status-strong';
-                        else if (s.status.includes('Weak')) statusClass = 'status-weak';
+                    if (!profile.subjectMastery || profile.subjectMastery.length === 0) {
+                        subContainer.innerHTML = '<div style="padding:20px; text-align:center; color:var(--text-light); background:var(--bg-color); border-radius:10px;">No subject attempts recorded yet. <a href="quiz.html" style="color:#2563eb; font-weight:700;">Start a practice quiz</a> to build your real subject mastery profile.</div>';
+                    } else {
+                        subContainer.innerHTML = profile.subjectMastery.map(s => {
+                            let statusClass = 'status-moderate';
+                            if (s.status.includes('Strong')) statusClass = 'status-strong';
+                            else if (s.status.includes('Good')) statusClass = 'status-mastered';
+                            else if (s.status.includes('Focus') || s.status.includes('Weak')) statusClass = 'status-weak';
 
-                        return `
-                            <div class="subject-bar-row">
-                                <div class="subject-bar-header">
-                                    <span><i class="fa-solid ${s.icon}" style="color:${s.color};"></i> ${s.subject}</span>
-                                    <span>${s.accuracy}% (${s.correct}/${s.attempted}) <span class="status-pill ${statusClass}">${s.status}</span></span>
+                            return `
+                                <div class="subject-bar-row">
+                                    <div class="subject-bar-header">
+                                        <span><i class="fa-solid ${s.icon}" style="color:${s.color};"></i> ${s.subject}</span>
+                                        <span>${s.accuracy}% (${s.correct}/${s.attempted}) <span class="status-pill ${statusClass}">${s.status}</span></span>
+                                    </div>
+                                    <div class="subject-progress-track">
+                                        <div class="subject-progress-fill" style="width:${s.accuracy}%; background:${s.color};"></div>
+                                    </div>
                                 </div>
-                                <div class="subject-progress-track">
-                                    <div class="subject-progress-fill" style="width:${s.accuracy}%; background:${s.color};"></div>
-                                </div>
-                            </div>
-                        `;
-                    }).join('');
+                            `;
+                        }).join('');
+                    }
                 }
 
                 // Weak Areas Prescription
                 const rxContainer = document.getElementById('weakAreasContainer');
                 if (rxContainer) {
-                    rxContainer.innerHTML = profile.weakTopicsPrescription.map(rx => `
-                        <div class="rx-card">
-                            <div class="rx-title">
-                                <span>${rx.topic}</span>
-                                <span style="font-size:0.8rem; color:#ef4444; font-weight:700;">${rx.accuracy}% Accuracy</span>
+                    if (!profile.weakTopicsPrescription || profile.weakTopicsPrescription.length === 0) {
+                        rxContainer.innerHTML = '<div style="padding:20px; text-align:center; color:var(--text-light); background:var(--bg-color); border-radius:10px;">No weak areas flagged yet. Subjects with accuracy below 65% (after 5+ questions) will automatically appear here.</div>';
+                    } else {
+                        rxContainer.innerHTML = profile.weakTopicsPrescription.map(rx => `
+                            <div class="rx-card">
+                                <div class="rx-title">
+                                    <span>${rx.topic}</span>
+                                    <span style="font-size:0.8rem; color:#ef4444; font-weight:700;">${rx.accuracy}% Accuracy</span>
+                                </div>
+                                <div class="rx-desc">
+                                    <strong>Observation:</strong> ${rx.diagnosis}<br>
+                                    <strong>Next Step:</strong> ${rx.actionPlan}
+                                </div>
+                                <a href="${rx.practiceLink}" class="rx-action-btn">
+                                    <i class="fa-solid fa-play"></i> Start Targeted Practice
+                                </a>
                             </div>
-                            <div class="rx-desc">
-                                <strong>Diagnosis:</strong> ${rx.diagnosis}<br>
-                                <strong>Prescription:</strong> ${rx.actionPlan}
-                            </div>
-                            <a href="${rx.practiceLink}" class="rx-action-btn">
-                                <i class="fa-solid fa-play"></i> Start Targeted Practice
-                            </a>
-                        </div>
-                    `).join('');
+                        `).join('');
+                    }
                 }
 
                 // Hours Bar Chart
                 const chartContainer = document.getElementById('hoursChart');
                 if (chartContainer) {
-                    const maxH = Math.max(...profile.dailyHours.map(d => d.hours), 6);
+                    const maxH = Math.max(...profile.dailyHours.map(d => d.hours), 2);
                     chartContainer.innerHTML = profile.dailyHours.map(d => {
-                        const hPct = (d.hours / maxH) * 100;
+                        const hPct = d.hours > 0 ? Math.max(6, (d.hours / maxH) * 100) : 2;
                         return `
                             <div class="hours-col">
                                 <span class="hours-val">${d.hours}h</span>
@@ -951,40 +965,48 @@
                     }).join('');
                 }
 
-                // Improvement Timeline
+                // Recent Attempt Progression
                 const timelineContainer = document.getElementById('timelineContainer');
                 if (timelineContainer) {
-                    timelineContainer.innerHTML = profile.improvementTimeline.map((step, idx) => {
-                        const isCurrent = (idx === profile.improvementTimeline.length - 1);
-                        return `
-                            <div class="timeline-step-box ${isCurrent ? 'current' : ''}">
-                                <div style="font-size:0.8rem; font-weight:700; color:var(--text-light);">${step.period}</div>
-                                <div class="timeline-pct">${step.accuracy}%</div>
-                                <div style="font-size:0.78rem; color:var(--text-dark);">Avg: ${step.score}/100</div>
-                            </div>
-                        `;
-                    }).join('');
+                    if (!profile.improvementTimeline || profile.improvementTimeline.length === 0) {
+                        timelineContainer.innerHTML = '<div style="grid-column:1/-1; padding:18px; text-align:center; color:var(--text-light); background:var(--bg-color); border-radius:10px;">Complete your first practice quiz to see your real score progression here.</div>';
+                    } else {
+                        timelineContainer.innerHTML = profile.improvementTimeline.map((step, idx) => {
+                            const isCurrent = (idx === profile.improvementTimeline.length - 1);
+                            return `
+                                <div class="timeline-step-box ${isCurrent ? 'current' : ''}">
+                                    <div style="font-size:0.8rem; font-weight:700; color:var(--text-light);">${step.period}</div>
+                                    <div class="timeline-pct">${step.accuracy}%</div>
+                                    <div style="font-size:0.78rem; color:var(--text-dark);">Score: ${step.score}%</div>
+                                </div>
+                            `;
+                        }).join('');
+                    }
                 }
 
                 // Test History Table
                 const tableBody = document.getElementById('testHistoryTableBody');
                 if (tableBody) {
-                    tableBody.innerHTML = profile.testHistory.map(t => `
-                        <tr>
-                            <td><strong>${t.testName}</strong></td>
-                            <td>${t.category}</td>
-                            <td>${t.date}</td>
-                            <td><strong>${t.score} / ${t.total}</strong></td>
-                            <td><span style="font-weight:700; color:${t.accuracy >= 70 ? '#059669' : '#ef4444'};">${t.accuracy}%</span></td>
-                            <td>${t.timeSpent}</td>
-                            <td><span class="status-pill ${t.accuracy >= 70 ? 'status-strong' : 'status-weak'}">${t.status}</span></td>
-                            <td>
-                                <a href="quiz.html?category=${encodeURIComponent(t.category)}" style="font-size:0.8rem; color:#0284c7; text-decoration:none; font-weight:600;">
-                                    <i class="fa-solid fa-rotate-right"></i> Retake
-                                </a>
-                            </td>
-                        </tr>
-                    `).join('');
+                    if (!profile.testHistory || profile.testHistory.length === 0) {
+                        tableBody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:24px; color:var(--text-light);">No completed practice tests yet. <a href="quiz.html" style="color:#2563eb; font-weight:700;">Take a practice quiz</a> to record your first result.</td></tr>';
+                    } else {
+                        tableBody.innerHTML = profile.testHistory.map(t => `
+                            <tr>
+                                <td><strong>${t.testName}</strong></td>
+                                <td>${t.category}</td>
+                                <td>${t.date}</td>
+                                <td><strong>${t.score} / ${t.total}</strong></td>
+                                <td><span style="font-weight:700; color:${t.accuracy >= 70 ? '#059669' : '#ef4444'};">${t.accuracy}%</span></td>
+                                <td>${t.timeSpent}</td>
+                                <td><span class="status-pill ${t.accuracy >= 70 ? 'status-strong' : 'status-weak'}">${t.status}</span></td>
+                                <td>
+                                    <a href="quiz.html?categoryName=${encodeURIComponent(t.category)}" style="font-size:0.8rem; color:#0284c7; text-decoration:none; font-weight:600;">
+                                        <i class="fa-solid fa-rotate-right"></i> Retake
+                                    </a>
+                                </td>
+                            </tr>
+                        `).join('');
+                    }
                 }
 
                 // Mistake Notebook Rendering
@@ -1036,9 +1058,9 @@
 
             renderDashboard();
 
-            // Reset Profile button
+            // Clear Local Progress button
             document.getElementById('btnResetProfile').addEventListener('click', () => {
-                if (confirm('Reset your profile back to the benchmark data?')) {
+                if (confirm('Clear all locally saved quiz history, study hours, and mistake notebook entries?')) {
                     profile = db.resetProfile();
                     renderDashboard();
                 }

@@ -5,7 +5,7 @@
 window.SCIENCE_CAPSULE_NOTES = {
   "title": "General Science Revision Capsule",
   "subtitle": "High-Yield Science & Computer Notes (624 Verified One-Liners), Formulas, Instruments, Vitamins & Laws for Competitive Exams",
-  "source": "Career Power / SSC Adda / Bankers Adda General Science Capsule",
+  "source": "Everyday Science Reference Compilation (Audited)",
   "oneLiners": [
     {
       "id": 1,

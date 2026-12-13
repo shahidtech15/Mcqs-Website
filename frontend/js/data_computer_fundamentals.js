@@ -1177,7 +1177,7 @@
       "D": "10"
     },
     "correctAnswer": "A",
-    "explanation": "1 × 2⁴ = 16."
+    "explanation": "In binary positional notation, 10000₂ = (1 × 2⁴) + (0 × 2³) + (0 × 2²) + (0 × 2¹) + (0 × 2⁰) = 16 in base-10 decimal."
   },
   {
     "_id": "cf_066",
