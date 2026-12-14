@@ -4,8 +4,8 @@
 
 | Metric | Status |
 |--------|--------|
-| Total HTML pages | 125 |
-| Indexable pages | 69 |
+| Total HTML pages | 126 |
+| Indexable pages | 70 |
 | Titles > 60 chars | 0 |
 | Meta descriptions > 160 chars | 0 |
 | Missing / Multiple H1 | 0 |
@@ -17,7 +17,7 @@
 | Duplicate titles | 0 |
 | Duplicate descriptions | 0 |
 | robots.txt Sitemap matches canonical host | Yes |
-| sitemap.xml coverage | 69/69 (missing: 0, extra: 0) |
+| sitemap.xml coverage | 70/70 (missing: 0, extra: 0) |
 
 ## Issues Found (0)
 
@@ -134,6 +134,7 @@ All SEO checks passed with 0 issues!
 | `scholarships.html` | 52 | 152 | 1 | 0 | Yes | Yes | N/A |
 | `science-notes.html` | 53 | 159 | 1 | 0 | Yes | Yes | 1 |
 | `scrabble.html` | 54 | 157 | 1 | 0 | Yes | Yes | N/A |
+| `sgs-trainee-engineer-karachi-2026.html` | 53 | 156 | 1 | 0 | Yes | Yes | 1 |
 | `sindh-map.html` | 43 | 105 | 1 | 0 | Yes | Yes | N/A |
 | `solar-system-explorer.html` | 35 | 85 | 1 | 0 | Yes | Yes | N/A |
 | `spsc-cce-2026-result.html` | 54 | 158 | 1 | 0 | Yes | Yes | N/A |
