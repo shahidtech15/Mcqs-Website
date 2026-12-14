@@ -4,8 +4,8 @@
 
 | Metric | Status |
 |--------|--------|
-| Total HTML pages | 124 |
-| Indexable pages | 68 |
+| Total HTML pages | 125 |
+| Indexable pages | 69 |
 | Titles > 60 chars | 0 |
 | Meta descriptions > 160 chars | 0 |
 | Missing / Multiple H1 | 0 |
@@ -17,7 +17,7 @@
 | Duplicate titles | 0 |
 | Duplicate descriptions | 0 |
 | robots.txt Sitemap matches canonical host | Yes |
-| sitemap.xml coverage | 68/68 (missing: 0, extra: 0) |
+| sitemap.xml coverage | 69/69 (missing: 0, extra: 0) |
 
 ## Issues Found (0)
 
@@ -124,6 +124,7 @@ All SEO checks passed with 0 issues!
 | `pakistan_studies.html` | 53 | 154 | 1 | 0 | Yes | Yes | 1 |
 | `pedagogy-mcqs.html` | 50 | 154 | 1 | 0 | Yes | Yes | 1 |
 | `periodic-table.html` | 49 | 93 | 1 | 0 | Yes | Yes | N/A |
+| `phd-manchester-aluminium-alloys-2026.html` | 57 | 148 | 1 | 0 | Yes | Yes | 1 |
 | `physical-geography-map.html` | 45 | 86 | 1 | 0 | Yes | Yes | N/A |
 | `ppc-section-finder.html` | 58 | 149 | 1 | 0 | Yes | Yes | N/A |
 | `privacy.html` | 47 | 155 | 1 | 0 | Yes | Yes | 1 |

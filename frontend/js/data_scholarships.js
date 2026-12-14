@@ -7,6 +7,39 @@
 
 window.GLOBAL_SCHOLARSHIPS_DATA = [
   {
+    "id": "manchester-phd-aluminium-alloys-dtl117",
+    "name": "PhD Studentship: Corrosion-Resistant Aluminium Alloys (Ref: DTL117)",
+    "country": "United Kingdom",
+    "region": "United Kingdom",
+    "flag": "🇬🇧",
+    "levels": [
+      "PhD"
+    ],
+    "funding": "Fully Funded",
+    "stipendAmount": "£21,805 / year (UKRI 2026/27 tax-free stipend) + Home Tuition Fees (3.5 years)",
+    "benefits": [
+      "Full Home-rate PhD Tuition Fees for 3.5 years (Full-Time)",
+      "Tax-free UKRI-aligned Annual Maintenance Stipend (£21,805 for 2026/27, subject to annual uplift)",
+      "Access to high-resolution TEM, X-ray/electron nanotomography, and electrochemical facilities at the Department of Materials",
+      "Direct supervision by Prof. Xiaorong Zhou on aerospace & automotive recycled aluminium alloy development"
+    ],
+    "hostInstitutions": "The University of Manchester — Department of Materials, United Kingdom",
+    "targetAudience": "Open to both Home (UK) and International applicants holding (or expecting) at least a 2:1 honours degree (or international equivalent) in Materials Science/Engineering, Metallurgy, Physics, Chemistry, or a closely related field.",
+    "languageRequirements": "Must meet University of Manchester postgraduate English language requirements (e.g., IELTS Academic) if applicable.",
+    "standardizedTests": "None (No GRE required)",
+    "applicationWindow": "Closes December 15, 2026 (Early applications encouraged; Target Start: October 2027)",
+    "deadlineMonth": "December",
+    "officialUrl": "https://www.jobs.ac.uk/job/DTL117/phd-studentship-development-of-new-generation-corrosion-resistant-aluminium-alloys",
+    "managingBody": "The University of Manchester (Department of Materials) / jobs.ac.uk Ref: DTL117",
+    "applicationProcess": [
+      "Read the complete summary on CSS Prep Central (phd-manchester-aluminium-alloys-2026.html) and verify live terms on jobs.ac.uk (Ref: DTL117).",
+      "Contact the lead supervisor (Prof. Xiaorong Zhou) for an informal inquiry before submitting your formal application.",
+      "Prepare your CV, transcripts, Statement of Purpose focused on metallurgy/corrosion characterization, and two academic references.",
+      "Submit the formal online PhD application through the University of Manchester portal before December 15, 2026."
+    ],
+    "expertTips": "Highlight any hands-on experience with metallurgy, alloy processing, electron microscopy (SEM/TEM), electrochemistry, or corrosion testing, and explain your motivation for sustainable Net-Zero alloy recycling (<2t CO2e/tonne)."
+  },
+  {
     "id": "fulbright-usa",
     "name": "Fulbright Foreign Student Program",
     "country": "United States",
