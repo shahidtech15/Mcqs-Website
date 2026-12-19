@@ -27,7 +27,7 @@ All SEO checks passed with 0 issues!
 
 | Page | Title Len | Desc Len | H1 | Missing Alt | OG | Twitter | JSON-LD |
 |------|-----------|----------|----|-------------|----|---------|---------|
-| `404.html` | 53 | 157 | 1 | 0 | Yes | N/A | N/A |
+| `404.html` | 53 | 157 | 1 | 0 | Yes | Yes | N/A |
 | `about.html` | 41 | 151 | 1 | 0 | Yes | Yes | 1 |
 | `acts-rules.html` | 56 | 156 | 1 | 0 | Yes | Yes | N/A |
 | `admin.html` | 40 | 52 | 1 | 0 | N/A | N/A | N/A |

@@ -317,7 +317,7 @@
     function ensureShareSuite() {
         if (window.__cssPrepShareInitialized || document.querySelector('script[src*="js/share.js"]')) return;
         var s = document.createElement('script');
-        s.src = 'js/share.js';
+        s.src = 'js/share.js?v=2';
         s.async = true;
         document.head.appendChild(s);
     }
