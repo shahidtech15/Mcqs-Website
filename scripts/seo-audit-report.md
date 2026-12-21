@@ -99,7 +99,7 @@ All SEO checks passed with 0 issues!
 | `half-face-game.html` | 55 | 153 | 1 | 0 | Yes | Yes | N/A |
 | `human-body-explorer.html` | 30 | 159 | 1 | 0 | Yes | Yes | N/A |
 | `identify-legal-provision.html` | 39 | 158 | 1 | 0 | Yes | Yes | N/A |
-| `index.html` | 41 | 146 | 1 | 0 | Yes | Yes | 2 |
+| `index.html` | 47 | 147 | 1 | 0 | Yes | Yes | 2 |
 | `international-organizations-explorer.html` | 47 | 155 | 1 | 0 | Yes | Yes | N/A |
 | `international-relations-essays.html` | 58 | 158 | 1 | 0 | Yes | Yes | 1 |
 | `international-trade-routes-map.html` | 41 | 107 | 1 | 0 | Yes | Yes | N/A |

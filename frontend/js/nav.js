@@ -106,11 +106,11 @@
     });
   });
 
-  // 5. Global helper called by category strip on index.html
+  // 5. Global helper called by category strip or ?cat= deep-links on index.html
   window.filterCategorySection = function (cat) {
     var map = {
-      all: 'all', maps: 'maps', science: 'science', law: 'law',
-      economy: 'economy', history: 'history', intl: 'intl',
+      all: 'all', mcqs: 'mcqs', maps: 'maps', science: 'science', law: 'law',
+      economy: 'law', history: 'law', intl: 'law',
       games: 'games', essays: 'essays', exam: 'exam', career: 'career'
     };
     var filter = map[cat] || 'all';

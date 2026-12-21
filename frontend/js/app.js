@@ -208,11 +208,17 @@ window.showBookmarkedQuestions = function() {
 };
 
 window.showAllMcqs = function() {
-  window.scrollToSection('.latest-mcqs');
+  activeCategoryId = null;
+  activeCategoryName = null;
+  hideSubcategories();
+  document.querySelectorAll('.mcq-subject-pill').forEach(p => {
+    p.classList.toggle('active', p.getAttribute('data-cat-name') === 'ALL');
+  });
   const btn = document.getElementById('showBookmarksBtn');
   const backBtn = document.getElementById('showAllMcqsBtn');
   if (btn) btn.classList.remove('active');
   if (backBtn) backBtn.classList.add('hidden');
+  if (latestMcqsList) latestMcqsList.removeAttribute('data-prerendered');
   fetchLatestMcqs();
 };
 
@@ -935,7 +941,14 @@ window.launchCategory = async function (categoryId, categoryName) {
   activeCategoryId = categoryId;
   activeCategoryName = categoryName;
 
-  // Highlight selected category card in grid
+  if (latestMcqsList) latestMcqsList.removeAttribute('data-prerendered');
+
+  // Highlight selected subject pill or category card
+  document.querySelectorAll('.mcq-subject-pill').forEach(pill => {
+    const pId = pill.getAttribute('data-cat-id') || '';
+    const pName = pill.getAttribute('data-cat-name') || '';
+    pill.classList.toggle('active', pId === categoryId || pName.toLowerCase() === String(categoryName || '').toLowerCase());
+  });
   document.querySelectorAll('.category-card').forEach(card => {
     if (card.getAttribute('data-id') === categoryId || card.getAttribute('data-name') === categoryName) {
       card.classList.add('active');
@@ -949,13 +962,9 @@ window.launchCategory = async function (categoryId, categoryName) {
 
   if (subCategories.length > 0) {
     showSubcategories(categoryId, categoryName, subCategories);
-    // Instant smooth scroll so user lands right at the topics/modules
-    window.scrollToSection('#subcategoriesSection');
   } else {
     hideSubcategories();
     fetchCategoryMcqs(categoryId, categoryName, '');
-    // Instant smooth scroll down to the MCQs section
-    window.scrollToSection('.latest-mcqs');
   }
 
   // Asynchronously check for any dynamic subcategories from API in background without blocking
@@ -1145,6 +1154,18 @@ async function loadMcqs(page = 1) {
       ? `${currentFetchOptions.categoryName} - ${currentFetchOptions.subCategory} MCQs`
       : `${currentFetchOptions.categoryName} MCQs`;
   }
+
+  // Keep pre-rendered initial HTML MCQs visible on first paint (zero spinner flicker & AdSense-friendly)
+  if (
+    currentFetchOptions.type === 'latest' &&
+    page === 1 &&
+    latestMcqsList.getAttribute('data-prerendered') === 'true' &&
+    latestMcqsList.querySelectorAll('.question-card').length > 0
+  ) {
+    renderPagination(1, 15);
+    return;
+  }
+  latestMcqsList.removeAttribute('data-prerendered');
 
   try {
     latestMcqsList.innerHTML = '<div class="loading">Loading questions...</div>';
