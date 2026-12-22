@@ -5,7 +5,7 @@
 | Metric | Status |
 |--------|--------|
 | Total HTML pages | 126 |
-| Indexable pages | 70 |
+| Indexable pages | 88 |
 | Titles > 60 chars | 0 |
 | Meta descriptions > 160 chars | 0 |
 | Missing / Multiple H1 | 0 |
@@ -17,7 +17,7 @@
 | Duplicate titles | 0 |
 | Duplicate descriptions | 0 |
 | robots.txt Sitemap matches canonical host | Yes |
-| sitemap.xml coverage | 70/70 (missing: 0, extra: 0) |
+| sitemap.xml coverage | 88/88 (missing: 0, extra: 0) |
 
 ## Issues Found (0)
 
@@ -29,7 +29,7 @@ All SEO checks passed with 0 issues!
 |------|-----------|----------|----|-------------|----|---------|---------|
 | `404.html` | 53 | 157 | 1 | 0 | Yes | Yes | N/A |
 | `about.html` | 41 | 151 | 1 | 0 | Yes | Yes | 1 |
-| `acts-rules.html` | 56 | 156 | 1 | 0 | Yes | Yes | N/A |
+| `acts-rules.html` | 56 | 156 | 1 | 0 | Yes | Yes | 1 |
 | `admin.html` | 40 | 52 | 1 | 0 | N/A | N/A | N/A |
 | `ai-assistant.html` | 29 | 149 | 1 | 0 | Yes | Yes | N/A |
 | `ai-tech-essays.html` | 52 | 149 | 1 | 0 | Yes | Yes | 1 |
@@ -49,22 +49,22 @@ All SEO checks passed with 0 issues!
 | `climate-change-essays.html` | 53 | 152 | 1 | 0 | Yes | Yes | 1 |
 | `climate-change-explorer.html` | 34 | 90 | 1 | 0 | Yes | Yes | N/A |
 | `computer-fundamentals-mcqs.html` | 58 | 152 | 1 | 0 | Yes | Yes | 1 |
-| `constitution-explorer.html` | 32 | 110 | 1 | 0 | Yes | Yes | N/A |
+| `constitution-explorer.html` | 32 | 110 | 1 | 0 | Yes | Yes | 1 |
 | `contact.html` | 43 | 160 | 1 | 0 | Yes | Yes | 1 |
 | `copyright-policy.html` | 59 | 151 | 1 | 0 | Yes | Yes | 1 |
 | `corrections-policy.html` | 55 | 160 | 1 | 0 | Yes | Yes | 1 |
 | `court-structure-explorer.html` | 35 | 160 | 1 | 0 | Yes | Yes | N/A |
 | `crossword.html` | 41 | 151 | 1 | 0 | Yes | Yes | N/A |
-| `crpc-procedure-flowchart.html` | 35 | 102 | 1 | 0 | Yes | Yes | N/A |
+| `crpc-procedure-flowchart.html` | 35 | 102 | 1 | 0 | Yes | Yes | 1 |
 | `css-2026-english-precis-solved.html` | 57 | 157 | 1 | 0 | Yes | Yes | 1 |
 | `css-essays-2021.html` | 33 | 143 | 1 | 0 | Yes | Yes | 1 |
 | `css-essays-2026.html` | 33 | 142 | 1 | 0 | Yes | Yes | 1 |
-| `css-mpt-syllabus.html` | 56 | 158 | 1 | 0 | Yes | Yes | N/A |
+| `css-mpt-syllabus.html` | 56 | 143 | 1 | 0 | Yes | Yes | 1 |
 | `currency-exchange-explorer.html` | 39 | 134 | 1 | 0 | Yes | Yes | N/A |
 | `daily-challenges.html` | 54 | 147 | 1 | 0 | Yes | Yes | N/A |
 | `daily-fact.html` | 30 | 111 | 1 | 0 | Yes | Yes | N/A |
 | `dashboard.html` | 57 | 144 | 1 | 0 | Yes | Yes | N/A |
-| `digital-library.html` | 44 | 88 | 1 | 0 | Yes | Yes | N/A |
+| `digital-library.html` | 44 | 88 | 1 | 0 | Yes | Yes | 1 |
 | `disclaimer.html` | 43 | 152 | 1 | 0 | Yes | Yes | 1 |
 | `editorial-26th-amendment-2024.html` | 59 | 153 | 1 | 0 | Yes | Yes | 1 |
 | `editorial-ai-sovereignty-2024.html` | 55 | 152 | 1 | 0 | Yes | Yes | 1 |
@@ -78,15 +78,15 @@ All SEO checks passed with 0 issues!
 | `editorial-middle-east-realignment-2024.html` | 58 | 150 | 1 | 0 | Yes | Yes | 1 |
 | `editorial-policy.html` | 56 | 154 | 1 | 0 | Yes | Yes | 1 |
 | `editorial-red-sea-crisis-2024.html` | 59 | 147 | 1 | 0 | Yes | Yes | 1 |
-| `english-prep.html` | 43 | 152 | 1 | 0 | Yes | Yes | N/A |
+| `english-prep.html` | 43 | 152 | 1 | 0 | Yes | Yes | 1 |
 | `essay-pakistan-education-crisis.html` | 38 | 154 | 1 | 0 | Yes | Yes | 1 |
 | `essay-russia-ukraine-war.html` | 33 | 100 | 1 | 0 | Yes | Yes | 1 |
 | `exam-guide.html` | 45 | 160 | 1 | 0 | Yes | Yes | 1 |
 | `faq.html` | 51 | 150 | 1 | 0 | Yes | Yes | 2 |
-| `fia-ad-inspector-syllabus-hub.html` | 51 | 157 | 1 | 0 | Yes | Yes | N/A |
-| `fia-laws-explorer.html` | 28 | 156 | 1 | 0 | Yes | Yes | N/A |
-| `fia-sample-papers.html` | 41 | 152 | 1 | 0 | Yes | Yes | N/A |
-| `fpsc-computer-instructor-2026-result.html` | 58 | 160 | 1 | 0 | Yes | Yes | N/A |
+| `fia-ad-inspector-syllabus-hub.html` | 51 | 138 | 1 | 0 | Yes | Yes | 1 |
+| `fia-laws-explorer.html` | 28 | 156 | 1 | 0 | Yes | Yes | 1 |
+| `fia-sample-papers.html` | 41 | 152 | 1 | 0 | Yes | Yes | 1 |
+| `fpsc-computer-instructor-2026-result.html` | 58 | 133 | 1 | 0 | Yes | Yes | 1 |
 | `general_knowledge.html` | 54 | 150 | 1 | 0 | Yes | Yes | 1 |
 | `geoeconomics-finance-essays.html` | 55 | 149 | 1 | 0 | Yes | Yes | 1 |
 | `geopolitical-hotspots-map.html` | 43 | 102 | 1 | 0 | Yes | Yes | N/A |
@@ -120,28 +120,28 @@ All SEO checks passed with 0 issues!
 | `mcqs-general-knowledge.html` | 53 | 151 | 1 | 0 | Yes | Yes | 1 |
 | `mcqs-pakistan-affairs.html` | 53 | 160 | 1 | 0 | Yes | Yes | 1 |
 | `nordic-phd-positions.html` | 56 | 157 | 1 | 0 | Yes | Yes | 1 |
-| `pakistan-map.html` | 58 | 106 | 1 | 0 | Yes | Yes | N/A |
+| `pakistan-map.html` | 53 | 106 | 1 | 0 | Yes | Yes | 1 |
 | `pakistan_studies.html` | 53 | 154 | 1 | 0 | Yes | Yes | 1 |
 | `pedagogy-mcqs.html` | 50 | 154 | 1 | 0 | Yes | Yes | 1 |
-| `periodic-table.html` | 49 | 93 | 1 | 0 | Yes | Yes | N/A |
+| `periodic-table.html` | 49 | 93 | 1 | 0 | Yes | Yes | 1 |
 | `phd-manchester-aluminium-alloys-2026.html` | 57 | 148 | 1 | 0 | Yes | Yes | 1 |
 | `physical-geography-map.html` | 45 | 86 | 1 | 0 | Yes | Yes | N/A |
-| `ppc-section-finder.html` | 58 | 149 | 1 | 0 | Yes | Yes | N/A |
+| `ppc-section-finder.html` | 58 | 149 | 1 | 0 | Yes | Yes | 1 |
 | `privacy.html` | 47 | 155 | 1 | 0 | Yes | Yes | 1 |
 | `quiz.html` | 44 | 121 | 1 | 0 | Yes | Yes | N/A |
-| `recommended-books.html` | 43 | 130 | 1 | 0 | Yes | Yes | N/A |
+| `recommended-books.html` | 43 | 130 | 1 | 0 | Yes | Yes | 1 |
 | `recruitment-prep.html` | 52 | 159 | 1 | 0 | Yes | Yes | 1 |
-| `scholarships.html` | 52 | 152 | 1 | 0 | Yes | Yes | N/A |
+| `scholarships.html` | 52 | 152 | 1 | 0 | Yes | Yes | 1 |
 | `science-notes.html` | 53 | 159 | 1 | 0 | Yes | Yes | 1 |
 | `scrabble.html` | 54 | 157 | 1 | 0 | Yes | Yes | N/A |
 | `sgs-trainee-engineer-karachi-2026.html` | 53 | 156 | 1 | 0 | Yes | Yes | 1 |
-| `sindh-map.html` | 43 | 105 | 1 | 0 | Yes | Yes | N/A |
+| `sindh-map.html` | 43 | 105 | 1 | 0 | Yes | Yes | 1 |
 | `solar-system-explorer.html` | 35 | 85 | 1 | 0 | Yes | Yes | N/A |
-| `spsc-cce-2026-result.html` | 54 | 158 | 1 | 0 | Yes | Yes | N/A |
+| `spsc-cce-2026-result.html` | 54 | 158 | 1 | 0 | Yes | Yes | 1 |
 | `spsc-cce-2026-screening-paper.html` | 47 | 153 | 1 | 0 | Yes | Yes | 1 |
 | `technology-explorer.html` | 30 | 95 | 1 | 0 | Yes | Yes | N/A |
 | `terms.html` | 49 | 151 | 1 | 0 | Yes | Yes | 1 |
-| `timeline.html` | 58 | 151 | 1 | 0 | Yes | Yes | N/A |
+| `timeline.html` | 53 | 151 | 1 | 0 | Yes | Yes | 1 |
 | `topic-european-union.html` | 54 | 116 | 1 | 0 | Yes | Yes | 1 |
 | `topic-nato.html` | 52 | 138 | 1 | 0 | Yes | Yes | 1 |
 | `topic-united-nations.html` | 54 | 116 | 1 | 0 | Yes | Yes | 1 |
