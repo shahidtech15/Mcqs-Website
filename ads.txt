@@ -1,3 +1,1 @@
-# Google AdSense Authorized Digital Sellers (ads.txt)
-# Website: CSS Prep Central (https://www.cssprepcentral.com)
 google.com, pub-1274590132147339, DIRECT, f08c47fec0942fa0

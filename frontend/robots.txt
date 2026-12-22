@@ -1,22 +1,26 @@
 # robots.txt for CSS Prep Central (https://www.cssprepcentral.com)
 
-# Allow Google advertising and search crawlers on public content
+# Allow Google advertising and search crawlers on ads.txt and public content
 User-agent: Mediapartners-Google
+Allow: /ads.txt
 Allow: /
 Disallow: /admin.html
 Disallow: /js/admin.js
 
 User-agent: Google-Display-Ads-Bot
+Allow: /ads.txt
 Allow: /
 Disallow: /admin.html
 Disallow: /js/admin.js
 
 User-agent: Googlebot
+Allow: /ads.txt
 Allow: /
 Disallow: /admin.html
 Disallow: /js/admin.js
 
 User-agent: *
+Allow: /ads.txt
 Allow: /
 Disallow: /admin.html
 Disallow: /js/admin.js

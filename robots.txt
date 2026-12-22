@@ -1,13 +1,30 @@
-# robots.txt for CSS Prep Central & MCQs Portal
-# Accessible at https://cssprepcentral.com/robots.txt
+# robots.txt for CSS Prep Central (https://www.cssprepcentral.com)
 
-User-agent: *
+# Allow Google advertising and search crawlers on ads.txt and public content
+User-agent: Mediapartners-Google
+Allow: /ads.txt
 Allow: /
 Disallow: /admin.html
 Disallow: /js/admin.js
 
-# Crawl delay (optional courteous crawler directive)
-Crawl-delay: 1
+User-agent: Google-Display-Ads-Bot
+Allow: /ads.txt
+Allow: /
+Disallow: /admin.html
+Disallow: /js/admin.js
 
-# XML Sitemap declaration
-Sitemap: https://cssprepcentral.com/sitemap.xml
+User-agent: Googlebot
+Allow: /ads.txt
+Allow: /
+Disallow: /admin.html
+Disallow: /js/admin.js
+
+User-agent: *
+Allow: /ads.txt
+Allow: /
+Disallow: /admin.html
+Disallow: /js/admin.js
+Disallow: /404.html
+
+# Canonical XML Sitemap
+Sitemap: https://www.cssprepcentral.com/sitemap.xml
